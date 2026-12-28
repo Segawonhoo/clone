@@ -1,18 +1,3268 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard Internal</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header>
-      <h1>Portal Verifikasi</h1>
-    </header>
-    <main>
-      <p>Selamat datang di halaman awal.</p>
-    </main>
-    <script src="script.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tools</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23182032'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%233b82f6' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='32' font-weight='700' fill='%237dd3fc'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111622;
+      --surface: #182032;
+      --surface-2: #121826;
+      --surface-hover: rgba(96, 165, 250, 0.06);
+      --surface-cell: rgba(18, 24, 38, 0.55);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #cbd5e1;
+      --heading: #f1f5f9;
+      --sub-heading: #7dd3fc;
+      --muted: #8b9bb4;
+      --label-zh: #94a3b8;
+      --placeholder: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --secondary: #243049;
+      --secondary-hover: #2f3f5e;
+      --toast: #4ade80;
+      --error: #f87171;
+      --release-title: #fcd34d;
+      --tier-std-bg: rgba(59, 130, 246, 0.18);
+      --tier-std-text: #93c5fd;
+      --tier-good-bg: rgba(34, 197, 94, 0.18);
+      --tier-good-text: #86efac;
+
+      --metric-head-bg: rgba(56, 189, 248, 0.14);
+      --metric-head-text: #e0f2fe;
+      --metric-head-zh: #7dd3fc;
+      --metric-cell-bg: rgba(15, 23, 42, 0.92);
+      --metric-border: rgba(125, 211, 252, 0.34);
+      --val-good: #4ade80;
+      --val-std: #60a5fa;
+      --val-low: #fbbf24;
+
+      --shadow-card: 0 12px 30px rgba(2, 6, 23, 0.35);
+      --shadow-popover: 0 12px 28px rgba(2, 6, 23, 0.45);
+      --backdrop: rgba(2, 6, 23, 0.68);
+    }
+
+    body.light {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: rgba(37, 99, 235, 0.04);
+      --surface-cell: #fafbfd;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #334155;
+      --heading: #0f172a;
+      --sub-heading: #1e40af;
+      --muted: #64748b;
+      --label-zh: #475569;
+      --placeholder: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --secondary: #eef2f6;
+      --secondary-hover: #e2e8f0;
+      --toast: #15803d;
+      --error: #b91c1c;
+      --release-title: #b45309;
+      --tier-std-bg: #dbeafe;
+      --tier-std-text: #1e3a8a;
+      --tier-good-bg: #dcfce7;
+      --tier-good-text: #14532d;
+
+      --metric-head-bg: #e0f2fe;
+      --metric-head-text: #0c4a6e;
+      --metric-head-zh: #0369a1;
+      --metric-cell-bg: #f0f9ff;
+      --metric-border: rgba(2, 132, 199, 0.32);
+      --val-good: #15803d;
+      --val-std: #1d4ed8;
+      --val-low: #b45309;
+
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-popover: 0 12px 24px rgba(15, 23, 42, 0.12);
+      --backdrop: rgba(15, 23, 42, 0.38);
+    }
+
+    * { box-sizing: border-box; font-family: "Lexend", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 18px 36px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1360px; margin: 0 auto; }
+
+    /* Animasi Login / Lock / Logout */
+    @keyframes authEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes authExit {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.985);
+        filter: blur(4px);
+      }
+    }
+
+    @keyframes authShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes authPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .anim-auth-enter {
+      animation: authEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-auth-exit {
+      animation: authExit 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+      pointer-events: none;
+    }
+    .anim-shake {
+      animation: authShake 0.34s ease;
+    }
+
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--backdrop);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .auth-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .auth-overlay-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 22px 28px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-popover);
+      min-width: 220px;
+    }
+    .auth-overlay-icon {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      animation: authPulse 1.1s ease-in-out infinite;
+    }
+    .auth-overlay-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      border-top-color: var(--accent);
+      animation: spinRing 0.85s linear infinite;
+    }
+    .auth-overlay-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .btn-loading {
+      position: relative;
+      pointer-events: none;
+    }
+    .btn-loading::after {
+      content: "";
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      margin-left: 8px;
+      vertical-align: -2px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      animation: spinRing 0.7s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-auth-enter,
+      .anim-auth-exit,
+      .anim-shake,
+      .auth-overlay-icon,
+      .auth-overlay-ring,
+      .btn-loading::after {
+        animation: none !important;
+      }
+      .auth-overlay {
+        transition: none !important;
+      }
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .topbar h1 { margin: 0; font-size: 18px; font-weight: 700; color: var(--heading); letter-spacing: -0.01em; }
+    .user-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .user-chip strong { color: var(--heading); }
+    .log-history-box {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      line-height: 1.25;
+    }
+    .log-actor {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .log-ph-time {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .log-editor {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sub-heading);
+      margin-top: 2px;
+    }
+    .role-badge-super {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    body.light .role-badge-super { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .role-badge-supervisor {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    body.light .role-badge-supervisor { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    .role-badge-user {
+      background: var(--secondary);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .auth-badge-login {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--toast);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .auth-badge-logout {
+      background: rgba(59, 130, 246, 0.18);
+      color: var(--val-std);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .auth-badge-fail {
+      background: rgba(248, 113, 113, 0.18);
+      color: var(--error);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .clock-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .clock-strip { grid-template-columns: 1fr; } }
+    .clock-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .clock-region { font-size: 12px; font-weight: 700; color: var(--sub-heading); letter-spacing: 0.02em; }
+    .clock-date { font-size: 12px; color: var(--muted); }
+    .clock-time { font-size: 16px; font-weight: 700; color: var(--heading); letter-spacing: 0.02em; }
+
+    select, input, textarea, button {
+      background: var(--surface-2);
+      color: var(--heading);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(59, 130, 246, 0.45); border-color: var(--accent); }
+    button { background: var(--accent); border-color: var(--accent); color: #ffffff; cursor: pointer; font-weight: 600; }
+    button:hover:not(:disabled) { background: var(--accent-hover); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary { background: var(--secondary); border-color: var(--border); color: var(--heading); }
+    button.secondary:hover:not(:disabled) { background: var(--secondary-hover); border-color: var(--border-strong); }
+    button.success { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+    button.success:hover:not(:disabled) { background: #15803d; }
+    button.warning-btn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.35); color: var(--release-title); }
+    button.warning-btn:hover:not(:disabled) { background: #d97706; border-color: #d97706; color: #ffffff; }
+    button.danger { background: rgba(220, 38, 38, 0.14); border-color: rgba(220, 38, 38, 0.35); color: var(--error); padding: 6px 10px; font-size: 12px; }
+    button.danger:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+    button.row-btn { padding: 6px 10px; font-size: 12px; }
+    .topbar button.danger { padding: 8px 11px; font-size: 13px; }
+    button.theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; font-size: 16px; line-height: 1; }
+    .find-sheet-input { width: 215px; }
+
+    .detail-layout { display: flex; flex-direction: column; gap: 18px; }
+    .info-rules-row {
+      display: grid;
+      grid-template-columns: 0.95fr 1.35fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .info-rules-row { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .detail-layout .card,
+    .info-rules-row .card {
+      margin-bottom: 0;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--heading); }
+
+    .form-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 820px) { .form-row { grid-template-columns: repeat(2, 1fr); } }
+    .form-row label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; line-height: 1.35; }
+    .form-row label .zh { display: block; color: var(--label-zh); font-size: 11px; }
+    .form-row input { width: 100%; }
+    .hint { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+    .preview-calc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      align-items: center;
+    }
+    .preview-metric {
+      background: var(--metric-cell-bg);
+      border: 1px solid var(--metric-border);
+      padding: 4px 10px;
+      border-radius: 7px;
+      color: var(--metric-head-text);
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 11px; text-align: left; white-space: nowrap; }
+    th:not(:last-child), td:not(:last-child) { border-right: 1px solid var(--border); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-hover); }
+    th { background: var(--surface-2); color: var(--label-zh); font-weight: 600; line-height: 1.35; vertical-align: middle; }
+    th .zh { display: block; font-size: 11px; color: var(--sub-heading); font-weight: 500; margin-top: 2px; }
+    td[contenteditable="true"] { cursor: text; background: var(--surface-cell); }
+    td[contenteditable="true"]:focus { outline: 2px solid rgba(59, 130, 246, 0.5); outline-offset: -2px; background: var(--surface-2); }
+
+    th.metric-col {
+      background: var(--metric-head-bg);
+      color: var(--metric-head-text);
+      border-left: 1.5px solid var(--metric-border);
+      border-right: 1.5px solid var(--metric-border);
+      box-shadow: inset 0 -2px 0 var(--metric-border);
+    }
+    th.metric-col .zh {
+      color: var(--metric-head-zh);
+      font-weight: 600;
+    }
+    td.metric-col {
+      background: var(--metric-cell-bg);
+      border-left: 1.5px solid var(--metric-border);
+      border-right: 1.5px solid var(--metric-border);
+      font-weight: 700;
+    }
+    tbody tr:hover td.metric-col {
+      filter: brightness(1.06);
+    }
+    .val-good { color: var(--val-good); }
+    .val-std { color: var(--val-std); }
+    .val-low { color: var(--val-low); }
+
+    .badge-good { background: #16a34a; color: #fff; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .badge-std { background: #2563eb; color: #fff; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .badge-warn { background: #d97706; color: #fff; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .status-active { color: var(--toast); font-weight: 600; font-size: 12px; }
+    .status-inactive { color: var(--error); font-weight: 600; font-size: 12px; }
+
+    .meta-stack { display: flex; flex-direction: column; gap: 10px; }
+    .meta-stack label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .meta-stack input { width: 100%; }
+    textarea { width: 100%; min-height: 70px; resize: vertical; }
+    #metaNote::placeholder { color: var(--placeholder); opacity: 0.85; }
+    .paste-box { min-height: 104px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; margin-bottom: 10px; }
+
+    .rules-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: start; }
+    @media (max-width: 680px) { .rules-grid { grid-template-columns: 1fr; } }
+    .tier-stack { display: flex; flex-direction: column; gap: 10px; }
+    .tier-box { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); font-size: 12px; }
+    .tier-head { padding: 7px 11px; font-weight: 700; }
+    .tier-std { background: var(--tier-std-bg); color: var(--tier-std-text); }
+    .tier-good { background: var(--tier-good-bg); color: var(--tier-good-text); }
+    .tier-body { padding: 8px 11px; background: var(--surface-2); }
+    .tier-body ul { margin: 2px 0 0; padding-left: 16px; }
+    .tier-body li { margin-bottom: 2px; }
+    .toast { font-size: 12px; color: var(--toast); font-weight: 600; }
+    .toast-err { font-size: 12px; color: var(--error); font-weight: 600; }
+    .picker-popover { position: fixed; z-index: 999; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px; box-shadow: var(--shadow-popover); display: none; }
+    .picker-popover.open { display: block; }
+
+    .summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .summary-row { grid-template-columns: 1fr; } }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { font-size: 22px; font-weight: 700; color: var(--heading); }
+    .home-header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .home-header h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--heading); }
+    .home-toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+    .page-size-input { width: 68px; padding: 6px 8px; font-size: 12px; }
+
+    .add-sheet-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      animation: authEnter 0.24s ease both;
+    }
+    .add-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 900px) { .add-sheet-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .add-sheet-grid { grid-template-columns: 1fr; } }
+    .add-sheet-grid label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .add-sheet-grid input { width: 100%; }
+    .draft-badge { font-size: 11.5px; color: var(--sub-heading); font-weight: 600; }
+
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .page-buttons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .page-btn { padding: 6px 11px; font-size: 12px; min-width: 34px; }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .admin-create-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 960px) { .admin-create-grid { grid-template-columns: repeat(2, 1fr); } }
+    .admin-create-grid label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .admin-create-grid input, .admin-create-grid select { width: 100%; }
+    .admin-perm-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+    @media (max-width: 780px) { .admin-perm-groups { grid-template-columns: 1fr; } }
+    .perm-group-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .perm-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sub-heading);
+      margin-bottom: 8px;
+    }
+    .perm-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--heading); cursor: pointer; }
+    .perm-check input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--accent); }
+
+    .login-screen { min-height: calc(100vh - 40px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .login-card { width: 100%; max-width: 390px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-card); }
+    .login-card h2 { margin: 0 0 6px; font-size: 18px; color: var(--heading); }
+    .login-card p { margin: 0 0 16px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .login-field { margin-bottom: 12px; }
+    .login-field label { display: block; font-size: 12px; color: var(--label-zh); margin-bottom: 5px; }
+    .login-field input { width: 100%; }
+    .login-error { font-size: 12px; color: var(--error); min-height: 18px; margin-bottom: 10px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1200; background: var(--backdrop); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; padding: 22px; box-shadow: var(--shadow-card); }
+    .modal-card.wide { max-width: 620px; }
+    .modal-card h3 { margin: 0 0 12px; font-size: 16px; color: var(--heading); }
+    .history-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .history-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-size: 12px; }
+    .history-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .history-diff { color: var(--heading); font-weight: 600; }
+    .diff-old { color: var(--error); text-decoration: line-through; }
+    .diff-new { color: var(--toast); }
+  </style>
+</head>
+<body>
+<div id="authOverlay" class="auth-overlay" aria-live="polite" role="status">
+  <div class="auth-overlay-card">
+    <div class="auth-overlay-icon">
+      <div class="auth-overlay-ring"></div>
+      <span id="authOverlayIcon">🔓</span>
+    </div>
+    <div id="authOverlayText" class="auth-overlay-text">Memproses...</div>
+  </div>
+</div>
+
+<div id="loginScreen" class="login-screen">
+  <form class="login-card" onsubmit="handleLoginSubmit(event)">
+    <h2>Fengkong Login</h2>
+    <p id="loginDesc">Masuk menggunakan akun & password kamu.</p>
+    <div class="login-field">
+      <label for="loginUsernameInput">Username Akun</label>
+      <input
+        type="text"
+        id="loginUsernameInput"
+        autocomplete="username"
+        placeholder="Masukkan username"
+        required
+      />
+    </div>
+    <div class="login-field">
+      <label for="loginPasswordInput">Password</label>
+      <input
+        type="password"
+        id="loginPasswordInput"
+        autocomplete="current-password"
+        placeholder="Masukkan password"
+        required
+      />
+    </div>
+    <div id="loginError" class="login-error"></div>
+    <button type="submit" id="loginSubmitBtn" style="width:100%;">Masuk</button>
+  </form>
+</div>
+
+<div id="appRoot" class="container" style="display:none;">
+  <div class="topbar">
+    <div class="title-wrap">
+      <h1 id="pageTitle">Beranda</h1>
+      <span class="user-chip" id="currentUserChip">Akun: -</span>
+    </div>
+    <div class="controls">
+      <button id="btnBackHome" class="secondary" style="display:none;" onclick="goHome()">← Beranda</button>
+      <button id="btnSuperadminPanel" class="warning-btn" style="display:none;" onclick="openSuperadminView()">Kelola Akun & Izin</button>
+      <input
+        type="text"
+        id="findSheetInput"
+        class="find-sheet-input"
+        placeholder="Cari ID / Platform / Telepon..."
+        oninput="onSearchHomeInput()"
+        onkeydown="handleFindSheetKey(event)"
+        title="Ketik ID, nama platform, INV CODE, atau nomor telepon untuk mencari"
+      />
+      <button id="btnAddSheetTop" class="success" onclick="addSheet()">+ Tambah ID / Platform</button>
+      <button type="button" id="btnRefreshData" class="secondary" onclick="handleManualRefresh()" title="Sinkronkan & muat ulang data dari server">↻ Refresh</button>
+      <button class="secondary" onclick="openChangePasswordModal()">Ubah Password</button>
+      <button
+        type="button"
+        class="secondary theme-btn"
+        data-theme-toggle
+        onclick="toggleTheme()"
+        title="Ganti tema Dark / Light"
+        aria-label="Ganti tema Dark / Light"
+      >🌙</button>
+      <button class="secondary" onclick="lockApp()" title="Lock/Logout" aria-label="Lock/Logout">Lock/Logout</button>
+    </div>
+  </div>
+
+  <div class="clock-strip" aria-label="Waktu Filipina dan India">
+    <div class="clock-card">
+      <div>
+        <div class="clock-region">🇵🇭 Waktu Filipina (PHT · UTC+8)</div>
+        <div class="clock-date" id="phDateText">-</div>
+      </div>
+      <div class="clock-time" id="phTimeText">--:--:--</div>
+    </div>
+    <div class="clock-card">
+      <div>
+        <div class="clock-region">🇮🇳 Waktu India (IST · UTC+5:30)</div>
+        <div class="clock-date" id="inDateText">-</div>
+      </div>
+      <div class="clock-time" id="inTimeText">--:--:--</div>
+    </div>
+  </div>
+
+  <div id="homeView">
+    <div id="addSheetPanel" class="add-sheet-panel" style="display:none;">
+      <div class="home-header" style="margin-bottom:10px;">
+        <h2>Tambah ID & Platform</h2>
+        <span id="addSheetDraftStatus" class="draft-badge"></span>
+      </div>
+      <form onsubmit="handleAddSheetSubmit(event)">
+        <div class="add-sheet-grid">
+          <div>
+            <label for="newSheetPlatform">Nama Platform</label>
+            <input type="text" id="newSheetPlatform" oninput="saveAddSheetDraft()" placeholder="cth: KHELV.COM" required />
+          </div>
+          <div>
+            <label for="newSheetAccountId">ID</label>
+            <input type="text" id="newSheetAccountId" oninput="saveAddSheetDraft()" placeholder="cth: 14779453" required />
+          </div>
+          <div>
+            <label for="newSheetInvCode">INV CODE</label>
+            <input type="text" id="newSheetInvCode" oninput="saveAddSheetDraft()" placeholder="Opsional" />
+          </div>
+          <div>
+            <label for="newSheetPhone">Nomor Telepon</label>
+            <input type="tel" id="newSheetPhone" oninput="saveAddSheetDraft()" placeholder="Opsional" />
+          </div>
+        </div>
+        <div class="login-field" style="margin-bottom:12px;">
+          <label for="newSheetNote">Catatan Awal (Opsional)</label>
+          <input type="text" id="newSheetNote" oninput="saveAddSheetDraft()" placeholder="cth: Jangan direlease dulu" />
+        </div>
+        <div class="btn-group">
+          <button type="submit" class="success">Simpan & Buka Detail</button>
+          <button type="button" class="secondary" onclick="closeAddSheetPanel(false)">Tutup (Simpan Draft)</button>
+          <button type="button" class="danger" onclick="closeAddSheetPanel(true)">Batal & Hapus Draft</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="summary-row" id="homeSummaryRow">
+      <div class="stat-box">
+        <div class="stat-label">Total Tersimpan (ID / Platform)</div>
+        <div class="stat-value" id="sumSavedCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Total Baris Log Tersimpan</div>
+        <div class="stat-value" id="sumLogRows">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Total Deposit Tersimpan</div>
+        <div class="stat-value" id="sumDepositAmt">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="home-header">
+        <h2>List ID & Nama Platform</h2>
+        <div class="home-toolbar-right">
+          <span class="toast" id="statusMsg"></span>
+          <label for="pageSizeSelect">Tampil / page:</label>
+          <select id="pageSizeSelect" onchange="handlePageSizeSelect(this.value)">
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+            <option value="custom">Custom...</option>
+          </select>
+          <input
+            type="number"
+            id="customPageSizeInput"
+            class="page-size-input"
+            min="1"
+            max="500"
+            style="display:none;"
+            placeholder="Jml"
+            title="Masukkan jumlah baris per halaman"
+            onchange="applyCustomPageSize(this.value)"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();applyCustomPageSize(this.value);}"
+          />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Platform</th>
+              <th>INV CODE</th>
+              <th>Nomor Telepon</th>
+              <th>Jumlah Log</th>
+              <th>Total Deposit</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="homeListBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-bar" id="homePaginationBar"></div>
+    </div>
+  </div>
+
+  <div id="detailView" style="display:none;">
+    <div class="detail-layout">
+      <div class="card">
+        <h2>Input Log Harian</h2>
+        <div class="form-row">
+          <div>
+            <label>Date<span class="zh">日期</span></label>
+            <input
+              type="text"
+              id="inDate"
+              tabindex="0"
+              placeholder="cth: 09 DEC"
+              ondblclick="openDatePopover(event)"
+            />
+            <div class="hint">Tab untuk geser · 2x klik pilih tanggal</div>
+          </div>
+          <div>
+            <label>Deposit Number<span class="zh">存款笔数</span></label>
+            <input type="number" id="inDepNum" tabindex="0" step="any" oninput="updatePreview()" placeholder="0" />
+          </div>
+          <div>
+            <label>First Recharge<span class="zh">首充</span></label>
+            <input type="number" id="inFirstRecharge" tabindex="0" step="any" oninput="updatePreview()" placeholder="0" />
+          </div>
+          <div>
+            <label>Deposit Amount<span class="zh">存款金额</span></label>
+            <input type="number" id="inDepAmt" tabindex="0" step="any" oninput="updatePreview()" placeholder="0" />
+          </div>
+          <div>
+            <label>Total Betting<span class="zh">总投注额</span></label>
+            <input type="number" id="inBet" tabindex="0" step="any" oninput="updatePreview()" placeholder="0" />
+          </div>
+        </div>
+        <div class="preview-calc">
+          <div class="preview-metric">TO (流水): <strong id="prevTO">x0</strong></div>
+          <div class="preview-metric">Avg Member Deposit (会员平均存款金额): <strong id="prevAvg">0</strong></div>
+          <div>Status: <span id="prevStatus">-</span></div>
+        </div>
+        <div class="btn-group">
+          <button onclick="addLog()">+ Simpan Baris</button>
+          <button class="secondary" onclick="copyLogsToClipboard()">Salin Baris (Format Notepad)</button>
+        </div>
+      </div>
+
+      <div class="card" id="smartPasteCard">
+        <h2>Smart Paste dari Notepad / Spreadsheet</h2>
+        <div class="hint" style="margin-bottom:8px;">
+          Paste teks dari Google Sheets / Notepad (misal: <code>29 Nov	46	2	395,465	5,374,754</code>) ke kotak ini atau langsung ke tabel di bawah.
+        </div>
+        <textarea
+          id="smartPasteArea"
+          class="paste-box"
+          placeholder="Contoh:
+29 Nov	46	2	395,465	5,374,754
+30 Nov	45	3	234,255	2,657,608"
+          onpaste="handleSmartPasteEvent(event)"
+        ></textarea>
+        <div class="btn-group">
+          <button class="success" onclick="parseAndImportText()">Import ke Tabel</button>
+          <button class="secondary" onclick="pasteFromSystemClipboard()">Paste dari Clipboard</button>
+          <button class="secondary" onclick="clearPasteArea()">Bersihkan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tabel Log Harian</h2>
+        <div class="hint" style="margin-bottom:10px;">
+          Tanggal otomatis terurut <strong>A–Z</strong>. Kolom <strong>TO</strong> & <strong>Avg Member Deposit</strong> dikontraskan sebagai patokan. Kolom <strong>Oleh</strong> mencatat pembuat serta riwayat edit (Superadmin bisa cek detail riwayat edit tiap baris).
+        </div>
+        <div class="table-wrap" tabindex="0" onpaste="handleTablePaste(event)">
+          <table>
+            <thead>
+              <tr>
+                <th>Date<span class="zh">日期</span></th>
+                <th>Deposit Number<span class="zh">存款笔数</span></th>
+                <th>First Recharge<span class="zh">首充</span></th>
+                <th>Deposit Amount<span class="zh">存款金额</span></th>
+                <th>Total Betting<span class="zh">总投注额</span></th>
+                <th class="metric-col">TO<span class="zh">流水</span></th>
+                <th class="metric-col">Avg Member Deposit<span class="zh">会员平均存款金额</span></th>
+                <th>Tier</th>
+                <th>Oleh (Waktu PH)</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-rules-row">
+        <div class="card">
+          <h2>Info ID, Platform, INV CODE & Telepon</h2>
+          <div class="meta-stack">
+            <div>
+              <label for="metaId">ID</label>
+              <input type="text" id="metaId" oninput="saveMeta()" placeholder="Masukkan ID" />
+            </div>
+            <div>
+              <label for="metaPlatform">Nama Platform</label>
+              <input type="text" id="metaPlatform" oninput="saveMeta()" placeholder="Nama platform" />
+            </div>
+            <div>
+              <label for="metaInv">INV CODE</label>
+              <input type="text" id="metaInv" oninput="saveMeta()" placeholder="Masukkan INV CODE" />
+            </div>
+            <div>
+              <label for="metaPhone">Nomor Telepon</label>
+              <input type="tel" id="metaPhone" oninput="saveMeta()" placeholder="cth: +63 912 345 6789" />
+            </div>
+            <div>
+              <label for="metaNote">Note / Catatan</label>
+              <textarea id="metaNote" oninput="saveMeta()" placeholder="Jangan direlease dulu"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Standard ADV & Rules</h2>
+          <div class="rules-grid">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Deposit Number<span class="zh">存款笔数</span></th>
+                    <th>Standard ADV</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>10</td><td>3,000</td></tr>
+                  <tr><td>20</td><td>6,000</td></tr>
+                  <tr><td>30</td><td>9,000</td></tr>
+                  <tr><td>50</td><td>15,000</td></tr>
+                  <tr><td>80</td><td>24,000</td></tr>
+                  <tr><td>100</td><td>30,000</td></tr>
+                  <tr><td>200</td><td>60,000</td></tr>
+                  <tr><td>300</td><td>90,000</td></tr>
+                  <tr><td>500</td><td>150,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tier-stack">
+              <div style="font-size:12px;font-weight:700;color:var(--release-title);">FIRST RELEASE : 20% - 30%</div>
+
+              <div class="tier-box">
+                <div class="tier-head tier-std">STANDARD - FIRST RELEASE 20%</div>
+                <div class="tier-body">
+                  <ul>
+                    <li>AVERAGE DEPOSIT EACH MEMBER : 1000</li>
+                    <li>TURN OVER : 3X</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="tier-box">
+                <div class="tier-head tier-good">GOOD - FIRST RELEASE 30%</div>
+                <div class="tier-body">
+                  <ul>
+                    <li>AVERAGE DEPOSIT EACH MEMBER : 1500 ++</li>
+                    <li>TURN OVER : 5X ++</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="superadminView" style="display:none;">
+    <div class="card">
+      <h2>Buat Akun Baru (Pilih Role & Fitur)</h2>
+      <form onsubmit="handleCreateUserSubmit(event)">
+        <div class="admin-create-grid">
+          <div>
+            <label for="newUserUsername">Username</label>
+            <input type="text" id="newUserUsername" placeholder="cth: staff_01" required />
+          </div>
+          <div>
+            <label for="newUserName">Nama Tampilan</label>
+            <input type="text" id="newUserName" placeholder="cth: Budi" required />
+          </div>
+          <div>
+            <label for="newUserPassword">Password Awal</label>
+            <input type="text" id="newUserPassword" placeholder="Password akun" required />
+          </div>
+          <div>
+            <label for="newUserRole">Role Akun</label>
+            <select id="newUserRole" onchange="applyRolePresetToCreateForm(this.value)">
+              <option value="user" selected>Anggota (user)</option>
+              <option value="supervisor">Supervisor (supervisor)</option>
+              <option value="superadmin">Superadmin (superadmin)</option>
+            </select>
+          </div>
+          <div>
+            <label> </label>
+            <button type="submit" class="success" style="width:100%;">+ Buat Akun</button>
+          </div>
+        </div>
+
+        <div class="admin-perm-groups">
+          <div class="perm-group-box">
+            <div class="perm-group-title">Izin Data & Log</div>
+            <div class="btn-group" style="gap:14px;">
+              <label class="perm-check"><input type="checkbox" id="newPermDeleteSheet" /> Hapus ID/Platform</label>
+              <label class="perm-check"><input type="checkbox" id="newPermDeleteOwnLog" checked /> Hapus Log Sendiri</label>
+              <label class="perm-check"><input type="checkbox" id="newPermDeleteAnyLog" /> Hapus Log Akun Lain</label>
+              <label class="perm-check"><input type="checkbox" id="newPermEditLog" checked /> Edit Log</label>
+            </div>
+          </div>
+          <div class="perm-group-box">
+            <div class="perm-group-title">Akses Fitur Modul</div>
+            <div class="btn-group" style="gap:14px;">
+              <label class="perm-check"><input type="checkbox" id="newFeatManageSheets" checked /> Kelola ID/Platform</label>
+              <label class="perm-check"><input type="checkbox" id="newFeatSmartPaste" checked /> Smart Paste & Import</label>
+              <label class="perm-check"><input type="checkbox" id="newFeatViewStats" checked /> Statistik Beranda</label>
+              <label class="perm-check"><input type="checkbox" id="newFeatViewAuthLogs" /> Lihat Riwayat Login/Logout</label>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="home-header">
+        <h2>Daftar Akun & Pengaturan Role / Fitur / Izin</h2>
+        <span class="toast" id="adminStatusMsg"></span>
+      </div>
+      <div class="hint" style="margin-bottom:12px;">
+        Hanya <strong>Superadmin</strong> yang bisa membuat akun, memilih role, mengatur akses fitur, mengganti password akun lain, dan melihat riwayat login/logout user lain.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Nama</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Hapus ID</th>
+              <th>Hapus Log Sendiri</th>
+              <th>Hapus Log Lain</th>
+              <th>Edit Log</th>
+              <th>Smart Paste</th>
+              <th>Lihat Auth Log</th>
+              <th>Aksi Akun</th>
+            </tr>
+          </thead>
+          <tbody id="superadminUsersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="home-header">
+        <h2>Riwayat Login & Logout User</h2>
+        <div class="btn-group">
+          <select id="authLogFilterUser" onchange="renderAuthLogs()">
+            <option value="">Semua User</option>
+          </select>
+          <select id="authLogFilterEvent" onchange="renderAuthLogs()">
+            <option value="">Semua Event</option>
+            <option value="LOGIN">LOGIN</option>
+            <option value="LOGOUT">LOGOUT</option>
+            <option value="LOGIN_FAILED">LOGIN_FAILED</option>
+          </select>
+          <button type="button" class="secondary row-btn" onclick="syncAuthLogsFromServer(true)">↻ Sync</button>
+          <button type="button" class="danger" onclick="clearAuthLogs()">Bersihkan</button>
+        </div>
+      </div>
+      <div class="hint" style="margin-bottom:12px;">
+        Mencatat setiap aktivitas <strong>LOGIN</strong>, <strong>LOGOUT</strong>, dan <strong>LOGIN_FAILED</strong> (waktu PHT). Tersimpan lokal di browser & otomatis disinkronkan ke <code>/api/auth-logs</code> jika endpoint server aktif.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu (PHT)</th>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Event</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="superadminAuthLogsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="changePassModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'changePassModal')">
+  <div class="modal-card">
+    <h3 id="changePassTitle">Ubah Password</h3>
+    <form onsubmit="handleChangePasswordSubmit(event)">
+      <div class="login-field" id="oldPassFieldWrap">
+        <label for="oldPassInput">Password Saat Ini</label>
+        <input type="password" id="oldPassInput" autocomplete="current-password" />
+      </div>
+      <div class="login-field">
+        <label for="newPassInput">Password Baru</label>
+        <input type="password" id="newPassInput" autocomplete="new-password" required />
+      </div>
+      <div class="login-field">
+        <label for="repeatNewPassInput">Ulangi Password Baru</label>
+        <input type="password" id="repeatNewPassInput" autocomplete="new-password" required />
+      </div>
+      <div id="changePassError" class="login-error"></div>
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button type="button" class="secondary" onclick="closeChangePasswordModal()">Batal</button>
+        <button type="submit" class="success">Simpan Password</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="editHistoryModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'editHistoryModal')">
+  <div class="modal-card wide">
+    <h3 id="editHistoryTitle">Riwayat Edit Baris</h3>
+    <div id="editHistoryList" class="history-list"></div>
+    <div class="btn-group" style="justify-content:flex-end;">
+      <button type="button" class="secondary" onclick="closeEditHistoryModal()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div id="datePopover" class="picker-popover">
+  <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Pilih Tanggal</div>
+  <input type="date" id="popoverDateInput" onchange="applyPopoverDate(this.value)" />
+</div>
+
+<script>
+  const STORAGE_KEY = 'fengkong_sheets_v1';
+  const USERS_KEY = 'fengkong_users_v1';
+  const AUTH_LOGS_KEY = 'fengkong_auth_logs_v1';
+  const SESSION_KEY = 'fengkong_session_user_v1';
+  const THEME_KEY = 'fengkong_theme_v1';
+  const PAGE_SIZE_KEY = 'fengkong_home_page_size_v1';
+  const ADD_SHEET_DRAFT_KEY = 'fengkong_add_sheet_draft_v1';
+  const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const FIELD_LABELS = {
+    date: 'Date',
+    depNum: 'Deposit Number',
+    firstRecharge: 'First Recharge',
+    depAmt: 'Deposit Amount',
+    bet: 'Total Betting'
+  };
+
+  let currentView = 'home';
+  let homeCurrentPage = 1;
+  let homePageSize = loadHomePageSize();
+  let passwordTargetUsername = null;
+  let isSyncingFromServer = false;
+  let isSavingToServer = false;
+  let hasPendingServerSync = false;
+  let serverSyncTimer = null;
+  let serverRetryTimer = null;
+  let authLogs = loadAuthLogs();
+
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function playElementAnimation(el, className, durationMs) {
+    return new Promise(resolve => {
+      if (!el || prefersReducedMotion()) {
+        resolve();
+        return;
+      }
+      el.classList.remove('anim-auth-enter', 'anim-auth-exit', 'anim-shake');
+      void el.offsetWidth;
+      el.classList.add(className);
+      const timer = setTimeout(() => {
+        el.classList.remove(className);
+        resolve();
+      }, durationMs);
+      el.addEventListener('animationend', () => {
+        clearTimeout(timer);
+        el.classList.remove(className);
+        resolve();
+      }, { once: true });
+    });
+  }
+
+  function showAuthOverlay(icon, text) {
+    const overlay = document.getElementById('authOverlay');
+    const iconEl = document.getElementById('authOverlayIcon');
+    const textEl = document.getElementById('authOverlayText');
+    if (!overlay) return;
+    if (iconEl) iconEl.textContent = icon;
+    if (textEl) textEl.textContent = text;
+    overlay.classList.add('open');
+  }
+
+  function hideAuthOverlay() {
+    const overlay = document.getElementById('authOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('open');
+  }
+
+  function setLoginButtonLoading(isLoading) {
+    const btn = document.getElementById('loginSubmitBtn');
+    if (!btn) return;
+    btn.disabled = isLoading;
+    btn.classList.toggle('btn-loading', isLoading);
+    btn.textContent = isLoading ? 'Memeriksa...' : 'Masuk';
+  }
+
+  function loadAuthLogs() {
+    try {
+      const raw = localStorage.getItem(AUTH_LOGS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAuthLogs() {
+    try {
+      localStorage.setItem(AUTH_LOGS_KEY, JSON.stringify(authLogs.slice(0, 500)));
+    } catch {}
+  }
+
+  async function recordAuthEvent({ username, role = 'user', event, detail = '' }) {
+    const entry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      username: String(username || '-').toLowerCase(),
+      role: normalizeRole(role),
+      event: String(event || 'LOGIN'),
+      detail: String(detail || ''),
+      timePH: formatPHCreatedStamp(new Date())
+    };
+    authLogs = [entry, ...authLogs].slice(0, 500);
+    saveAuthLogs();
+
+    try {
+      await fetch('/api/auth-logs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      });
+    } catch {}
+
+    if (currentView === 'superadmin' && isSuperadmin()) {
+      renderAuthLogs();
+    }
+  }
+
+  async function syncAuthLogsFromServer(showNotice = false) {
+    try {
+      const res = await fetch('/api/auth-logs', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data?.ok && Array.isArray(data.logs)) {
+        const byId = new Map();
+        [...data.logs, ...authLogs].forEach(item => {
+          if (item && item.id) byId.set(item.id, item);
+        });
+        authLogs = Array.from(byId.values())
+          .sort((a, b) => String(b.id).localeCompare(String(a.id)))
+          .slice(0, 500);
+        saveAuthLogs();
+        renderAuthLogs();
+        if (showNotice) showAdminToast('Riwayat login/logout disinkronkan.');
+      }
+    } catch {}
+  }
+
+  function clearAuthLogs() {
+    if (!isSuperadmin()) return;
+    if (!confirm('Hapus semua riwayat login/logout yang tersimpan di browser?')) return;
+    authLogs = [];
+    saveAuthLogs();
+    renderAuthLogs();
+    showAdminToast('Riwayat login/logout dibersihkan.');
+  }
+
+  function normalizeRole(role) {
+    if (role === 'superadmin') return 'superadmin';
+    if (role === 'supervisor') return 'supervisor';
+    return 'user';
+  }
+
+  function normalizeFeatures(role, raw = {}) {
+    if (role === 'superadmin') {
+      return {
+        canManageSheets: true,
+        canSmartPaste: true,
+        canViewStats: true,
+        canViewAuthLogs: true
+      };
+    }
+    return {
+      canManageSheets: raw?.canManageSheets !== false,
+      canSmartPaste: raw?.canSmartPaste !== false,
+      canViewStats: raw?.canViewStats !== false,
+      canViewAuthLogs: Boolean(raw?.canViewAuthLogs)
+    };
+  }
+
+  function renderRoleBadge(role) {
+    const r = normalizeRole(role);
+    if (r === 'superadmin') return '<span class="role-badge-super">SUPERADMIN</span>';
+    if (r === 'supervisor') return '<span class="role-badge-supervisor">SUPERVISOR</span>';
+    return '<span class="role-badge-user">ANGGOTA</span>';
+  }
+
+  function applyRolePresetToCreateForm(role) {
+    const r = normalizeRole(role);
+    const isSuper = r === 'superadmin';
+    const isSup = r === 'supervisor';
+
+    document.getElementById('newPermDeleteSheet').checked = isSuper || isSup;
+    document.getElementById('newPermDeleteOwnLog').checked = true;
+    document.getElementById('newPermDeleteAnyLog').checked = isSuper || isSup;
+    document.getElementById('newPermEditLog').checked = true;
+
+    document.getElementById('newFeatManageSheets').checked = true;
+    document.getElementById('newFeatSmartPaste').checked = true;
+    document.getElementById('newFeatViewStats').checked = true;
+    document.getElementById('newFeatViewAuthLogs').checked = isSuper;
+  }
+
+  function getAddSheetDraft() {
+    try {
+      const raw = localStorage.getItem(ADD_SHEET_DRAFT_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveAddSheetDraft() {
+    const draft = {
+      name: document.getElementById('newSheetPlatform')?.value || '',
+      accountId: document.getElementById('newSheetAccountId')?.value || '',
+      invCode: document.getElementById('newSheetInvCode')?.value || '',
+      phone: document.getElementById('newSheetPhone')?.value || '',
+      note: document.getElementById('newSheetNote')?.value || ''
+    };
+    try {
+      localStorage.setItem(ADD_SHEET_DRAFT_KEY, JSON.stringify(draft));
+    } catch {}
+    const statusEl = document.getElementById('addSheetDraftStatus');
+    if (statusEl) statusEl.textContent = 'Draft tersimpan otomatis';
+  }
+
+  function clearAddSheetDraft() {
+    try {
+      localStorage.removeItem(ADD_SHEET_DRAFT_KEY);
+    } catch {}
+    ['newSheetPlatform', 'newSheetAccountId', 'newSheetInvCode', 'newSheetPhone', 'newSheetNote'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const statusEl = document.getElementById('addSheetDraftStatus');
+    if (statusEl) statusEl.textContent = '';
+  }
+
+  function closeAddSheetPanel(discardDraft = false) {
+    const panel = document.getElementById('addSheetPanel');
+    if (discardDraft) {
+      clearAddSheetDraft();
+    }
+    if (panel) panel.style.display = 'none';
+  }
+
+  async function handleAddSheetSubmit(e) {
+    e.preventDefault();
+    if (!canUserFeature('canManageSheets')) {
+      alert('Akun kamu tidak memiliki akses fitur tambah ID / Platform.');
+      return;
+    }
+    const platform = document.getElementById('newSheetPlatform').value.trim();
+    const accId = document.getElementById('newSheetAccountId').value.trim();
+    const invCode = document.getElementById('newSheetInvCode').value.trim();
+    const phone = document.getElementById('newSheetPhone').value.trim();
+    const note = document.getElementById('newSheetNote').value.trim();
+
+    const newSheet = {
+      id: 'sheet-' + Date.now(),
+      name: platform || `Platform ${state.sheets.length + 1}`,
+      accountId: accId,
+      invCode,
+      phone,
+      note,
+      logs: []
+    };
+
+    state.sheets.push(newSheet);
+    state.activeId = newSheet.id;
+
+    document.getElementById('findSheetInput').value = '';
+    homeCurrentPage = 1;
+    clearAddSheetDraft();
+    closeAddSheetPanel(false);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    currentView = 'detail';
+    syncViewVisibility();
+    renderMeta();
+    renderLogs();
+    updatePreview();
+
+    await pushStateToServerNow();
+    showToast(`ID ${newSheet.accountId || '-'} berhasil ditambahkan.`);
+    document.getElementById('inDate')?.focus();
+  }
+
+  async function postUsersApi(payload) {
+    const res = await fetch('/api/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Gagal menyimpan perubahan akun ke server.');
+    }
+    return data;
+  }
+
+  function formatPHCreatedStamp(dateObj = new Date()) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Manila',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).formatToParts(dateObj);
+
+      const getPart = (type) => parts.find(p => p.type === type)?.value || '';
+      const day = getPart('day');
+      const month = getPart('month').toUpperCase();
+      const year = getPart('year');
+      const hour = getPart('hour');
+      const minute = getPart('minute');
+      const second = getPart('second');
+      return `${day} ${month} ${year} · ${hour}:${minute}:${second} PHT`;
+    } catch {
+      return `${dateObj.toISOString().slice(0, 19).replace('T', ' ')} PHT`;
+    }
+  }
+
+  function loadHomePageSize() {
+    try {
+      const raw = localStorage.getItem(PAGE_SIZE_KEY);
+      const n = parseInt(raw, 10);
+      if (Number.isFinite(n) && n >= 1 && n <= 500) return n;
+    } catch {}
+    return 5;
+  }
+
+  function saveHomePageSize(n) {
+    try {
+      localStorage.setItem(PAGE_SIZE_KEY, String(n));
+    } catch {}
+  }
+
+  function syncPageSizeControls() {
+    const sel = document.getElementById('pageSizeSelect');
+    const customInput = document.getElementById('customPageSizeInput');
+    if (!sel || !customInput) return;
+    const presetValues = ['5', '10', '15', '20', '50'];
+    if (presetValues.includes(String(homePageSize))) {
+      sel.value = String(homePageSize);
+      customInput.style.display = 'none';
+    } else {
+      sel.value = 'custom';
+      customInput.style.display = 'inline-block';
+      customInput.value = String(homePageSize);
+    }
+  }
+
+  function handlePageSizeSelect(val) {
+    const customInput = document.getElementById('customPageSizeInput');
+    if (val === 'custom') {
+      if (customInput) {
+        customInput.style.display = 'inline-block';
+        customInput.value = String(homePageSize);
+        customInput.focus();
+        customInput.select();
+      }
+      return;
+    }
+    if (customInput) customInput.style.display = 'none';
+    const n = parseInt(val, 10);
+    if (Number.isFinite(n) && n >= 1) {
+      homePageSize = Math.min(500, n);
+      homeCurrentPage = 1;
+      saveHomePageSize(homePageSize);
+      renderHomeView();
+    }
+  }
+
+  function applyCustomPageSize(rawVal) {
+    const n = parseInt(rawVal, 10);
+    if (!Number.isFinite(n) || n < 1) {
+      alert('Masukkan jumlah baris per halaman minimal 1.');
+      return;
+    }
+    homePageSize = Math.min(500, n);
+    homeCurrentPage = 1;
+    saveHomePageSize(homePageSize);
+    syncPageSizeControls();
+    renderHomeView();
+  }
+
+  function goToHomePage(page) {
+    homeCurrentPage = Math.max(1, page);
+    renderHomeView();
+  }
+
+  function onSearchHomeInput() {
+    homeCurrentPage = 1;
+    renderHomeView();
+  }
+
+  function updateWorldClocks() {
+    const now = new Date();
+    const dateOpts = {
+      weekday: 'short',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    };
+    const timeOpts = {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    };
+
+    try {
+      const phDateEl = document.getElementById('phDateText');
+      const phTimeEl = document.getElementById('phTimeText');
+      if (phDateEl && phTimeEl) {
+        phDateEl.textContent = new Intl.DateTimeFormat('id-ID', { ...dateOpts, timeZone: 'Asia/Manila' }).format(now);
+        phTimeEl.textContent = new Intl.DateTimeFormat('en-GB', { ...timeOpts, timeZone: 'Asia/Manila' }).format(now);
+      }
+
+      const inDateEl = document.getElementById('inDateText');
+      const inTimeEl = document.getElementById('inTimeText');
+      if (inDateEl && inTimeEl) {
+        inDateEl.textContent = new Intl.DateTimeFormat('id-ID', { ...dateOpts, timeZone: 'Asia/Kolkata' }).format(now);
+        inTimeEl.textContent = new Intl.DateTimeFormat('en-GB', { ...timeOpts, timeZone: 'Asia/Kolkata' }).format(now);
+      }
+    } catch {}
+  }
+
+  function getSavedTheme() {
+    try {
+      const t = localStorage.getItem(THEME_KEY);
+      return t === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  }
+
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    document.body.classList.toggle('light', isLight);
+    try {
+      localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
+    } catch {}
+
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+      btn.textContent = isLight ? '🌙' : '☀️';
+      const label = isLight ? 'Ubah ke Dark Mode' : 'Ubah ke Light Mode';
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
+    });
+  }
+
+  function toggleTheme() {
+    const next = document.body.classList.contains('light') ? 'dark' : 'light';
+    applyTheme(next);
+  }
+
+  async function hashPassword(text) {
+    const data = new TextEncoder().encode(String(text));
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+    let h = 2166136261;
+    for (let i = 0; i < data.length; i++) {
+      h ^= data[i];
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }
+
+  function seedDefaultUsers() {
+    const seeded = [
+      {
+        username: 'superadmin',
+        name: 'Superadmin',
+        role: 'superadmin',
+        active: true,
+        passPlain: 'admin123',
+        passHash: null,
+        permissions: {
+          canDeleteSheet: true,
+          canDeleteOwnLog: true,
+          canDeleteAnyLog: true,
+          canEditLog: true
+        },
+        features: normalizeFeatures('superadmin')
+      }
+    ];
+    localStorage.setItem(USERS_KEY, JSON.stringify(seeded));
+    return seeded;
+  }
+
+  function loadUsers() {
+    try {
+      const raw = localStorage.getItem(USERS_KEY);
+      if (!raw) return seedDefaultUsers();
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || !parsed.length) return seedDefaultUsers();
+      let hasSuper = false;
+      parsed.forEach(u => {
+        u.username = String(u.username || '').trim().toLowerCase();
+        u.name = String(u.name || u.username || 'User').trim();
+        u.role = normalizeRole(u.role);
+        if (u.role === 'superadmin') hasSuper = true;
+        u.active = u.active !== false;
+        u.permissions = {
+          canDeleteSheet: u.role === 'superadmin' ? true : Boolean(u.permissions?.canDeleteSheet),
+          canDeleteOwnLog: u.role === 'superadmin' ? true : (u.permissions?.canDeleteOwnLog !== false),
+          canDeleteAnyLog: u.role === 'superadmin' ? true : Boolean(u.permissions?.canDeleteAnyLog),
+          canEditLog: u.role === 'superadmin' ? true : (u.permissions?.canEditLog !== false)
+        };
+        u.features = normalizeFeatures(u.role, u.features);
+      });
+      if (!hasSuper) {
+        parsed.unshift({
+          username: 'superadmin',
+          name: 'Superadmin',
+          role: 'superadmin',
+          active: true,
+          passPlain: 'admin123',
+          passHash: null,
+          permissions: {
+            canDeleteSheet: true,
+            canDeleteOwnLog: true,
+            canDeleteAnyLog: true,
+            canEditLog: true
+          },
+          features: normalizeFeatures('superadmin')
+        });
+      }
+      return parsed;
+    } catch {
+      return seedDefaultUsers();
+    }
+  }
+
+  function saveUsers() {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
+
+  async function ensureUserPasswordHash(user) {
+    if (!user) return '';
+    if (user.passHash) return user.passHash;
+    const rawPass = user.passPlain || 'admin123';
+    user.passHash = await hashPassword(rawPass);
+    delete user.passPlain;
+    saveUsers();
+    return user.passHash;
+  }
+
+  async function syncUsersFromServer() {
+    try {
+      const res = await fetch('/api/users', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.ok || !Array.isArray(data.users) || data.users.length === 0) return;
+
+      const superFallback = users.find(u => u.username === 'superadmin');
+      users = data.users.map(u => {
+        const localMatch = users.find(lu => lu.username === u.username);
+        const role = normalizeRole(u.role);
+        return {
+          username: String(u.username || '').trim().toLowerCase(),
+          name: String(u.name || u.username || 'User').trim(),
+          role,
+          active: u.active !== false,
+          passHash: localMatch?.passHash || (u.username === 'superadmin' ? superFallback?.passHash : null) || null,
+          permissions: {
+            canDeleteSheet: role === 'superadmin' ? true : Boolean(u.permissions?.canDeleteSheet),
+            canDeleteOwnLog: role === 'superadmin' ? true : (u.permissions?.canDeleteOwnLog !== false),
+            canDeleteAnyLog: role === 'superadmin' ? true : Boolean(u.permissions?.canDeleteAnyLog),
+            canEditLog: role === 'superadmin' ? true : (u.permissions?.canEditLog !== false)
+          },
+          features: normalizeFeatures(role, u.features || localMatch?.features)
+        };
+      });
+
+      saveUsers();
+      syncUserHeaderChip();
+      applyFeatureVisibility();
+      if (currentView === 'superadmin' && isSuperadmin()) {
+        renderSuperadminUsers();
+      }
+    } catch (err) {
+      console.warn('Gagal sinkron akun dari /api/users:', err);
+    }
+  }
+
+  let users = loadUsers();
+
+  function getCurrentUser() {
+    const uname = (sessionStorage.getItem(SESSION_KEY) || '').trim().toLowerCase();
+    if (!uname) return null;
+    const found = users.find(u => u.username === uname && u.active !== false);
+    return found || null;
+  }
+
+  function isSuperadmin() {
+    const u = getCurrentUser();
+    return Boolean(u && u.role === 'superadmin');
+  }
+
+  function canUserFeature(featureKey) {
+    const u = getCurrentUser();
+    if (!u) return false;
+    if (u.role === 'superadmin') return true;
+    const feats = normalizeFeatures(u.role, u.features);
+    return Boolean(feats[featureKey]);
+  }
+
+  function applyFeatureVisibility() {
+    const addBtn = document.getElementById('btnAddSheetTop');
+    const pasteCard = document.getElementById('smartPasteCard');
+    const statsRow = document.getElementById('homeSummaryRow');
+    if (addBtn) addBtn.style.display = canUserFeature('canManageSheets') ? 'inline-block' : 'none';
+    if (pasteCard) pasteCard.style.display = canUserFeature('canSmartPaste') ? 'block' : 'none';
+    if (statsRow) statsRow.style.display = canUserFeature('canViewStats') ? 'grid' : 'none';
+  }
+
+  function canUserDeleteSheet() {
+    const u = getCurrentUser();
+    if (!u) return false;
+    return u.role === 'superadmin' || Boolean(u.permissions?.canDeleteSheet);
+  }
+
+  function canUserEditLog() {
+    const u = getCurrentUser();
+    if (!u) return false;
+    return u.role === 'superadmin' || Boolean(u.permissions?.canEditLog);
+  }
+
+  function canUserDeleteLogItem(logItem) {
+    const u = getCurrentUser();
+    if (!u) return false;
+    if (u.role === 'superadmin' || u.permissions?.canDeleteAnyLog) return true;
+    const owner = String(logItem?.createdBy || '').toLowerCase();
+    return Boolean(u.permissions?.canDeleteOwnLog && owner && owner === u.username);
+  }
+
+  function syncUserHeaderChip() {
+    const u = getCurrentUser();
+    const chip = document.getElementById('currentUserChip');
+    const adminBtn = document.getElementById('btnSuperadminPanel');
+    if (!u) {
+      if (chip) chip.innerHTML = 'Akun: -';
+      if (adminBtn) adminBtn.style.display = 'none';
+      return;
+    }
+    if (chip) {
+      chip.innerHTML = `Akun: <strong>${u.name}</strong> (@${u.username}) ${renderRoleBadge(u.role)}`;
+    }
+    if (adminBtn) {
+      adminBtn.style.display = u.role === 'superadmin' ? 'inline-block' : 'none';
+    }
+  }
+
+  async function unlockAppView(options = {}) {
+    const { animate = false, usernameLabel = '' } = options;
+    const loginScreen = document.getElementById('loginScreen');
+    const appRoot = document.getElementById('appRoot');
+
+    if (animate && loginScreen && loginScreen.style.display !== 'none') {
+      showAuthOverlay('🔓', usernameLabel ? `Selamat datang, @${usernameLabel}` : 'Membuka akun...');
+      await playElementAnimation(loginScreen.querySelector('.login-card'), 'anim-auth-exit', 220);
+    }
+
+    loginScreen.style.display = 'none';
+    appRoot.style.display = 'block';
+    currentView = 'home';
+    syncUserHeaderChip();
+    applyFeatureVisibility();
+    updateWorldClocks();
+    renderAll();
+
+    if (animate) {
+      await playElementAnimation(appRoot, 'anim-auth-enter', 360);
+      setTimeout(hideAuthOverlay, 160);
+    } else {
+      hideAuthOverlay();
+    }
+
+    syncStateFromServer();
+    syncUsersFromServer();
+    if (isSuperadmin()) syncAuthLogsFromServer(false);
+  }
+
+  async function lockApp() {
+    const appRoot = document.getElementById('appRoot');
+    const loginScreen = document.getElementById('loginScreen');
+    const loginCard = loginScreen?.querySelector('.login-card');
+    const activeUser = getCurrentUser();
+
+    if (activeUser) {
+      await recordAuthEvent({
+        username: activeUser.username,
+        role: activeUser.role,
+        event: 'LOGOUT',
+        detail: 'Lock / Logout manual'
+      });
+    }
+
+    sessionStorage.removeItem(SESSION_KEY);
+    closeChangePasswordModal();
+    closeEditHistoryModal();
+
+    showAuthOverlay('🔒', 'Mengunci akun...');
+    if (appRoot && appRoot.style.display !== 'none') {
+      await playElementAnimation(appRoot, 'anim-auth-exit', 240);
+    }
+
+    appRoot.style.display = 'none';
+    loginScreen.style.display = 'flex';
+    document.getElementById('loginPasswordInput').value = '';
+    document.getElementById('loginError').textContent = '';
+
+    await playElementAnimation(loginCard, 'anim-auth-enter', 340);
+    hideAuthOverlay();
+    document.getElementById('loginUsernameInput').focus();
+  }
+
+  async function handleLoginSubmit(e) {
+    e.preventDefault();
+    const unameInput = document.getElementById('loginUsernameInput');
+    const passInput = document.getElementById('loginPasswordInput');
+    const errEl = document.getElementById('loginError');
+    const loginCard = document.querySelector('#loginScreen .login-card');
+
+    const uname = unameInput.value.trim().toLowerCase();
+    const pass = passInput.value;
+
+    if (!uname || !pass) {
+      errEl.textContent = 'Username dan password wajib diisi.';
+      playElementAnimation(loginCard, 'anim-shake', 340);
+      return;
+    }
+
+    errEl.textContent = 'Memeriksa akun...';
+    setLoginButtonLoading(true);
+
+    try {
+      const inputHash = await hashPassword(pass);
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: uname,
+          password_hash: inputHash
+        })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        await recordAuthEvent({
+          username: uname,
+          role: 'user',
+          event: 'LOGIN_FAILED',
+          detail: data.error || 'Kredensial tidak valid'
+        });
+        errEl.textContent = data.error || 'Login gagal.';
+        setLoginButtonLoading(false);
+        playElementAnimation(loginCard, 'anim-shake', 340);
+        if (res.status === 404) unameInput.select();
+        else passInput.select();
+        return;
+      }
+
+      const role = normalizeRole(data.user.role);
+      const dbUser = {
+        username: data.user.username,
+        name: data.user.name,
+        role,
+        active: true,
+        passHash: inputHash,
+        permissions: data.user.permissions || {},
+        features: normalizeFeatures(role, data.user.features)
+      };
+
+      const existingIdx = users.findIndex(u => u.username === dbUser.username);
+      if (existingIdx >= 0) {
+        users[existingIdx] = { ...users[existingIdx], ...dbUser };
+      } else {
+        users.push(dbUser);
+      }
+      saveUsers();
+
+      sessionStorage.setItem(SESSION_KEY, dbUser.username);
+      await recordAuthEvent({
+        username: dbUser.username,
+        role: dbUser.role,
+        event: 'LOGIN',
+        detail: 'Login berhasil'
+      });
+
+      passInput.value = '';
+      errEl.textContent = '';
+      setLoginButtonLoading(false);
+      await unlockAppView({ animate: true, usernameLabel: dbUser.username });
+    } catch (err) {
+      setLoginButtonLoading(false);
+      errEl.textContent = 'Gagal terhubung ke server Cloudflare.';
+      playElementAnimation(loginCard, 'anim-shake', 340);
+    }
+  }
+
+  function openChangePasswordModal(targetUsername = null) {
+    const me = getCurrentUser();
+    if (!me) return;
+
+    const chosenTarget = targetUsername && me.role === 'superadmin'
+      ? targetUsername.toLowerCase()
+      : me.username;
+
+    passwordTargetUsername = chosenTarget;
+    const isChangingOther = me.role === 'superadmin' && chosenTarget !== me.username;
+    const targetUser = users.find(u => u.username === chosenTarget);
+
+    document.getElementById('changePassTitle').textContent = isChangingOther
+      ? `Ganti Password Akun (@${targetUser?.username || chosenTarget})`
+      : 'Ubah Password Saya';
+
+    const oldWrap = document.getElementById('oldPassFieldWrap');
+    const oldInput = document.getElementById('oldPassInput');
+    oldInput.value = '';
+    if (isChangingOther) {
+      oldWrap.style.display = 'none';
+      oldInput.required = false;
+    } else {
+      oldWrap.style.display = 'block';
+      oldInput.required = true;
+    }
+
+    document.getElementById('newPassInput').value = '';
+    document.getElementById('repeatNewPassInput').value = '';
+    document.getElementById('changePassError').textContent = '';
+    document.getElementById('changePassModal').classList.add('open');
+    document.getElementById('newPassInput').focus();
+  }
+
+  function closeChangePasswordModal() {
+    passwordTargetUsername = null;
+    document.getElementById('changePassModal').classList.remove('open');
+  }
+
+  function openEditHistoryModal(logId) {
+    if (!isSuperadmin()) {
+      alert('Hanya Superadmin yang dapat melihat detail riwayat edit.');
+      return;
+    }
+    const sheet = currentSheet();
+    const item = sheet.logs.find(l => String(l.id) === String(logId));
+    if (!item) return;
+
+    const history = Array.isArray(item.editHistory) ? item.editHistory : [];
+    document.getElementById('editHistoryTitle').textContent = `Riwayat Edit · Tanggal ${item.date || '-'}`;
+    const listEl = document.getElementById('editHistoryList');
+
+    if (!history.length) {
+      listEl.innerHTML = '<div class="history-item" style="color:var(--muted);">Belum ada perubahan edit pada baris ini.</div>';
+    } else {
+      listEl.innerHTML = [...history].reverse().map((h, idx) => {
+        const oldDisp = h.field === 'date' ? (h.oldValue || '-') : fmtNum(h.oldValue);
+        const newDisp = h.field === 'date' ? (h.newValue || '-') : fmtNum(h.newValue);
+        const label = FIELD_LABELS[h.field] || h.field;
+        return `
+          <div class="history-item">
+            <div class="history-item-head">
+              <strong>#${history.length - idx} · Diedit oleh @${h.editedBy}</strong>
+              <span class="log-ph-time">${h.editedAtPH}</span>
+            </div>
+            <div class="history-diff">
+              ${label}: <span class="diff-old">${oldDisp}</span> → <span class="diff-new">${newDisp}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('editHistoryModal').classList.add('open');
+  }
+
+  function closeEditHistoryModal() {
+    document.getElementById('editHistoryModal').classList.remove('open');
+  }
+
+  function handleBackdropClick(e, modalId) {
+    if (e.target.id === modalId) {
+      if (modalId === 'changePassModal') closeChangePasswordModal();
+      if (modalId === 'editHistoryModal') closeEditHistoryModal();
+    }
+  }
+
+  async function handleChangePasswordSubmit(e) {
+    e.preventDefault();
+    const me = getCurrentUser();
+    if (!me) return;
+
+    const targetUname = passwordTargetUsername || me.username;
+    const targetUser = users.find(u => u.username === targetUname);
+    if (!targetUser) return;
+
+    const isChangingOther = me.role === 'superadmin' && targetUser.username !== me.username;
+    const oldPass = document.getElementById('oldPassInput').value;
+    const newPass = document.getElementById('newPassInput').value;
+    const repeatPass = document.getElementById('repeatNewPassInput').value;
+    const errEl = document.getElementById('changePassError');
+
+    if (!isChangingOther) {
+      const myHash = await ensureUserPasswordHash(me);
+      const oldHash = await hashPassword(oldPass);
+      if (oldHash !== myHash) {
+        errEl.textContent = 'Password saat ini salah.';
+        return;
+      }
+    }
+
+    if (!newPass.trim()) {
+      errEl.textContent = 'Password baru tidak boleh kosong.';
+      return;
+    }
+    if (newPass !== repeatPass) {
+      errEl.textContent = 'Ulangi password baru tidak cocok.';
+      return;
+    }
+
+    const nextHash = await hashPassword(newPass);
+    try {
+      await postUsersApi({
+        action: 'change_password',
+        username: targetUser.username,
+        password_hash: nextHash
+      });
+      targetUser.passHash = nextHash;
+      delete targetUser.passPlain;
+      saveUsers();
+      closeChangePasswordModal();
+      if (isChangingOther) {
+        showAdminToast(`Password akun @${targetUser.username} berhasil diganti.`);
+      } else {
+        showToast('Password akun kamu berhasil diubah.');
+      }
+    } catch (err) {
+      errEl.textContent = err.message || 'Gagal mengganti password.';
+    }
+  }
+
+  function showAdminToast(msg) {
+    const el = document.getElementById('adminStatusMsg');
+    if (!el) return;
+    el.textContent = msg;
+    clearTimeout(showAdminToast._timer);
+    showAdminToast._timer = setTimeout(() => { el.textContent = ''; }, 3000);
+  }
+
+  function openSuperadminView() {
+    if (!isSuperadmin()) {
+      alert('Hanya Superadmin yang bisa mengakses halaman Kelola Akun & Izin.');
+      return;
+    }
+    currentView = 'superadmin';
+    syncViewVisibility();
+    renderSuperadminUsers();
+    renderAuthLogs();
+    syncUsersFromServer();
+    syncAuthLogsFromServer(false);
+  }
+
+  async function handleCreateUserSubmit(e) {
+    e.preventDefault();
+    if (!isSuperadmin()) return;
+
+    const unameRaw = document.getElementById('newUserUsername').value.trim().toLowerCase();
+    const nameVal = document.getElementById('newUserName').value.trim();
+    const passVal = document.getElementById('newUserPassword').value;
+    const roleVal = normalizeRole(document.getElementById('newUserRole').value);
+
+    if (!/^[a-z0-9_.-]{2,30}$/.test(unameRaw)) {
+      alert('Username gunakan huruf kecil, angka, titik, strip, atau underscore (2-30 karakter).');
+      return;
+    }
+    if (users.some(u => u.username === unameRaw)) {
+      alert(`Username "@${unameRaw}" sudah terdaftar.`);
+      return;
+    }
+
+    const perms = {
+      canDeleteSheet: roleVal === 'superadmin' ? true : document.getElementById('newPermDeleteSheet').checked,
+      canDeleteOwnLog: roleVal === 'superadmin' ? true : document.getElementById('newPermDeleteOwnLog').checked,
+      canDeleteAnyLog: roleVal === 'superadmin' ? true : document.getElementById('newPermDeleteAnyLog').checked,
+      canEditLog: roleVal === 'superadmin' ? true : document.getElementById('newPermEditLog').checked
+    };
+
+    const feats = normalizeFeatures(roleVal, {
+      canManageSheets: document.getElementById('newFeatManageSheets').checked,
+      canSmartPaste: document.getElementById('newFeatSmartPaste').checked,
+      canViewStats: document.getElementById('newFeatViewStats').checked,
+      canViewAuthLogs: document.getElementById('newFeatViewAuthLogs').checked
+    });
+
+    const passHash = await hashPassword(passVal);
+
+    try {
+      await postUsersApi({
+        action: 'create',
+        username: unameRaw,
+        name: nameVal || unameRaw,
+        password_hash: passHash,
+        role: roleVal,
+        permissions: perms,
+        features: feats
+      });
+
+      users.push({
+        username: unameRaw,
+        name: nameVal || unameRaw,
+        role: roleVal,
+        active: true,
+        passHash,
+        permissions: perms,
+        features: feats
+      });
+      saveUsers();
+
+      document.getElementById('newUserUsername').value = '';
+      document.getElementById('newUserName').value = '';
+      document.getElementById('newUserPassword').value = '';
+      document.getElementById('newUserRole').value = 'user';
+      applyRolePresetToCreateForm('user');
+
+      renderSuperadminUsers();
+      showAdminToast(`Akun @${unameRaw} (${roleVal.toUpperCase()}) berhasil dibuat dan tersimpan.`);
+    } catch (err) {
+      alert(err.message || 'Gagal membuat akun baru.');
+    }
+  }
+
+  async function toggleUserPermission(username, permKey, checked) {
+    if (!isSuperadmin()) return;
+    const target = users.find(u => u.username === username);
+    if (!target || target.role === 'superadmin') return;
+
+    const prevVal = Boolean(target.permissions[permKey]);
+    target.permissions[permKey] = Boolean(checked);
+
+    try {
+      await postUsersApi({
+        action: 'update_permissions',
+        username,
+        permissions: target.permissions
+      });
+      saveUsers();
+      showAdminToast(`Izin @${target.username} diperbarui.`);
+    } catch (err) {
+      target.permissions[permKey] = prevVal;
+      renderSuperadminUsers();
+      alert(err.message || 'Gagal memperbarui izin akun.');
+    }
+  }
+
+  async function toggleUserFeature(username, featKey, checked) {
+    if (!isSuperadmin()) return;
+    const target = users.find(u => u.username === username);
+    if (!target || target.role === 'superadmin') return;
+
+    target.features = normalizeFeatures(target.role, target.features);
+    const prevVal = Boolean(target.features[featKey]);
+    target.features[featKey] = Boolean(checked);
+
+    try {
+      await postUsersApi({
+        action: 'update_permissions',
+        username,
+        permissions: target.permissions,
+        features: target.features
+      });
+      saveUsers();
+      showAdminToast(`Fitur @${target.username} diperbarui.`);
+    } catch (err) {
+      target.features[featKey] = prevVal;
+      renderSuperadminUsers();
+      alert(err.message || 'Gagal memperbarui akses fitur akun.');
+    }
+  }
+
+  async function toggleUserActive(username) {
+    if (!isSuperadmin()) return;
+    const target = users.find(u => u.username === username);
+    if (!target || target.role === 'superadmin') return;
+
+    const prevActive = target.active !== false;
+    const nextActive = !prevActive;
+    target.active = nextActive;
+
+    try {
+      await postUsersApi({
+        action: 'toggle_active',
+        username,
+        active: nextActive
+      });
+      saveUsers();
+      renderSuperadminUsers();
+      showAdminToast(`Status @${target.username} diubah menjadi ${nextActive ? 'Aktif' : 'Nonaktif'}.`);
+    } catch (err) {
+      target.active = prevActive;
+      renderSuperadminUsers();
+      alert(err.message || 'Gagal mengubah status akun.');
+    }
+  }
+
+  async function deleteUserAccount(username) {
+    if (!isSuperadmin()) return;
+    const target = users.find(u => u.username === username);
+    if (!target || target.role === 'superadmin') return;
+    if (!confirm(`Hapus akun @${target.username} (${target.name})?`)) return;
+
+    try {
+      await postUsersApi({
+        action: 'delete',
+        username
+      });
+      users = users.filter(u => u.username !== username);
+      saveUsers();
+      renderSuperadminUsers();
+      showAdminToast(`Akun @${username} dihapus.`);
+    } catch (err) {
+      alert(err.message || 'Gagal menghapus akun.');
+    }
+  }
+
+  function renderSuperadminUsers() {
+    const tbody = document.getElementById('superadminUsersBody');
+    if (!tbody) return;
+
+    tbody.innerHTML = users.map(u => {
+      const isSuper = u.role === 'superadmin';
+      const perms = u.permissions || {};
+      const feats = normalizeFeatures(u.role, u.features);
+      return `
+        <tr>
+          <td><strong>@${u.username}</strong></td>
+          <td>${u.name}</td>
+          <td>${renderRoleBadge(u.role)}</td>
+          <td>${u.active !== false ? '<span class="status-active">Aktif</span>' : '<span class="status-inactive">Nonaktif</span>'}</td>
+          <td>
+            <input type="checkbox" ${perms.canDeleteSheet ? 'checked' : ''} ${isSuper ? 'disabled' : ''}
+              onchange="toggleUserPermission('${u.username}', 'canDeleteSheet', this.checked)" />
+          </td>
+          <td>
+            <input type="checkbox" ${perms.canDeleteOwnLog ? 'checked' : ''} ${isSuper ? 'disabled' : ''}
+              onchange="toggleUserPermission('${u.username}', 'canDeleteOwnLog', this.checked)" />
+          </td>
+          <td>
+            <input type="checkbox" ${perms.canDeleteAnyLog ? 'checked' : ''} ${isSuper ? 'disabled' : ''}
+              onchange="toggleUserPermission('${u.username}', 'canDeleteAnyLog', this.checked)" />
+          </td>
+          <td>
+            <input type="checkbox" ${perms.canEditLog ? 'checked' : ''} ${isSuper ? 'disabled' : ''}
+              onchange="toggleUserPermission('${u.username}', 'canEditLog', this.checked)" />
+          </td>
+          <td>
+            <input type="checkbox" ${feats.canSmartPaste ? 'checked' : ''} ${isSuper ? 'disabled' : ''}
+              onchange="toggleUserFeature('${u.username}', 'canSmartPaste', this.checked)" />
+          </td>
+          <td>
+            <input type="checkbox" ${feats.canViewAuthLogs ? 'checked' : ''} ${isSuper ? 'disabled' : ''}
+              onchange="toggleUserFeature('${u.username}', 'canViewAuthLogs', this.checked)" />
+          </td>
+          <td>
+            <div class="btn-group">
+              <button type="button" class="secondary row-btn" onclick="openChangePasswordModal('${u.username}')">Ganti Pass</button>
+              ${isSuper ? '' : `
+                <button type="button" class="secondary row-btn" onclick="toggleUserActive('${u.username}')">${u.active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                <button type="button" class="danger" onclick="deleteUserAccount('${u.username}')">Hapus</button>
+              `}
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderAuthLogs() {
+    const tbody = document.getElementById('superadminAuthLogsBody');
+    const userSel = document.getElementById('authLogFilterUser');
+    const eventSel = document.getElementById('authLogFilterEvent');
+    if (!tbody || !userSel || !eventSel) return;
+
+    const selectedUser = userSel.value;
+    const selectedEvent = eventSel.value;
+
+    const uniqueUsers = Array.from(new Set(authLogs.map(x => x.username).filter(Boolean))).sort();
+    userSel.innerHTML = `<option value="">Semua User</option>` +
+      uniqueUsers.map(u => `<option value="${u}" ${u === selectedUser ? 'selected' : ''}>@${u}</option>`).join('');
+
+    const filtered = authLogs.filter(item => {
+      if (selectedUser && item.username !== selectedUser) return false;
+      if (selectedEvent && item.event !== selectedEvent) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);">Belum ada riwayat login/logout.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(item => {
+      const badgeClass = item.event === 'LOGIN'
+        ? 'auth-badge-login'
+        : item.event === 'LOGOUT'
+          ? 'auth-badge-logout'
+          : 'auth-badge-fail';
+      return `
+        <tr>
+          <td>${item.timePH || '-'}</td>
+          <td><strong>@${item.username}</strong></td>
+          <td>${renderRoleBadge(item.role)}</td>
+          <td><span class="${badgeClass}">${item.event}</span></td>
+          <td>${item.detail || '-'}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  let state = loadState();
+
+  function defaultData() {
+    return {
+      activeId: 'sheet-1',
+      sheets: [
+        {
+          id: 'sheet-1',
+          name: 'Platform 1',
+          accountId: '14779453',
+          invCode: '1385214779453',
+          phone: '',
+          note: '',
+          logs: []
+        }
+      ]
+    };
+  }
+
+  function parseDateSortKey(dateStr) {
+    const raw = String(dateStr || '').trim();
+    const m = raw.match(/^(\d{1,2})\s+([A-Za-z]{3})/);
+    if (m) {
+      const day = parseInt(m[1], 10);
+      const monthIdx = MONTHS.indexOf(m[2].toUpperCase());
+      if (monthIdx >= 0) {
+        return { valid: true, key: (monthIdx + 1) * 100 + day, text: raw.toLowerCase() };
+      }
+      return { valid: true, key: 9900 + day, text: raw.toLowerCase() };
+    }
+    return { valid: false, key: Infinity, text: raw.toLowerCase() };
+  }
+
+  function sortLogsAsc(logs) {
+    return (logs || []).sort((a, b) => {
+      const ka = parseDateSortKey(a.date);
+      const kb = parseDateSortKey(b.date);
+      if (ka.valid && kb.valid && ka.key !== kb.key) {
+        return ka.key - kb.key;
+      }
+      if (ka.valid !== kb.valid) {
+        return ka.valid ? -1 : 1;
+      }
+      return ka.text.localeCompare(kb.text);
+    });
+  }
+
+  function normalizeSheets(rawSheets) {
+    return (rawSheets || []).map(s => ({
+      id: String(s.id),
+      name: s.name || '',
+      accountId: s.accountId || '',
+      invCode: s.invCode || '',
+      phone: s.phone || '',
+      note: s.note || '',
+      logs: sortLogsAsc((s.logs || []).map(l => ({
+        id: l.id || Date.now() + Math.random(),
+        date: l.date || '',
+        depNum: Number(l.depNum) || 0,
+        firstRecharge: Number(l.firstRecharge) || 0,
+        depAmt: Number(l.depAmt) || 0,
+        bet: Number(l.bet) || 0,
+        createdBy: l.createdBy || 'superadmin',
+        createdAtPH: l.createdAtPH || '',
+        editHistory: Array.isArray(l.editHistory) ? l.editHistory : []
+      })))
+    }));
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultData();
+      const parsed = JSON.parse(raw);
+      if (!parsed.sheets || !parsed.sheets.length) return defaultData();
+      parsed.sheets = normalizeSheets(parsed.sheets);
+      return parsed;
+    } catch {
+      return defaultData();
+    }
+  }
+
+  function scheduleServerRetry() {
+    clearTimeout(serverRetryTimer);
+    serverRetryTimer = setTimeout(() => {
+      if (hasPendingServerSync && !isSavingToServer && !isSyncingFromServer) {
+        pushStateToServerNow();
+      }
+    }, 3000);
+  }
+
+  async function pushStateToServerNow() {
+    clearTimeout(serverSyncTimer);
+    clearTimeout(serverRetryTimer);
+    if (isSyncingFromServer) return true;
+    isSavingToServer = true;
+    hasPendingServerSync = true;
+    try {
+      const res = await fetch('/api/data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          activeId: state.activeId,
+          sheets: state.sheets
+        })
+      });
+      const text = await res.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = {};
+      }
+
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+
+      hasPendingServerSync = false;
+      return true;
+    } catch (err) {
+      console.warn('Gagal sinkron ke /api/data:', err);
+      hasPendingServerSync = true;
+      showToast(`Peringatan: gagal sinkron ke server (${err.message || 'coba lagi'}).`);
+      scheduleServerRetry();
+      return false;
+    } finally {
+      isSavingToServer = false;
+    }
+  }
+
+  function scheduleServerSync() {
+    if (isSyncingFromServer) return;
+    hasPendingServerSync = true;
+    clearTimeout(serverSyncTimer);
+    serverSyncTimer = setTimeout(() => {
+      pushStateToServerNow();
+    }, 200);
+  }
+
+  async function syncStateFromServer(force = false) {
+    if (!force && (isSavingToServer || hasPendingServerSync)) return;
+    try {
+      const res = await fetch('/api/data', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.ok || !Array.isArray(data.sheets)) return;
+      if (!force && (isSavingToServer || hasPendingServerSync)) return;
+
+      isSyncingFromServer = true;
+      if (data.sheets.length === 0) {
+        const fresh = defaultData();
+        state.sheets = fresh.sheets;
+        state.activeId = fresh.activeId;
+      } else {
+        state.sheets = normalizeSheets(data.sheets);
+        const hasActive = state.sheets.some(s => String(s.id) === String(data.activeId));
+        state.activeId = hasActive ? data.activeId : state.sheets[0].id;
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    } catch (err) {
+      console.warn('Gagal mengambil data dari /api/data:', err);
+    } finally {
+      isSyncingFromServer = false;
+    }
+  }
+
+  async function handleManualRefresh() {
+    const btn = document.getElementById('btnRefreshData');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '↻ Memuat...';
+    }
+    try {
+      if (hasPendingServerSync) {
+        await pushStateToServerNow();
+      }
+      await syncStateFromServer(true);
+      if (currentView === 'superadmin' && isSuperadmin()) {
+        await syncUsersFromServer();
+        await syncAuthLogsFromServer(false);
+      }
+      showToast('Data berhasil disinkronkan.');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '↻ Refresh';
+      }
+    }
+  }
+
+  function saveState(immediateServer = false) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (immediateServer) {
+      return pushStateToServerNow();
+    }
+    scheduleServerSync();
+  }
+
+  function currentSheet() {
+    return state.sheets.find(s => s.id === state.activeId) || state.sheets[0];
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('statusMsg');
+    if (!el) return;
+    el.textContent = msg;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => { el.textContent = ''; }, 3000);
+  }
+
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+
+  function parseNumberLoose(raw) {
+    if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+    if (raw === null || raw === undefined) return NaN;
+    const cleaned = String(raw).trim().replace(/,/g, '').replace(/\s+/g, '');
+    if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+    return parseFloat(cleaned);
+  }
+
+  function goHome() {
+    currentView = 'home';
+    syncViewVisibility();
+    renderHomeView();
+  }
+
+  function openSheetDetail(sheetId) {
+    state.activeId = sheetId;
+    currentView = 'detail';
+    saveState();
+    syncViewVisibility();
+    renderMeta();
+    renderLogs();
+    updatePreview();
+  }
+
+  function syncViewVisibility() {
+    const isHome = currentView === 'home';
+    const isDetail = currentView === 'detail';
+    const isSuper = currentView === 'superadmin';
+
+    document.getElementById('homeView').style.display = isHome ? 'block' : 'none';
+    document.getElementById('detailView').style.display = isDetail ? 'block' : 'none';
+    document.getElementById('superadminView').style.display = isSuper ? 'block' : 'none';
+    document.getElementById('btnBackHome').style.display = isHome ? 'none' : 'inline-block';
+    if (!isHome) closeAddSheetPanel(false);
+
+    const sheet = currentSheet();
+    if (isHome) {
+      document.getElementById('pageTitle').textContent = 'Beranda';
+    } else if (isSuper) {
+      document.getElementById('pageTitle').textContent = 'Superadmin · Kelola Akun & Izin';
+    } else {
+      document.getElementById('pageTitle').textContent = `Detail · ${sheet.accountId || '-'} (${sheet.name || 'Tanpa Platform'})`;
+    }
+  }
+
+  function clearPasteArea() {
+    const area = document.getElementById('smartPasteArea');
+    if (area) {
+      area.value = '';
+      area.focus();
+    }
+  }
+
+  function openDatePopover(event) {
+    const pop = document.getElementById('datePopover');
+    const picker = document.getElementById('popoverDateInput');
+    const currentText = document.getElementById('inDate').value.trim();
+    const match = currentText.match(/^(\d{1,2})\s+([A-Za-z]{3})$/);
+    if (match) {
+      const day = String(match[1]).padStart(2, '0');
+      const mIdx = MONTHS.indexOf(match[2].toUpperCase());
+      if (mIdx >= 0) {
+        const year = new Date().getFullYear();
+        picker.value = `${year}-${String(mIdx + 1).padStart(2, '0')}-${day}`;
+      }
+    } else if (!picker.value) {
+      picker.value = new Date().toISOString().slice(0, 10);
+    }
+
+    const rect = document.getElementById('inDate').getBoundingClientRect();
+    pop.style.left = `${Math.max(12, rect.left)}px`;
+    pop.style.top = `${Math.min(window.innerHeight - 90, rect.bottom + 6)}px`;
+    pop.classList.add('open');
+    picker.focus();
+    if (typeof picker.showPicker === 'function') {
+      try { picker.showPicker(); } catch {}
+    }
+  }
+
+  function applyPopoverDate(isoDate) {
+    if (!isoDate) return;
+    const parts = isoDate.split('-');
+    if (parts.length !== 3) return;
+    const day = String(parseInt(parts[2], 10)).padStart(2, '0');
+    const monthName = MONTHS[parseInt(parts[1], 10) - 1] || '';
+    const dateInput = document.getElementById('inDate');
+    dateInput.value = `${day} ${monthName}`.trim();
+    document.getElementById('datePopover').classList.remove('open');
+    document.getElementById('inDepNum').focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    const pop = document.getElementById('datePopover');
+    const dateInput = document.getElementById('inDate');
+    if (pop && !pop.contains(e.target) && e.target !== dateInput) {
+      pop.classList.remove('open');
+    }
+  });
+
+  function calcMetrics(depNum, depAmt, bet) {
+    const avg = depNum > 0 ? depAmt / depNum : 0;
+    const to = depAmt > 0 ? bet / depAmt : 0;
+    let tier = 'LOW';
+    if (avg >= 1500 && to >= 5) tier = 'GOOD';
+    else if (avg >= 1000 && to >= 3) tier = 'STANDARD';
+    return { avg, to, tier };
+  }
+
+  function getMetricColorClass(tier) {
+    if (tier === 'GOOD') return 'val-good';
+    if (tier === 'STANDARD') return 'val-std';
+    return 'val-low';
+  }
+
+  function renderTierBadge(tier) {
+    if (tier === 'GOOD') return '<span class="badge-good">GOOD (30%)</span>';
+    if (tier === 'STANDARD') return '<span class="badge-std">STANDARD (20%)</span>';
+    return '<span class="badge-warn">BELOW STD</span>';
+  }
+
+  function updatePreview() {
+    const depNum = parseFloat(document.getElementById('inDepNum').value) || 0;
+    const depAmt = parseFloat(document.getElementById('inDepAmt').value) || 0;
+    const bet = parseFloat(document.getElementById('inBet').value) || 0;
+    const { avg, to, tier } = calcMetrics(depNum, depAmt, bet);
+    const colorClass = getMetricColorClass(tier);
+
+    const toEl = document.getElementById('prevTO');
+    const avgEl = document.getElementById('prevAvg');
+    toEl.textContent = `x${fmtNum(to)}`;
+    avgEl.textContent = fmtNum(avg);
+    toEl.className = colorClass;
+    avgEl.className = colorClass;
+    document.getElementById('prevStatus').innerHTML = renderTierBadge(tier);
+  }
+
+  async function addLog() {
+    const me = getCurrentUser();
+    const dateVal = document.getElementById('inDate').value.trim();
+    const depNum = parseFloat(document.getElementById('inDepNum').value);
+    const firstRecharge = parseFloat(document.getElementById('inFirstRecharge').value);
+    const depAmt = parseFloat(document.getElementById('inDepAmt').value);
+    const bet = parseFloat(document.getElementById('inBet').value);
+
+    const safeFirstRecharge = isNaN(firstRecharge) ? 0 : firstRecharge;
+
+    if (!dateVal || isNaN(depNum) || isNaN(depAmt) || isNaN(bet)) {
+      alert('Lengkapi Date, Deposit Number, Deposit Amount, dan Total Betting.');
+      return;
+    }
+
+    const sheet = currentSheet();
+    sheet.logs.push({
+      id: Date.now() + Math.random(),
+      date: dateVal,
+      depNum,
+      firstRecharge: safeFirstRecharge,
+      depAmt,
+      bet,
+      createdBy: me ? me.username : 'superadmin',
+      createdAtPH: formatPHCreatedStamp(new Date()),
+      editHistory: []
+    });
+    sortLogsAsc(sheet.logs);
+
+    saveState(true);
+    renderLogs();
+    renderHomeView();
+
+    document.getElementById('inDate').value = '';
+    document.getElementById('inDepNum').value = '';
+    document.getElementById('inFirstRecharge').value = '';
+    document.getElementById('inDepAmt').value = '';
+    document.getElementById('inBet').value = '';
+    updatePreview();
+    document.getElementById('inDate').focus();
+  }
+
+  async function deleteLog(logId) {
+    const sheet = currentSheet();
+    const target = sheet.logs.find(l => String(l.id) === String(logId));
+    if (!target) return;
+
+    if (!canUserDeleteLogItem(target)) {
+      alert('Akun kamu tidak memiliki izin untuk menghapus log ini.');
+      return;
+    }
+
+    sheet.logs = sheet.logs.filter(l => String(l.id) !== String(logId));
+    renderLogs();
+    renderHomeView();
+    const ok = await saveState(true);
+    if (ok) {
+      showToast('Baris log berhasil dihapus permanen.');
+    }
+  }
+
+  async function updateLogCell(logId, field, rawVal) {
+    if (!canUserEditLog()) {
+      alert('Akun kamu tidak memiliki izin untuk mengedit data log.');
+      renderLogs();
+      return;
+    }
+
+    const sheet = currentSheet();
+    const item = sheet.logs.find(l => String(l.id) === String(logId));
+    if (!item) return;
+
+    const me = getCurrentUser();
+    const editor = me ? me.username : 'superadmin';
+    if (!Array.isArray(item.editHistory)) item.editHistory = [];
+
+    if (field === 'date') {
+      const nextDate = rawVal.trim();
+      if (nextDate === item.date) {
+        renderLogs();
+        return;
+      }
+      item.editHistory.push({
+        field,
+        oldValue: item.date,
+        newValue: nextDate,
+        editedBy: editor,
+        editedAtPH: formatPHCreatedStamp(new Date())
+      });
+      item.date = nextDate;
+      sortLogsAsc(sheet.logs);
+    } else {
+      const num = parseNumberLoose(rawVal);
+      if (isNaN(num)) {
+        renderLogs();
+        return;
+      }
+      if (Number(item[field]) === Number(num)) {
+        renderLogs();
+        return;
+      }
+      item.editHistory.push({
+        field,
+        oldValue: Number(item[field]) || 0,
+        newValue: num,
+        editedBy: editor,
+        editedAtPH: formatPHCreatedStamp(new Date())
+      });
+      item[field] = num;
+    }
+
+    saveState(true);
+    renderLogs();
+    renderHomeView();
+  }
+
+  function parseNotepadRows(rawText) {
+    const me = getCurrentUser();
+    const actor = me ? me.username : 'superadmin';
+    const stampPH = formatPHCreatedStamp(new Date());
+    const lines = rawText
+      .split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(Boolean);
+
+    const parsedRows = [];
+    const headerCandidates = [];
+    const monthRegex = /^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/i;
+
+    for (const line of lines) {
+      let tokens = line.split(/\t+|\s{2,}/).map(t => t.trim()).filter(Boolean);
+
+      if (tokens.length === 1 && !line.includes(',')) {
+        tokens = line.split(/\s+/).filter(Boolean);
+      }
+
+      let dateStr = '';
+      let numTokens = [];
+
+      if (tokens.length >= 4 && /^\d{1,2}$/.test(tokens[0]) && monthRegex.test(tokens[1])) {
+        dateStr = `${tokens[0].padStart(2, '0')} ${tokens[1].toUpperCase()}`;
+        numTokens = tokens.slice(2);
+      } else if (tokens.length === 1) {
+        const m = line.match(/^(\d{1,2}\s+[A-Za-z]{3})\s+(.+)$/);
+        if (m) {
+          dateStr = m[1].trim();
+          numTokens = m[2].trim().split(/\s+/);
+        }
+      } else if (tokens.length >= 4) {
+        const maybeNum0 = parseNumberLoose(tokens[0]);
+        if (isNaN(maybeNum0)) {
+          dateStr = tokens[0];
+          numTokens = tokens.slice(1);
+        }
+      }
+
+      const nums = numTokens.map(parseNumberLoose).filter(n => !isNaN(n));
+
+      if (dateStr && nums.length >= 3) {
+        let depNum, firstRecharge, depAmt, bet;
+        if (nums.length >= 4) {
+          depNum = nums[0];
+          firstRecharge = nums[1];
+          depAmt = nums[nums.length - 2];
+          bet = nums[nums.length - 1];
+        } else {
+          depNum = nums[0];
+          firstRecharge = 0;
+          depAmt = nums[1];
+          bet = nums[2];
+        }
+        parsedRows.push({
+          id: Date.now() + Math.random(),
+          date: dateStr,
+          depNum,
+          firstRecharge,
+          depAmt,
+          bet,
+          createdBy: actor,
+          createdAtPH: stampPH,
+          editHistory: []
+        });
+      } else if (!/^(date|deposit|first|total|to|avg|tier)/i.test(line)) {
+        headerCandidates.push(line);
+      }
+    }
+
+    return { parsedRows, headerCandidates };
+  }
+
+  function applyHeaderCandidates(candidates) {
+    if (!candidates.length) return;
+    const sheet = currentSheet();
+    const numericLines = candidates.filter(l => /^[\d\s]+$/.test(l));
+    if (numericLines.length >= 1 && !sheet.accountId) {
+      sheet.accountId = numericLines[0].trim();
+    }
+    if (numericLines.length >= 2 && !sheet.invCode) {
+      sheet.invCode = numericLines[1].trim();
+    }
+  }
+
+  async function importRawText(rawText) {
+    if (!canUserFeature('canSmartPaste')) {
+      alert('Akun kamu tidak memiliki akses fitur Smart Paste.');
+      return 0;
+    }
+    if (!rawText || !rawText.trim()) return 0;
+    const { parsedRows, headerCandidates } = parseNotepadRows(rawText);
+    applyHeaderCandidates(headerCandidates);
+
+    if (!parsedRows.length) return 0;
+    const sheet = currentSheet();
+    sheet.logs.push(...parsedRows);
+    sortLogsAsc(sheet.logs);
+    saveState(true);
+    renderMeta();
+    renderLogs();
+    renderHomeView();
+    return parsedRows.length;
+  }
+
+  async function parseAndImportText() {
+    const area = document.getElementById('smartPasteArea');
+    const count = await importRawText(area.value);
+    if (!count) {
+      alert('Tidak ada baris log yang cocok ditemukan. Pastikan ada tanggal dan minimal 3 angka.');
+      return;
+    }
+    area.value = '';
+    showToast(`${count} baris berhasil diimport.`);
+  }
+
+  async function handleSmartPasteEvent(e) {
+    const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+    const { parsedRows } = parseNotepadRows(text);
+    if (parsedRows.length > 0) {
+      e.preventDefault();
+      const count = await importRawText(text);
+      document.getElementById('smartPasteArea').value = '';
+      showToast(`${count} baris langsung ter-import saat paste.`);
+    }
+  }
+
+  async function handleTablePaste(e) {
+    const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+    const { parsedRows } = parseNotepadRows(text);
+    if (parsedRows.length > 0) {
+      e.preventDefault();
+      const count = await importRawText(text);
+      showToast(`${count} baris ditempel ke tabel.`);
+    }
+  }
+
+  async function pasteFromSystemClipboard() {
+    try {
+      const text = await navigator.clipboard.readText();
+      const count = await importRawText(text);
+      if (!count) {
+        document.getElementById('smartPasteArea').value = text;
+        alert('Teks disalin ke kotak paste, namun belum terdeteksi baris log berformat tanggal + angka.');
+        return;
+      }
+      showToast(`${count} baris berhasil di-paste dari clipboard.`);
+    } catch {
+      document.getElementById('smartPasteArea').focus();
+      alert('Akses clipboard otomatis diblokir browser. Silakan klik kotak Smart Paste lalu tekan Ctrl+V.');
+    }
+  }
+
+  async function copyLogsToClipboard() {
+    const sheet = currentSheet();
+    if (!sheet.logs.length) {
+      alert('Belum ada baris log untuk disalin.');
+      return;
+    }
+    const ordered = sortLogsAsc([...sheet.logs]);
+    const lines = ordered
+      .map(l => `${l.date}\t${l.depNum}\t${l.firstRecharge}\t${l.depAmt}\t${l.bet}`)
+      .join('\n');
+    try {
+      await navigator.clipboard.writeText(lines);
+      showToast(`${ordered.length} baris disalin ke clipboard.`);
+    } catch {
+      alert('Gagal menyalin otomatis. Coba izinkan akses clipboard di browser.');
+    }
+  }
+
+  function saveMeta() {
+    const sheet = currentSheet();
+    sheet.accountId = document.getElementById('metaId').value;
+    sheet.name = document.getElementById('metaPlatform').value;
+    sheet.invCode = document.getElementById('metaInv').value;
+    sheet.phone = document.getElementById('metaPhone').value;
+    sheet.note = document.getElementById('metaNote').value;
+    saveState();
+    syncViewVisibility();
+    renderHomeView();
+  }
+
+  async function editSheetMeta(sheetId) {
+    const target = state.sheets.find(s => String(s.id) === String(sheetId));
+    if (!target) return;
+
+    const newPlatform = prompt('Edit Nama Platform:', target.name || '');
+    if (newPlatform === null) return;
+
+    const newAccountId = prompt('Edit ID:', target.accountId || '');
+    if (newAccountId === null) return;
+
+    const newInvCode = prompt('Edit INV CODE:', target.invCode || '');
+    if (newInvCode === null) return;
+
+    const newPhone = prompt('Edit Nomor Telepon:', target.phone || '');
+    if (newPhone === null) return;
+
+    target.name = newPlatform.trim() || target.name;
+    target.accountId = newAccountId.trim();
+    target.invCode = newInvCode.trim();
+    target.phone = newPhone.trim();
+
+    saveState(true);
+    if (String(state.activeId) === String(target.id)) {
+      renderMeta();
+    }
+    syncViewVisibility();
+    renderHomeView();
+    showToast(`Data ${target.accountId || '-'} (${target.name || '-'}) diperbarui.`);
+  }
+
+  function addSheet() {
+    if (!canUserFeature('canManageSheets')) {
+      alert('Akun kamu tidak memiliki akses fitur tambah ID / Platform.');
+      return;
+    }
+    if (currentView !== 'home') {
+      goHome();
+    }
+    const panel = document.getElementById('addSheetPanel');
+    if (!panel) return;
+    const draft = getAddSheetDraft();
+    document.getElementById('newSheetPlatform').value = draft?.name || `Platform ${state.sheets.length + 1}`;
+    document.getElementById('newSheetAccountId').value = draft?.accountId || '';
+    document.getElementById('newSheetInvCode').value = draft?.invCode || '';
+    document.getElementById('newSheetPhone').value = draft?.phone || '';
+    document.getElementById('newSheetNote').value = draft?.note || '';
+
+    const statusEl = document.getElementById('addSheetDraftStatus');
+    if (statusEl) {
+      statusEl.textContent = draft && (draft.accountId || draft.invCode || draft.phone || draft.note)
+        ? 'Draft sebelumnya dipulihkan'
+        : 'ID Wajib isi, random aja dulu nanti ganti';
+    }
+
+    panel.style.display = 'block';
+    document.getElementById('newSheetAccountId').focus();
+  }
+
+  async function deleteSheetById(sheetId) {
+    if (!canUserDeleteSheet()) {
+      alert('Akun kamu tidak memiliki izin untuk menghapus ID / Platform.');
+      return;
+    }
+    if (state.sheets.length <= 1) {
+      alert('Minimal harus ada 1 item tersimpan.');
+      return;
+    }
+    const target = state.sheets.find(s => String(s.id) === String(sheetId));
+    if (!target) return;
+    if (!confirm(`Hapus ID "${target.accountId || '-'}" (${target.name || 'Tanpa Platform'})?`)) return;
+
+    state.sheets = state.sheets.filter(s => String(s.id) !== String(sheetId));
+    if (String(state.activeId) === String(sheetId)) {
+      state.activeId = state.sheets[0].id;
+    }
+
+    const shouldGoHome = currentView === 'detail' && !state.sheets.some(s => s.id === state.activeId);
+    if (shouldGoHome) {
+      goHome();
+    } else {
+      renderHomeView();
+    }
+
+    const ok = await saveState(true);
+    if (ok) {
+      showToast('ID / Platform berhasil dihapus permanen.');
+    }
+  }
+
+  function handleFindSheetKey(e) {
+    if (e.key === 'Escape') {
+      e.currentTarget.value = '';
+      homeCurrentPage = 1;
+      renderHomeView();
+    }
+  }
+
+  function getSheetTotalDeposit(sheet) {
+    return (sheet.logs || []).reduce((acc, l) => acc + (Number(l.depAmt) || 0), 0);
+  }
+
+  function renderHomePagination(totalItems, totalPages, startIdx, endIdx) {
+    const bar = document.getElementById('homePaginationBar');
+    if (!bar) return;
+
+    if (totalItems === 0) {
+      bar.innerHTML = '<div>Menampilkan 0 data</div><div></div>';
+      return;
+    }
+
+    const infoText = `Menampilkan <strong>${startIdx + 1}–${endIdx}</strong> dari <strong>${fmtNum(totalItems)}</strong> data · Halaman <strong>${homeCurrentPage}</strong> / <strong>${totalPages}</strong>`;
+
+    let pageBtns = `<button type="button" class="secondary page-btn" ${homeCurrentPage <= 1 ? 'disabled' : ''} onclick="goToHomePage(${homeCurrentPage - 1})">← Prev</button>`;
+
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || (p >= homeCurrentPage - 2 && p <= homeCurrentPage + 2)) {
+        pageBtns += `<button type="button" class="page-btn ${p === homeCurrentPage ? 'active' : 'secondary'}" onclick="goToHomePage(${p})">${p}</button>`;
+      } else if (p === homeCurrentPage - 3 || p === homeCurrentPage + 3) {
+        pageBtns += `<span style="padding:0 4px;">...</span>`;
+      }
+    }
+
+    pageBtns += `<button type="button" class="secondary page-btn" ${homeCurrentPage >= totalPages ? 'disabled' : ''} onclick="goToHomePage(${homeCurrentPage + 1})">Next →</button>`;
+
+    bar.innerHTML = `<div>${infoText}</div><div class="page-buttons">${pageBtns}</div>`;
+  }
+
+  function renderHomeView() {
+    const totalSaved = state.sheets.length;
+    const totalRows = state.sheets.reduce((sum, s) => sum + (s.logs ? s.logs.length : 0), 0);
+    const totalDep = state.sheets.reduce((sum, s) => sum + getSheetTotalDeposit(s), 0);
+
+    document.getElementById('sumSavedCount').textContent = fmtNum(totalSaved);
+    document.getElementById('sumLogRows').textContent = fmtNum(totalRows);
+    document.getElementById('sumDepositAmt').textContent = fmtNum(totalDep);
+
+    const q = (document.getElementById('findSheetInput')?.value || '').trim().toLowerCase();
+    const filtered = !q
+      ? state.sheets
+      : state.sheets.filter(s =>
+          String(s.accountId || '').toLowerCase().includes(q) ||
+          String(s.name || '').toLowerCase().includes(q) ||
+          String(s.invCode || '').toLowerCase().includes(q) ||
+          String(s.phone || '').toLowerCase().includes(q)
+        );
+
+    const tbody = document.getElementById('homeListBody');
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">Tidak ada ID / Platform yang cocok.</td></tr>';
+      renderHomePagination(0, 1, 0, 0);
+      return;
+    }
+
+    const perPage = Math.max(1, homePageSize || 5);
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    if (homeCurrentPage > totalPages) homeCurrentPage = totalPages;
+    if (homeCurrentPage < 1) homeCurrentPage = 1;
+
+    const startIdx = (homeCurrentPage - 1) * perPage;
+    const endIdx = Math.min(filtered.length, startIdx + perPage);
+    const pageItems = filtered.slice(startIdx, endIdx);
+    const canDelSheet = canUserDeleteSheet();
+
+    tbody.innerHTML = pageItems.map(s => {
+      const logCount = s.logs ? s.logs.length : 0;
+      const sheetDep = getSheetTotalDeposit(s);
+      return `
+        <tr>
+          <td><strong>${s.accountId || '-'}</strong></td>
+          <td>${s.name || '-'}</td>
+          <td>${s.invCode || '-'}</td>
+          <td>${s.phone || '-'}</td>
+          <td>${fmtNum(logCount)}</td>
+          <td>${fmtNum(sheetDep)}</td>
+          <td>
+            <div class="btn-group">
+              <button class="row-btn" onclick="openSheetDetail('${s.id}')">Buka</button>
+              <button class="secondary row-btn" onclick="editSheetMeta('${s.id}')">Edit</button>
+              <button class="danger" ${canDelSheet ? '' : 'disabled title="Butuh izin Superadmin"'} onclick="deleteSheetById('${s.id}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    renderHomePagination(filtered.length, totalPages, startIdx, endIdx);
+  }
+
+  function renderMeta() {
+    const sheet = currentSheet();
+    document.getElementById('metaId').value = sheet.accountId || '';
+    document.getElementById('metaPlatform').value = sheet.name || '';
+    document.getElementById('metaInv').value = sheet.invCode || '';
+    document.getElementById('metaPhone').value = sheet.phone || '';
+    document.getElementById('metaNote').value = sheet.note || '';
+  }
+
+  function renderLogs() {
+    const sheet = currentSheet();
+    sortLogsAsc(sheet.logs);
+    const tbody = document.getElementById('logBody');
+    if (!sheet.logs.length) {
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);">Belum ada data log di item ini.</td></tr>';
+      return;
+    }
+
+    const canEdit = canUserEditLog();
+    const superAdminView = isSuperadmin();
+
+    tbody.innerHTML = sheet.logs.map(l => {
+      const { avg, to, tier } = calcMetrics(l.depNum, l.depAmt, l.bet);
+      const colorClass = getMetricColorClass(tier);
+      const canDelThisLog = canUserDeleteLogItem(l);
+      const creatorLabel = l.createdBy ? `@${l.createdBy}` : '@superadmin';
+      const phStamp = l.createdAtPH || 'Waktu PH belum tercatat';
+      const history = Array.isArray(l.editHistory) ? l.editHistory : [];
+      const lastEdit = history.length ? history[history.length - 1] : null;
+
+      return `
+        <tr>
+          <td contenteditable="${canEdit}" onblur="updateLogCell('${l.id}', 'date', this.textContent)">${l.date}</td>
+          <td contenteditable="${canEdit}" onblur="updateLogCell('${l.id}', 'depNum', this.textContent)">${fmtNum(l.depNum)}</td>
+          <td contenteditable="${canEdit}" onblur="updateLogCell('${l.id}', 'firstRecharge', this.textContent)">${fmtNum(l.firstRecharge)}</td>
+          <td contenteditable="${canEdit}" onblur="updateLogCell('${l.id}', 'depAmt', this.textContent)">${fmtNum(l.depAmt)}</td>
+          <td contenteditable="${canEdit}" onblur="updateLogCell('${l.id}', 'bet', this.textContent)">${fmtNum(l.bet)}</td>
+          <td class="metric-col ${colorClass}">x${fmtNum(to)}</td>
+          <td class="metric-col ${colorClass}">${fmtNum(avg)}</td>
+          <td>${renderTierBadge(tier)}</td>
+          <td>
+            <div class="log-history-box">
+              <span class="log-actor">Buat: ${creatorLabel}</span>
+              <span class="log-ph-time">${phStamp}</span>
+              ${lastEdit ? `<span class="log-editor">Edit: @${lastEdit.editedBy} (${lastEdit.editedAtPH})</span>` : ''}
+            </div>
+          </td>
+          <td>
+            <div class="btn-group">
+              ${superAdminView && history.length ? `<button type="button" class="secondary row-btn" onclick="openEditHistoryModal('${l.id}')">Riwayat (${history.length})</button>` : ''}
+              <button class="danger" ${canDelThisLog ? '' : 'disabled title="Tidak ada izin hapus log ini"'} onclick="deleteLog('${l.id}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderAll() {
+    syncPageSizeControls();
+    syncUserHeaderChip();
+    applyFeatureVisibility();
+    syncViewVisibility();
+    renderHomeView();
+    renderMeta();
+    renderLogs();
+    updatePreview();
+    if (isSuperadmin()) {
+      renderSuperadminUsers();
+      renderAuthLogs();
+    }
+  }
+
+  updateWorldClocks();
+  setInterval(updateWorldClocks, 1000);
+
+  applyTheme(getSavedTheme());
+  if (getCurrentUser()) {
+    unlockAppView();
+  } else {
+    document.getElementById('loginUsernameInput').focus();
+  }
+</script>
+</body>
 </html>
