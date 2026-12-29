@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Account Dashboard</title>
+  <title>Account & Agency Dashboard</title>
   <style>
     * {
       margin: 0;
@@ -31,7 +31,15 @@
       overflow-x: hidden;
     }
 
-    /* Header Section */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ==================== ACCOUNT PAGE ==================== */
     .header {
       background: linear-gradient(180deg, #2b2421 0%, #1d1b20 100%);
       padding: 20px 16px 48px 16px;
@@ -79,7 +87,6 @@
       letter-spacing: 0.3px;
     }
 
-    /* VIP0 3D Silver Badge */
     .vip-badge {
       display: inline-flex;
       align-items: center;
@@ -117,7 +124,6 @@
       color: #a89f97;
     }
 
-    /* Total Balance Card */
     .balance-card {
       background-color: #262328;
       margin: -34px 14px 14px 14px;
@@ -192,7 +198,6 @@
       justify-content: center;
     }
 
-    /* Safe Card */
     .safe-card {
       background-color: #211f24;
       margin: 0 14px 14px 14px;
@@ -253,7 +258,6 @@
       line-height: 1.35;
     }
 
-    /* History Grid (2x2) */
     .history-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -298,7 +302,6 @@
       line-height: 1.25;
     }
 
-    /* Menu List */
     .menu-card {
       background-color: #211f24;
       margin: 0 14px 14px 14px;
@@ -343,7 +346,6 @@
       font-size: 16px;
     }
 
-    /* Service Center */
     .service-card {
       background-color: #211f24;
       margin: 0 14px 18px 14px;
@@ -376,7 +378,6 @@
       color: #c8bcb0;
     }
 
-    /* Log Out Button */
     .logout-wrap {
       margin: 0 14px 20px 14px;
     }
@@ -397,7 +398,241 @@
       cursor: pointer;
     }
 
-    /* Bottom Navigation Bar (Matched to image_4f5966.png) */
+    /* ==================== PROMOTION / AGENCY PAGE ==================== */
+    .agency-topbar {
+      background-color: #121114;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .agency-topbar-spacer {
+      width: 26px;
+    }
+
+    .agency-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f3e6d0;
+    }
+
+    .agency-filter-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .agency-hero {
+      background: radial-gradient(circle at 50% 0%, #ffe08a 0%, #f1be56 52%, #c98e2b 100%);
+      padding: 18px 14px 18px 14px;
+      color: #1c1917;
+    }
+
+    .commission-top {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .commission-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1d1a16;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .commission-pill {
+      display: inline-block;
+      background-color: #242126;
+      color: #f6e7cf;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .commission-sub {
+      font-size: 12.5px;
+      color: #2c2419;
+      font-weight: 500;
+    }
+
+    .subordinates-box {
+      background-color: #1c191e;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 224, 138, 0.25);
+    }
+
+    .sub-headers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: linear-gradient(90deg, #c9841d 0%, #d49124 100%);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .sub-headers div {
+      padding: 10px 8px;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      padding: 12px 6px;
+    }
+
+    .sub-grid::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 50%;
+      width: 1px;
+      background-color: #343038;
+      transform: translateX(-50%);
+    }
+
+    .sub-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .sub-stat-num {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .sub-stat-num.white { color: #f6efe4; }
+    .sub-stat-num.green { color: #22c55e; }
+    .sub-stat-num.orange { color: #ea6c1e; }
+
+    .sub-stat-label {
+      font-size: 11.5px;
+      color: #cfc6ba;
+      line-height: 1.25;
+    }
+
+    .agency-body {
+      padding: 14px 14px 18px 14px;
+      background-color: #121114;
+    }
+
+    .invite-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #241908;
+      background: linear-gradient(90deg, #f3be61 0%, #ffd98a 50%, #ebb052 100%);
+      cursor: pointer;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(243, 190, 97, 0.22);
+    }
+
+    .agency-card {
+      background-color: #1e1c21;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .agency-card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .agency-card-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #f3e7d5;
+    }
+
+    .invite-code-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #b5aba0;
+      font-size: 13px;
+    }
+
+    .promo-data-card {
+      background-color: #1e1c21;
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin-top: 2px;
+    }
+
+    .promo-data-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f3e7d5;
+    }
+
+    .promo-data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      row-gap: 16px;
+      position: relative;
+      text-align: center;
+    }
+
+    .promo-data-grid::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 50%;
+      width: 1px;
+      background-color: #343038;
+      transform: translateX(-50%);
+    }
+
+    .promo-stat-item {
+      padding: 0 8px;
+    }
+
+    .promo-stat-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f5ece0;
+      margin-bottom: 4px;
+    }
+
+    .promo-stat-label {
+      font-size: 12px;
+      color: #b3a99e;
+      line-height: 1.3;
+    }
+
+    /* ==================== BOTTOM NAV ==================== */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -446,7 +681,6 @@
       font-weight: 600;
     }
 
-    /* Glow & underline for active Account tab */
     .nav-item.active::before {
       content: "";
       position: absolute;
@@ -469,7 +703,6 @@
       z-index: 3;
     }
 
-    /* Center Arch Home Button */
     .nav-home {
       flex: 1.1;
       position: relative;
@@ -504,7 +737,7 @@
       color: #ffde7a;
     }
 
-    /* Center Dark Toast Notification */
+    /* Toast */
     .toast-overlay {
       position: fixed;
       top: 50%;
@@ -512,7 +745,7 @@
       transform: translate(-50%, -50%) scale(0.92);
       background-color: rgba(12, 11, 12, 0.92);
       color: #ffffff;
-      width: 146px;
+      width: 156px;
       padding: 20px 14px;
       border-radius: 12px;
       display: flex;
@@ -534,7 +767,7 @@
     }
 
     .toast-text {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       line-height: 1.3;
     }
@@ -543,351 +776,518 @@
 <body>
 
   <div class="app-container">
-    <!-- Header -->
-    <div class="header">
-      <div class="avatar-wrap">
-        <img src="image.png" alt="Profile" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <svg style="display:none; width:40px; height:40px;" viewBox="0 0 24 24" fill="#9e958d">
-          <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
-        </svg>
-      </div>
-      <div class="user-info">
-        <div class="name-row">
-          <span class="username">MEMBERNNGUSZ5V</span>
-          <!-- Custom 3D Silver VIP0 Badge -->
-          <div class="vip-badge">
-            <svg width="78" height="26" viewBox="0 0 110 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="38" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#f7f7f7"/>
-                  <stop offset="45%" stop-color="#dcdcdc"/>
-                  <stop offset="100%" stop-color="#a8a8a8"/>
-                </linearGradient>
-                <linearGradient id="rimGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="50%" stop-color="#c9c9c9"/>
-                  <stop offset="100%" stop-color="#7c7c7c"/>
-                </linearGradient>
-                <linearGradient id="starLight" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="100%" stop-color="#bdbdbd"/>
-                </linearGradient>
-                <linearGradient id="starDark" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#9a9a9a"/>
-                  <stop offset="100%" stop-color="#6b6b6b"/>
-                </linearGradient>
-              </defs>
-              <!-- Slanted Trapezoid Ribbon -->
-              <path d="M31 11 H103 L96 31 H31 Z" fill="url(#ribbonGrad)" stroke="#b3b3b3" stroke-width="0.6"/>
-              <text x="41" y="26.5" font-family="Arial, sans-serif" font-size="16.5" font-weight="900" fill="#8b8b8b" letter-spacing="0.5">VIP0</text>
-              <!-- Left Shield Wings -->
-              <path d="M6 12 L2 14 L7 28 L19 35 L31 28 L36 14 L32 12 Z" fill="url(#rimGrad)" stroke="#8e8e8e" stroke-width="0.5"/>
-              <!-- Circular Outer Medal -->
-              <circle cx="19" cy="19" r="14.5" fill="url(#rimGrad)" stroke="#7a7a7a" stroke-width="0.8"/>
-              <circle cx="19" cy="19" r="11.5" fill="#e8e8e8" stroke="#9e9e9e" stroke-width="0.6"/>
-              <!-- Top Notch -->
-              <path d="M16 4.5 L19 1.5 L22 4.5" fill="url(#rimGrad)"/>
-              <!-- Faceted 3D Star -->
-              <polygon points="19,7.5 22.1,14.5 29.5,15.3 24,20.4 25.5,27.8 19,24.1 12.5,27.8 14,20.4 8.5,15.3 15.9,14.5" fill="url(#starLight)" stroke="#8a8a8a" stroke-width="0.5"/>
-              <polygon points="19,7.5 19,19 22.1,14.5" fill="#8f8f8f"/>
-              <polygon points="29.5,15.3 19,19 24,20.4" fill="#858585"/>
-              <polygon points="25.5,27.8 19,19 19,24.1" fill="url(#starDark)"/>
-              <polygon points="12.5,27.8 19,19 14,20.4" fill="#7d7d7d"/>
-              <polygon points="8.5,15.3 19,19 15.9,14.5" fill="#b5b5b5"/>
-              <!-- Bottom Small Gem -->
-              <circle cx="19" cy="31" r="1.8" fill="#ffffff" stroke="#8a8a8a" stroke-width="0.5"/>
-            </svg>
-          </div>
-        </div>
-        <div class="uid-pill" onclick="copyUID()">
-          <span>UID</span>
-          <span class="uid-divider">|</span>
-          <span id="uidText">6661943</span>
-          <span class="copy-icon">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-          </span>
-        </div>
-        <div class="last-login">Last login: 2026-12-29 15:38:58</div>
-      </div>
-    </div>
-
-    <!-- Total Balance Card -->
-    <div class="balance-card">
-      <div class="balance-label">Total balance</div>
-      <div class="balance-row">
-        <span class="balance-amount">₹0.00</span>
-        <button class="refresh-btn" id="refreshBtn" onclick="refreshBalance()" aria-label="Refresh balance">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 2l4 4-4 4"></path>
-            <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
-            <path d="M7 22l-4-4 4-4"></path>
-            <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+    <!-- ==================== PAGE 1: ACCOUNT ==================== -->
+    <div class="page active" id="page-account">
+      <div class="header">
+        <div class="avatar-wrap">
+          <img src="image.png" alt="Profile" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none; width:40px; height:40px;" viewBox="0 0 24 24" fill="#9e958d">
+            <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
           </svg>
-        </button>
+        </div>
+        <div class="user-info">
+          <div class="name-row">
+            <span class="username">MEMBERNNGUSZ5V</span>
+            <div class="vip-badge">
+              <svg width="78" height="26" viewBox="0 0 110 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="38" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f7f7f7"/>
+                    <stop offset="45%" stop-color="#dcdcdc"/>
+                    <stop offset="100%" stop-color="#a8a8a8"/>
+                  </linearGradient>
+                  <linearGradient id="rimGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="50%" stop-color="#c9c9c9"/>
+                    <stop offset="100%" stop-color="#7c7c7c"/>
+                  </linearGradient>
+                  <linearGradient id="starLight" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#bdbdbd"/>
+                  </linearGradient>
+                  <linearGradient id="starDark" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#9a9a9a"/>
+                    <stop offset="100%" stop-color="#6b6b6b"/>
+                  </linearGradient>
+                </defs>
+                <path d="M31 11 H103 L96 31 H31 Z" fill="url(#ribbonGrad)" stroke="#b3b3b3" stroke-width="0.6"/>
+                <text x="41" y="26.5" font-family="Arial, sans-serif" font-size="16.5" font-weight="900" fill="#8b8b8b" letter-spacing="0.5">VIP0</text>
+                <path d="M6 12 L2 14 L7 28 L19 35 L31 28 L36 14 L32 12 Z" fill="url(#rimGrad)" stroke="#8e8e8e" stroke-width="0.5"/>
+                <circle cx="19" cy="19" r="14.5" fill="url(#rimGrad)" stroke="#7a7a7a" stroke-width="0.8"/>
+                <circle cx="19" cy="19" r="11.5" fill="#e8e8e8" stroke="#9e9e9e" stroke-width="0.6"/>
+                <path d="M16 4.5 L19 1.5 L22 4.5" fill="url(#rimGrad)"/>
+                <polygon points="19,7.5 22.1,14.5 29.5,15.3 24,20.4 25.5,27.8 19,24.1 12.5,27.8 14,20.4 8.5,15.3 15.9,14.5" fill="url(#starLight)" stroke="#8a8a8a" stroke-width="0.5"/>
+                <polygon points="19,7.5 19,19 22.1,14.5" fill="#8f8f8f"/>
+                <polygon points="29.5,15.3 19,19 24,20.4" fill="#858585"/>
+                <polygon points="25.5,27.8 19,19 19,24.1" fill="url(#starDark)"/>
+                <polygon points="12.5,27.8 19,19 14,20.4" fill="#7d7d7d"/>
+                <polygon points="8.5,15.3 19,19 15.9,14.5" fill="#b5b5b5"/>
+                <circle cx="19" cy="31" r="1.8" fill="#ffffff" stroke="#8a8a8a" stroke-width="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="uid-pill" onclick="copyUID()">
+            <span>UID</span>
+            <span class="uid-divider">|</span>
+            <span id="uidText">6661943</span>
+            <span class="copy-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </span>
+          </div>
+          <div class="last-login">Last login: 2026-12-29 15:38:58</div>
+        </div>
       </div>
-      <div class="quick-actions">
-        <div class="quick-item" onclick="showToast('ARWallet')">
-          <div class="quick-icon">
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-              <rect x="4" y="8" width="22" height="18" rx="4" fill="#c94b4b"/>
-              <path d="M7 8L19 4L23 8H7Z" fill="#e66b6b"/>
-              <rect x="18" y="14" width="10" height="6" rx="2" fill="#f7b2a6"/>
-              <circle cx="21" cy="17" r="1.2" fill="#a83232"/>
-            </svg>
-          </div>
-          <span>ARWallet</span>
-        </div>
-        <div class="quick-item" onclick="showToast('Deposit')">
-          <div class="quick-icon">
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-              <rect x="4" y="10" width="24" height="16" rx="4" fill="#a85e24"/>
-              <path d="M8 10C10 6 22 6 24 10H8Z" fill="#e08d38"/>
-              <rect x="18" y="15" width="10" height="6" rx="2" fill="#f2b263"/>
-            </svg>
-          </div>
-          <span>Deposit</span>
-        </div>
-        <div class="quick-item" onclick="showToast('Withdraw')">
-          <div class="quick-icon">
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-              <rect x="4" y="8" width="24" height="16" rx="3" fill="#4f82c4"/>
-              <rect x="4" y="12" width="24" height="4" fill="#325b91"/>
-              <rect x="8" y="19" width="8" height="2" rx="1" fill="#a3c7f5"/>
-            </svg>
-          </div>
-          <span>Withdraw</span>
-        </div>
-        <div class="quick-item" onclick="showToast('VIP')">
-          <div class="quick-icon">
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-              <path d="M7 9L16 5L25 9L23 22L16 28L9 22L7 9Z" fill="#1b8c6d"/>
-              <text x="16" y="21" text-anchor="middle" fill="#63f5ca" font-size="14" font-weight="800">V</text>
-            </svg>
-          </div>
-          <span>VIP</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- Safe Card -->
-    <div class="safe-card" onclick="showToast('Safe Vault')">
-      <div class="safe-icon-box">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="3" width="18" height="18" rx="4" fill="#f5c644" stroke="#d99416" stroke-width="1.5"/>
-          <circle cx="12" cy="12" r="4" fill="#d99416"/>
-        </svg>
+      <div class="balance-card">
+        <div class="balance-label">Total balance</div>
+        <div class="balance-row">
+          <span class="balance-amount">₹0.00</span>
+          <button class="refresh-btn" id="refreshBtn" onclick="refreshBalance()" aria-label="Refresh balance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 2l4 4-4 4"></path>
+              <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+              <path d="M7 22l-4-4 4-4"></path>
+              <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="quick-actions">
+          <div class="quick-item" onclick="showToast('ARWallet')">
+            <div class="quick-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="8" width="22" height="18" rx="4" fill="#c94b4b"/>
+                <path d="M7 8L19 4L23 8H7Z" fill="#e66b6b"/>
+                <rect x="18" y="14" width="10" height="6" rx="2" fill="#f7b2a6"/>
+                <circle cx="21" cy="17" r="1.2" fill="#a83232"/>
+              </svg>
+            </div>
+            <span>ARWallet</span>
+          </div>
+          <div class="quick-item" onclick="showToast('Deposit')">
+            <div class="quick-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="10" width="24" height="16" rx="4" fill="#a85e24"/>
+                <path d="M8 10C10 6 22 6 24 10H8Z" fill="#e08d38"/>
+                <rect x="18" y="15" width="10" height="6" rx="2" fill="#f2b263"/>
+              </svg>
+            </div>
+            <span>Deposit</span>
+          </div>
+          <div class="quick-item" onclick="showToast('Withdraw')">
+            <div class="quick-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="8" width="24" height="16" rx="3" fill="#4f82c4"/>
+                <rect x="4" y="12" width="24" height="4" fill="#325b91"/>
+                <rect x="8" y="19" width="8" height="2" rx="1" fill="#a3c7f5"/>
+              </svg>
+            </div>
+            <span>Withdraw</span>
+          </div>
+          <div class="quick-item" onclick="showToast('VIP')">
+            <div class="quick-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <path d="M7 9L16 5L25 9L23 22L16 28L9 22L7 9Z" fill="#1b8c6d"/>
+                <text x="16" y="21" text-anchor="middle" fill="#63f5ca" font-size="14" font-weight="800">V</text>
+              </svg>
+            </div>
+            <span>VIP</span>
+          </div>
+        </div>
       </div>
-      <div class="safe-content">
-        <div class="safe-top">
-          <span class="safe-title">Safe</span>
-          <div class="safe-amount-wrap">
-            <span class="safe-pill">₹0.00</span>
+
+      <div class="safe-card" onclick="showToast('Safe Vault')">
+        <div class="safe-icon-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="#f5c644" stroke="#d99416" stroke-width="1.5"/>
+            <circle cx="12" cy="12" r="4" fill="#d99416"/>
+          </svg>
+        </div>
+        <div class="safe-content">
+          <div class="safe-top">
+            <span class="safe-title">Safe</span>
+            <div class="safe-amount-wrap">
+              <span class="safe-pill">₹0.00</span>
+              <span class="chevron">›</span>
+            </div>
+          </div>
+          <div class="safe-desc">The daily interest rate is 0.1%, and the income is calculated once every 1 minutes.</div>
+        </div>
+      </div>
+
+      <div class="history-grid">
+        <div class="history-card" onclick="showToast('Game History')">
+          <div class="history-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="4" width="20" height="24" rx="4" fill="#468cff"/>
+              <rect x="9" y="10" width="10" height="2.2" rx="1" fill="#152b4f"/>
+              <rect x="9" y="15" width="7" height="2.2" rx="1" fill="#152b4f"/>
+              <circle cx="22" cy="22" r="6" fill="#2c6cd6"/>
+              <text x="22" y="25.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">$</text>
+            </svg>
+          </div>
+          <div class="history-text">
+            <span class="history-title">Game History</span>
+            <span class="history-sub">My game history</span>
+          </div>
+        </div>
+
+        <div class="history-card" onclick="showToast('Transaction')">
+          <div class="history-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="4" width="20" height="24" rx="4" fill="#4ce3b2"/>
+              <rect x="9" y="10" width="10" height="2.2" rx="1" fill="#123d30"/>
+              <rect x="9" y="15" width="7" height="2.2" rx="1" fill="#123d30"/>
+              <circle cx="22" cy="22" r="6" fill="#24b384"/>
+              <path d="M19 21H25M25 21L23 19M25 23H19M19 23L21 25" stroke="#0b291f" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="history-text">
+            <span class="history-title">Transaction</span>
+            <span class="history-sub">My transaction history</span>
+          </div>
+        </div>
+
+        <div class="history-card" onclick="showToast('Deposit History')">
+          <div class="history-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="6" y="4" width="20" height="24" rx="4" fill="#c94b57"/>
+              <path d="M12 4H20V14L16 11L12 14V4Z" fill="#f0808c"/>
+            </svg>
+          </div>
+          <div class="history-text">
+            <span class="history-title">Deposit</span>
+            <span class="history-sub">My deposit history</span>
+          </div>
+        </div>
+
+        <div class="history-card" onclick="showToast('Withdraw History')">
+          <div class="history-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="10" width="22" height="16" rx="4" fill="#b86b28"/>
+              <path d="M9 10C11 6 21 6 23 10H9Z" fill="#e69745"/>
+              <circle cx="10" cy="23" r="5" fill="#f5a638"/>
+              <path d="M8 23L9.5 24.5L12.5 21.5" stroke="#241608" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="history-text">
+            <span class="history-title">Withdraw</span>
+            <span class="history-sub">My withdraw history</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-item" onclick="showToast('Notification')">
+          <div class="menu-left">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#7a683a">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="M3 6l9 7 9-7" fill="none" stroke="#211f24" stroke-width="1.8"/>
+            </svg>
+            <span class="menu-label">Notification</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="menu-item" onclick="showToast('Gifts')">
+          <div class="menu-left">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#a88c3e">
+              <rect x="3" y="8" width="18" height="4" rx="1"/>
+              <rect x="5" y="12" width="14" height="9" rx="1.5"/>
+              <rect x="11" y="8" width="2" height="13" fill="#211f24"/>
+            </svg>
+            <span class="menu-label">Gifts</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="menu-item" onclick="showToast('My Top-Up Coupons')">
+          <div class="menu-left">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#d4b04e">
+              <path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/>
+            </svg>
+            <span class="menu-label">My Top-Up Coupons</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="menu-item" onclick="showToast('Game statistics')">
+          <div class="menu-left">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#d4b04e">
+              <rect x="3" y="12" width="4" height="9" rx="1"/>
+              <rect x="10" y="7" width="4" height="14" rx="1"/>
+              <rect x="17" y="4" width="4" height="17" rx="1"/>
+            </svg>
+            <span class="menu-label">Game statistics</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="menu-item" onclick="showToast('Language: English')">
+          <div class="menu-left">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4b04e" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+            </svg>
+            <span class="menu-label">Language</span>
+          </div>
+          <div class="menu-right">
+            <span>English</span>
             <span class="chevron">›</span>
           </div>
         </div>
-        <div class="safe-desc">The daily interest rate is 0.1%, and the income is calculated once every 1 minutes.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Service center</div>
+        <div class="service-grid">
+          <div class="service-item" onclick="showToast('Settings')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#8f7841">
+              <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.9 3l-2-.4a6.9 6.9 0 0 0-.8-1.9l1.2-1.7-1.8-1.8-1.7 1.2c-.6-.3-1.2-.6-1.9-.8L13.5 3h-3l-.4 2c-.7.2-1.3.5-1.9.8L6.5 4.6 4.7 6.4l1.2 1.7c-.3.6-.6 1.2-.8 1.9l-2 .4v3l2 .4c.2.7.5 1.3.8 1.9l-1.2 1.7 1.8 1.8 1.7-1.2c.6.3 1.2.6 1.9.8l.4 2h3l.4-2c.7-.2 1.3-.5 1.9-.8l1.7 1.2 1.8-1.8-1.2-1.7c.3-.6.6-1.2.8-1.9l2-.4v-3z"/>
+            </svg>
+            <span>Settings</span>
+          </div>
+
+          <div class="service-item" onclick="showToast('Feedback')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#a8904a">
+              <rect x="5" y="4" width="14" height="17" rx="2"/>
+              <rect x="9" y="2" width="6" height="4" rx="1" fill="#d4b04e"/>
+              <rect x="8" y="10" width="8" height="1.5" fill="#211f24"/>
+              <rect x="8" y="14" width="5" height="1.5" fill="#211f24"/>
+            </svg>
+            <span>Feedback</span>
+          </div>
+
+          <div class="service-item" onclick="showToast('Announcement')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#e6c365">
+              <path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zm11-2a5 5 0 0 1 0 8" stroke="#e6c365" stroke-width="1.5" fill="#e6c365"/>
+            </svg>
+            <span>Announcement</span>
+          </div>
+
+          <div class="service-item" onclick="showToast('Customer Service')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#f0c85d">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="9.5" cy="10.5" r="1.2" fill="#211f24"/>
+              <circle cx="14.5" cy="10.5" r="1.2" fill="#211f24"/>
+              <path d="M8.5 14.5c1 1.5 6 1.5 7 0" stroke="#211f24" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Customer Service</span>
+          </div>
+
+          <div class="service-item" onclick="showToast('Beginners Guide')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#c9a84c">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22.5v-17zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2.5v-17z"/>
+            </svg>
+            <span>Beginner's Guide</span>
+          </div>
+
+          <div class="service-item" onclick="showToast('About us')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#a88c3e">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            </svg>
+            <span>About us</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="logout-wrap">
+        <button class="logout-btn" onclick="showToast('Logged out')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2v10"/>
+            <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
+          </svg>
+          <span>Log out</span>
+        </button>
       </div>
     </div>
 
-    <!-- 2x2 History Grid -->
-    <div class="history-grid">
-      <div class="history-card" onclick="showToast('Game History')">
-        <div class="history-icon">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <rect x="5" y="4" width="20" height="24" rx="4" fill="#468cff"/>
-            <rect x="9" y="10" width="10" height="2.2" rx="1" fill="#152b4f"/>
-            <rect x="9" y="15" width="7" height="2.2" rx="1" fill="#152b4f"/>
-            <circle cx="22" cy="22" r="6" fill="#2c6cd6"/>
-            <text x="22" y="25.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">$</text>
+    <!-- ==================== PAGE 2: PROMOTION / AGENCY ==================== -->
+    <div class="page" id="page-promotion">
+      <div class="agency-topbar">
+        <div class="agency-topbar-spacer"></div>
+        <div class="agency-title">Agency</div>
+        <button class="agency-filter-btn" onclick="showToast('Subordinate filter')" aria-label="Subordinate filter">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 5h11l-4.5 5.5V19l-3-1.5v-7L3 5z" fill="#c79e43"/>
+            <path d="M15 9h6M15 13h6M15 17h4" stroke="#c79e43" stroke-width="2" stroke-linecap="round"/>
           </svg>
+        </button>
+      </div>
+
+      <div class="agency-hero">
+        <div class="commission-top">
+          <div class="commission-value">0</div>
+          <div class="commission-pill">Yesterday's total commission</div>
+          <div class="commission-sub">Upgrade the level to increase commission income</div>
         </div>
-        <div class="history-text">
-          <span class="history-title">Game History</span>
-          <span class="history-sub">My game history</span>
+
+        <div class="subordinates-box">
+          <div class="sub-headers">
+            <div>Direct subordinates</div>
+            <div>Team subordinates</div>
+          </div>
+          <div class="sub-grid">
+            <div class="sub-col">
+              <div>
+                <div class="sub-stat-num white">0</div>
+                <div class="sub-stat-label">Number of register</div>
+              </div>
+              <div>
+                <div class="sub-stat-num green">0</div>
+                <div class="sub-stat-label">Deposit number</div>
+              </div>
+              <div>
+                <div class="sub-stat-num orange">0</div>
+                <div class="sub-stat-label">Deposit amount</div>
+              </div>
+              <div>
+                <div class="sub-stat-num white">0</div>
+                <div class="sub-stat-label">Number of people making first deposit</div>
+              </div>
+            </div>
+
+            <div class="sub-col">
+              <div>
+                <div class="sub-stat-num white">0</div>
+                <div class="sub-stat-label">Number of register</div>
+              </div>
+              <div>
+                <div class="sub-stat-num green">0</div>
+                <div class="sub-stat-label">Deposit number</div>
+              </div>
+              <div>
+                <div class="sub-stat-num orange">0</div>
+                <div class="sub-stat-label">Deposit amount</div>
+              </div>
+              <div>
+                <div class="sub-stat-num white">0</div>
+                <div class="sub-stat-label">Number of people making first deposit</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="history-card" onclick="showToast('Transaction')">
-        <div class="history-icon">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <rect x="5" y="4" width="20" height="24" rx="4" fill="#4ce3b2"/>
-            <rect x="9" y="10" width="10" height="2.2" rx="1" fill="#123d30"/>
-            <rect x="9" y="15" width="7" height="2.2" rx="1" fill="#123d30"/>
-            <circle cx="22" cy="22" r="6" fill="#24b384"/>
-            <path d="M19 21H25M25 21L23 19M25 23H19M19 23L21 25" stroke="#0b291f" stroke-width="1.3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="history-text">
-          <span class="history-title">Transaction</span>
-          <span class="history-sub">My transaction history</span>
-        </div>
-      </div>
+      <div class="agency-body">
+        <button class="invite-btn" onclick="copyInviteLink()">INVITATION LINK</button>
 
-      <div class="history-card" onclick="showToast('Deposit History')">
-        <div class="history-icon">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <rect x="6" y="4" width="20" height="24" rx="4" fill="#c94b57"/>
-            <path d="M12 4H20V14L16 11L12 14V4Z" fill="#f0808c"/>
-          </svg>
+        <div class="agency-card" onclick="copyInviteCode()">
+          <div class="agency-card-left">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="6" width="20" height="17" rx="4" fill="#c79e43"/>
+              <path d="M9 11h10l-1.5 3h-7L9 11z" fill="#1e1c21"/>
+            </svg>
+            <span class="agency-card-title">Copy invitation code</span>
+          </div>
+          <div class="invite-code-right">
+            <span id="inviteCodeText">547896661943</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c8beb2" stroke-width="1.8">
+              <rect x="9" y="9" width="12" height="12" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </div>
         </div>
-        <div class="history-text">
-          <span class="history-title">Deposit</span>
-          <span class="history-sub">My deposit history</span>
-        </div>
-      </div>
 
-      <div class="history-card" onclick="showToast('Withdraw History')">
-        <div class="history-icon">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <rect x="5" y="10" width="22" height="16" rx="4" fill="#b86b28"/>
-            <path d="M9 10C11 6 21 6 23 10H9Z" fill="#e69745"/>
-            <circle cx="10" cy="23" r="5" fill="#f5a638"/>
-            <path d="M8 23L9.5 24.5L12.5 21.5" stroke="#241608" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="history-text">
-          <span class="history-title">Withdraw</span>
-          <span class="history-sub">My withdraw history</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Menu List -->
-    <div class="menu-card">
-      <div class="menu-item" onclick="showToast('Notification')">
-        <div class="menu-left">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#7a683a">
-            <rect x="2" y="4" width="20" height="16" rx="3"/>
-            <path d="M3 6l9 7 9-7" fill="none" stroke="#211f24" stroke-width="1.8"/>
-          </svg>
-          <span class="menu-label">Notification</span>
-        </div>
-        <span class="chevron">›</span>
-      </div>
-
-      <div class="menu-item" onclick="showToast('Gifts')">
-        <div class="menu-left">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#a88c3e">
-            <rect x="3" y="8" width="18" height="4" rx="1"/>
-            <rect x="5" y="12" width="14" height="9" rx="1.5"/>
-            <rect x="11" y="8" width="2" height="13" fill="#211f24"/>
-          </svg>
-          <span class="menu-label">Gifts</span>
-        </div>
-        <span class="chevron">›</span>
-      </div>
-
-      <div class="menu-item" onclick="showToast('My Top-Up Coupons')">
-        <div class="menu-left">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#d4b04e">
-            <path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/>
-          </svg>
-          <span class="menu-label">My Top-Up Coupons</span>
-        </div>
-        <span class="chevron">›</span>
-      </div>
-
-      <div class="menu-item" onclick="showToast('Game statistics')">
-        <div class="menu-left">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#d4b04e">
-            <rect x="3" y="12" width="4" height="9" rx="1"/>
-            <rect x="10" y="7" width="4" height="14" rx="1"/>
-            <rect x="17" y="4" width="4" height="17" rx="1"/>
-          </svg>
-          <span class="menu-label">Game statistics</span>
-        </div>
-        <span class="chevron">›</span>
-      </div>
-
-      <div class="menu-item" onclick="showToast('Language: English')">
-        <div class="menu-left">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4b04e" stroke-width="1.8">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
-          </svg>
-          <span class="menu-label">Language</span>
-        </div>
-        <div class="menu-right">
-          <span>English</span>
+        <div class="agency-card" onclick="showToast('Subordinate data')">
+          <div class="agency-card-left">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect x="5" y="6" width="18" height="17" rx="3" fill="#c79e43"/>
+              <path d="M9 4v4M19 4v4M9 13h10M9 17h6" stroke="#1e1c21" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="agency-card-title">Subordinate data</span>
+          </div>
           <span class="chevron">›</span>
         </div>
+
+        <div class="agency-card" onclick="showToast('Commission detail')">
+          <div class="agency-card-left">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect x="5" y="6" width="18" height="16" rx="4" fill="#c79e43"/>
+              <path d="M14 10v8M16.5 12.2c0-1-1-1.7-2.5-1.7s-2.5.7-2.5 1.7 1 1.5 2.5 1.8 2.5.8 2.5 1.9-1 1.9-2.5 1.9-2.5-.8-2.5-1.9" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="agency-card-title">Commission detail</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="agency-card" onclick="showToast('Invitation rules')">
+          <div class="agency-card-left">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect x="6" y="4" width="16" height="20" rx="3" fill="#c79e43"/>
+              <path d="M11 4h6v7l-3-2-3 2V4z" fill="#1e1c21"/>
+              <path d="M10 16h8M10 20h5" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="agency-card-title">Invitation rules</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="agency-card" onclick="showToast('Agent line customer service')">
+          <div class="agency-card-left">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="7" fill="#c79e43"/>
+              <path d="M5 14a9 9 0 0 1 18 0" stroke="#c79e43" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="11.5" cy="13.5" r="1.2" fill="#1e1c21"/>
+              <circle cx="16.5" cy="13.5" r="1.2" fill="#1e1c21"/>
+              <path d="M11 17c1 1.2 5 1.2 6 0" stroke="#1e1c21" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="agency-card-title">Agent line customer service</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="agency-card" onclick="showToast('Rebate ratio')">
+          <div class="agency-card-left">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <path d="M11 6h6l2 3H9l2-3z" fill="#c79e43"/>
+              <path d="M9 10h10c2.5 3.5 3.5 7 2 11.5-.6 1.5-2 2.5-3.5 2.5h-7c-1.5 0-2.9-1-3.5-2.5-1.5-4.5-.5-8 2-11.5z" fill="#c79e43"/>
+              <path d="M14 13v7M16 15c0-.8-.9-1.3-2-1.3s-2 .5-2 1.3.9 1.2 2 1.5 2 .7 2 1.5-.9 1.5-2 1.5-2-.6-2-1.5" stroke="#1e1c21" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="agency-card-title">Rebate ratio</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="promo-data-card">
+          <div class="promo-data-header">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="7" width="16" height="11" rx="2" fill="#c79e43"/>
+              <rect x="8" y="10" width="16" height="11" rx="2" fill="#e5be63" stroke="#1e1c21" stroke-width="1.2"/>
+              <circle cx="16" cy="15.5" r="2.2" fill="#1e1c21"/>
+            </svg>
+            <span>Promotion data</span>
+          </div>
+          <div class="promo-data-grid">
+            <div class="promo-stat-item">
+              <div class="promo-stat-num">0</div>
+              <div class="promo-stat-label">This Week</div>
+            </div>
+            <div class="promo-stat-item">
+              <div class="promo-stat-num">0</div>
+              <div class="promo-stat-label">Total commission</div>
+            </div>
+            <div class="promo-stat-item">
+              <div class="promo-stat-num">0</div>
+              <div class="promo-stat-label">Direct Subordinate</div>
+            </div>
+            <div class="promo-stat-item">
+              <div class="promo-stat-num">0</div>
+              <div class="promo-stat-label">Total number of subordinates in the team</div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-
-    <!-- Service Center -->
-    <div class="service-card">
-      <div class="service-title">Service center</div>
-      <div class="service-grid">
-        <div class="service-item" onclick="showToast('Settings')">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#8f7841">
-            <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.9 3l-2-.4a6.9 6.9 0 0 0-.8-1.9l1.2-1.7-1.8-1.8-1.7 1.2c-.6-.3-1.2-.6-1.9-.8L13.5 3h-3l-.4 2c-.7.2-1.3.5-1.9.8L6.5 4.6 4.7 6.4l1.2 1.7c-.3.6-.6 1.2-.8 1.9l-2 .4v3l2 .4c.2.7.5 1.3.8 1.9l-1.2 1.7 1.8 1.8 1.7-1.2c.6.3 1.2.6 1.9.8l.4 2h3l.4-2c.7-.2 1.3-.5 1.9-.8l1.7 1.2 1.8-1.8-1.2-1.7c.3-.6.6-1.2.8-1.9l2-.4v-3z"/>
-          </svg>
-          <span>Settings</span>
-        </div>
-
-        <div class="service-item" onclick="showToast('Feedback')">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#a8904a">
-            <rect x="5" y="4" width="14" height="17" rx="2"/>
-            <rect x="9" y="2" width="6" height="4" rx="1" fill="#d4b04e"/>
-            <rect x="8" y="10" width="8" height="1.5" fill="#211f24"/>
-            <rect x="8" y="14" width="5" height="1.5" fill="#211f24"/>
-          </svg>
-          <span>Feedback</span>
-        </div>
-
-        <div class="service-item" onclick="showToast('Announcement')">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#e6c365">
-            <path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zm11-2a5 5 0 0 1 0 8" stroke="#e6c365" stroke-width="1.5" fill="#e6c365"/>
-          </svg>
-          <span>Announcement</span>
-        </div>
-
-        <div class="service-item" onclick="showToast('Customer Service')">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#f0c85d">
-            <circle cx="12" cy="12" r="9"/>
-            <circle cx="9.5" cy="10.5" r="1.2" fill="#211f24"/>
-            <circle cx="14.5" cy="10.5" r="1.2" fill="#211f24"/>
-            <path d="M8.5 14.5c1 1.5 6 1.5 7 0" stroke="#211f24" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>Customer Service</span>
-        </div>
-
-        <div class="service-item" onclick="showToast('Beginners Guide')">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#c9a84c">
-            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22.5v-17zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2.5v-17z"/>
-          </svg>
-          <span>Beginner's Guide</span>
-        </div>
-
-        <div class="service-item" onclick="showToast('About us')">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#a88c3e">
-            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
-          </svg>
-          <span>About us</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Log Out Button -->
-    <div class="logout-wrap">
-      <button class="logout-btn" onclick="showToast('Logged out')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M12 2v10"/>
-          <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
-        </svg>
-        <span>Log out</span>
-      </button>
     </div>
   </div>
 
   <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav">
-    <div class="nav-item" onclick="setActiveNav(this)">
+    <div class="nav-item" id="nav-promotion" onclick="switchPage('promotion', this)">
       <div class="nav-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="#6e4d23">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           <path d="M8.5 11.5L11 14l4.5-4.5" stroke="#181204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </svg>
@@ -895,7 +1295,7 @@
       <span>Promotion</span>
     </div>
 
-    <div class="nav-item" onclick="setActiveNav(this)">
+    <div class="nav-item" onclick="setActiveNav(this); showToast('Activity')">
       <div class="nav-icon">
         <svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23">
           <rect x="3" y="8" width="18" height="4" rx="1"/>
@@ -918,10 +1318,8 @@
             </linearGradient>
           </defs>
           <path d="M9 6H31C35.5 6 38.5 10.2 38.5 16C38.5 22.5 36.2 27 32.5 27C30 27 28 24.5 26 22.5H14C12 24.5 10 27 7.5 27C3.8 27 1.5 22.5 1.5 16C1.5 10.2 4.5 6 9 6Z" fill="url(#padGrad)"/>
-          <!-- D-Pad -->
           <rect x="10.5" y="11" width="3" height="9" rx="1" fill="#1e2438"/>
           <rect x="7.5" y="14" width="9" height="3" rx="1" fill="#1e2438"/>
-          <!-- Buttons -->
           <circle cx="27" cy="12.5" r="1.8" fill="#1e2438"/>
           <circle cx="30.5" cy="15.5" r="1.8" fill="#1e2438"/>
           <circle cx="24" cy="16" r="1.8" fill="#1e2438"/>
@@ -930,7 +1328,7 @@
       </div>
     </div>
 
-    <div class="nav-item" onclick="setActiveNav(this)">
+    <div class="nav-item" onclick="setActiveNav(this); showToast('Wallet')">
       <div class="nav-icon">
         <svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23">
           <path d="M5 7C5 5.34 6.34 4 8 4H17C18.1 4 19 4.9 19 6V7H5Z"/>
@@ -942,7 +1340,7 @@
       <span>Wallet</span>
     </div>
 
-    <div class="nav-item active" onclick="setActiveNav(this)">
+    <div class="nav-item active" id="nav-account" onclick="switchPage('account', this)">
       <div class="nav-icon">
         <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
           <defs>
@@ -985,12 +1383,27 @@
       }, 1500);
     }
 
+    function copyToClipboard(text, message = "Copy successful") {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast(message);
+    }
+
     function copyUID() {
       const uid = document.getElementById("uidText").textContent;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(uid).catch(() => {});
-      }
-      showToast("Copy successful");
+      copyToClipboard(uid, "Copy successful");
+    }
+
+    function copyInviteCode() {
+      const code = document.getElementById("inviteCodeText").textContent;
+      copyToClipboard(code, "Copy successful");
+    }
+
+    function copyInviteLink() {
+      const code = document.getElementById("inviteCodeText").textContent;
+      const inviteUrl = `${window.location.origin}${window.location.pathname}?invite=${code}`;
+      copyToClipboard(inviteUrl, "Invite link copied");
     }
 
     function refreshBalance() {
@@ -1007,6 +1420,20 @@
         item.classList.remove("active");
       });
       el.classList.add("active");
+    }
+
+    function switchPage(pageName, el) {
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+      const target = document.getElementById(`page-${pageName}`);
+      if (target) {
+        target.classList.add("active");
+      }
+      if (el) {
+        setActiveNav(el);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   </script>
 </body>
