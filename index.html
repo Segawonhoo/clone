@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes" />
   <title>Account, Agency & Subordinate Data</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,6 +45,62 @@
     .page { display: none; }
     .page.active { display: block; }
 
+    /* ==================== HOME PAGE (SCROLLABLE IMAGE) ==================== */
+    .home-page {
+      background-color: #0b0d12;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .home-toolbar {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 40;
+      display: flex;
+      gap: 6px;
+      background: rgba(18, 17, 20, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(245, 208, 122, 0.3);
+      border-radius: 999px;
+      padding: 4px 6px;
+    }
+
+    .home-zoom-btn {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffe39a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .home-img-frame {
+      width: var(--home-scale, 100%);
+      min-width: 100%;
+      transition: width 0.18s ease;
+    }
+
+    .home-scroll-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     /* ==================== ACCOUNT LOADER (6 CLUB) ==================== */
     .account-loader {
       position: fixed;
@@ -62,10 +118,7 @@
       transition: opacity 0.22s ease;
     }
 
-    .account-loader.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .account-loader.show { opacity: 1; pointer-events: auto; }
 
     .loader-box {
       position: relative;
@@ -506,7 +559,6 @@
     .summary-num { font-size: 17px; font-weight: 700; color: #f8f1e7; margin-bottom: 4px; }
     .summary-label { font-size: 12px; color: #c8bfb5; line-height: 1.25; }
 
-    /* Spinner kecil di bawah ringkasan saat masuk / ganti tanggal */
     .subdata-inline-loader {
       display: none;
       justify-content: center;
@@ -514,9 +566,7 @@
       padding: 18px 0;
     }
 
-    .subdata-inline-loader.show {
-      display: flex;
-    }
+    .subdata-inline-loader.show { display: flex; }
 
     .mini-spinner {
       width: 24px;
@@ -534,10 +584,7 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .subdata-list-wrap.hidden-list {
-      display: none;
-    }
-
+    .subdata-list-wrap.hidden-list { display: none; }
     .subdata-list-wrap.switching { opacity: 0.25; transform: translateY(6px); }
 
     .sub-detail-card {
@@ -787,8 +834,22 @@
   </div>
 
   <div class="app-container" id="appContainer">
+    <!-- ==================== PAGE 0: HOME (SCROLLABLE IMAGE) ==================== -->
+    <div class="page active home-page" id="page-home">
+      <div class="home-toolbar" aria-label="Home zoom controls">
+        <button type="button" class="home-zoom-btn" onclick="adjustHomeScale(-25)" title="Zoom out">−</button>
+        <button type="button" class="home-zoom-btn" id="homeZoomLabel" onclick="resetHomeScale()" title="Reset zoom">100%</button>
+        <button type="button" class="home-zoom-btn" onclick="adjustHomeScale(25)" title="Zoom in">+</button>
+      </div>
+      <div class="home-scroll-wrap" id="homeScrollWrap">
+        <div class="home-img-frame" id="homeImgFrame" style="--home-scale: 100%;">
+          <img src="./home-full.png" alt="6club Home" class="home-scroll-img" />
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== PAGE 1: ACCOUNT ==================== -->
-    <div class="page active" id="page-account">
+    <div class="page" id="page-account">
       <div class="header">
         <div class="avatar-wrap">
           <img src="image.png" alt="Profile" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -883,7 +944,7 @@
       </div>
 
       <div class="logout-wrap">
-        <button class="logout-btn" onclick="showToast('Logged out')">
+        <button class="logout-btn" onclick="onLogout()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
           <span>Log out</span>
         </button>
@@ -1016,9 +1077,9 @@
   <nav class="bottom-nav" id="bottomNav">
     <div class="nav-item" id="nav-promotion" onclick="switchPage('promotion', this)"><div class="nav-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path d="M8.5 11.5L11 14l4.5-4.5" stroke="#181204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><span>Promotion</span></div>
     <div class="nav-item" onclick="setActiveNav(this); showToast('Activity')"><div class="nav-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="5" y="13" width="14" height="8" rx="1.5"/><rect x="11" y="8" width="2" height="13" fill="#181204"/><path d="M12 8C10 8 8 6.5 8 5.2C8 4.2 8.8 3.5 9.8 3.5C11 3.5 12 5 12 8ZM12 8C14 8 16 6.5 16 5.2C16 4.2 15.2 3.5 14.2 3.5C13 3.5 12 5 12 8Z" fill="#6e4d23"/></svg></div><span>Activity</span></div>
-    <div class="nav-home" onclick="showToast('Home')"><div class="home-arch"><svg width="36" height="30" viewBox="0 0 40 32" fill="none"><defs><linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff8d6"/><stop offset="45%" stop-color="#ffd257"/><stop offset="100%" stop-color="#ff8c1a"/></linearGradient></defs><path d="M9 6H31C35.5 6 38.5 10.2 38.5 16C38.5 22.5 36.2 27 32.5 27C30 27 28 24.5 26 22.5H14C12 24.5 10 27 7.5 27C3.8 27 1.5 22.5 1.5 16C1.5 10.2 4.5 6 9 6Z" fill="url(#padGrad)"/><rect x="10.5" y="11" width="3" height="9" rx="1" fill="#1e2438"/><rect x="7.5" y="14" width="9" height="3" rx="1" fill="#1e2438"/><circle cx="27" cy="12.5" r="1.8" fill="#1e2438"/><circle cx="30.5" cy="15.5" r="1.8" fill="#1e2438"/><circle cx="24" cy="16" r="1.8" fill="#1e2438"/></svg><span class="home-label">Home</span></div></div>
+    <div class="nav-home" id="nav-home" onclick="switchPage('home', this)"><div class="home-arch"><svg width="36" height="30" viewBox="0 0 40 32" fill="none"><defs><linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff8d6"/><stop offset="45%" stop-color="#ffd257"/><stop offset="100%" stop-color="#ff8c1a"/></linearGradient></defs><path d="M9 6H31C35.5 6 38.5 10.2 38.5 16C38.5 22.5 36.2 27 32.5 27C30 27 28 24.5 26 22.5H14C12 24.5 10 27 7.5 27C3.8 27 1.5 22.5 1.5 16C1.5 10.2 4.5 6 9 6Z" fill="url(#padGrad)"/><rect x="10.5" y="11" width="3" height="9" rx="1" fill="#1e2438"/><rect x="7.5" y="14" width="9" height="3" rx="1" fill="#1e2438"/><circle cx="27" cy="12.5" r="1.8" fill="#1e2438"/><circle cx="30.5" cy="15.5" r="1.8" fill="#1e2438"/><circle cx="24" cy="16" r="1.8" fill="#1e2438"/></svg><span class="home-label">Home</span></div></div>
     <div class="nav-item" onclick="setActiveNav(this); showToast('Wallet')"><div class="nav-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23"><path d="M5 7C5 5.34 6.34 4 8 4H17C18.1 4 19 4.9 19 6V7H5Z"/><rect x="3" y="7" width="18" height="13" rx="3"/><rect x="15" y="11.5" width="7" height="4" rx="2" fill="#181204"/><circle cx="17.5" cy="13.5" r="1.1" fill="#6e4d23"/></svg></div><span>Wallet</span></div>
-    <div class="nav-item active" id="nav-account" onclick="switchPage('account', this)"><div class="nav-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><defs><linearGradient id="smileGrad" x1="0" y1="0" x2="0" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffe785"/><stop offset="55%" stop-color="#ffb833"/><stop offset="100%" stop-color="#ff851b"/></linearGradient></defs><circle cx="14" cy="14" r="12" fill="url(#smileGrad)"/><circle cx="10.2" cy="11.5" r="1.8" fill="#2e1c06"/><circle cx="17.8" cy="11.5" r="1.8" fill="#2e1c06"/><path d="M10.5 16.5C11.5 18.8 16.5 18.8 17.5 16.5" stroke="#2e1c06" stroke-width="2" stroke-linecap="round"/></svg></div><span>Account</span></div>
+    <div class="nav-item" id="nav-account" onclick="switchPage('account', this)"><div class="nav-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><defs><linearGradient id="smileGrad" x1="0" y1="0" x2="0" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffe785"/><stop offset="55%" stop-color="#ffb833"/><stop offset="100%" stop-color="#ff851b"/></linearGradient></defs><circle cx="14" cy="14" r="12" fill="url(#smileGrad)"/><circle cx="10.2" cy="11.5" r="1.8" fill="#2e1c06"/><circle cx="17.8" cy="11.5" r="1.8" fill="#2e1c06"/><path d="M10.5 16.5C11.5 18.8 16.5 18.8 17.5 16.5" stroke="#2e1c06" stroke-width="2" stroke-linecap="round"/></svg></div><span>Account</span></div>
   </nav>
 
   <!-- Center Toast Notification -->
@@ -1031,6 +1092,7 @@
     let toastTimer;
     let loaderTimer;
     let subDataTimer;
+    let homeScale = 100;
     let selectedDateStr = "2026-12-28";
     let pickerState = { year: 2026, month: 12, day: 28 };
     const ITEM_HEIGHT = 38;
@@ -1055,6 +1117,18 @@
       copyToClipboard(`${window.location.origin}${window.location.pathname}?invite=${code}`, "Invite link copied");
     }
 
+    function adjustHomeScale(delta) {
+      homeScale = Math.min(200, Math.max(100, homeScale + delta));
+      document.getElementById("homeImgFrame").style.setProperty("--home-scale", `${homeScale}%`);
+      document.getElementById("homeZoomLabel").textContent = `${homeScale}%`;
+    }
+
+    function resetHomeScale() {
+      homeScale = 100;
+      document.getElementById("homeImgFrame").style.setProperty("--home-scale", "100%");
+      document.getElementById("homeZoomLabel").textContent = "100%";
+    }
+
     function refreshBalance() {
       const btn = document.getElementById("refreshBtn");
       btn.classList.add("spinning");
@@ -1063,7 +1137,7 @@
 
     function setActiveNav(el) {
       document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
-      el.classList.add("active");
+      if (el && el.classList.contains("nav-item")) el.classList.add("active");
     }
 
     function triggerAccountLoader(callback) {
@@ -1077,7 +1151,8 @@
     }
 
     function switchPage(pageName, el) {
-      if (el) setActiveNav(el);
+      setActiveNav(el);
+      localStorage.setItem("active_route", pageName);
       if (pageName === "account") {
         triggerAccountLoader(() => applyPageVisibility("account"));
         return;
@@ -1093,6 +1168,19 @@
       document.getElementById("bottomNav").classList.toggle("hidden", hideNav);
       document.getElementById("appContainer").classList.toggle("no-nav", hideNav);
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function onLoginSuccess() {
+      localStorage.setItem("active_route", "home");
+      setActiveNav(document.getElementById("nav-home"));
+      applyPageVisibility("home");
+    }
+
+    function onLogout() {
+      localStorage.removeItem("active_route");
+      showToast("Logged out");
+      setActiveNav(document.getElementById("nav-home"));
+      applyPageVisibility("home");
     }
 
     function openSubordinateData() {
@@ -1284,6 +1372,17 @@
         listEl.classList.remove("switching");
       }, delay);
     }
+
+    // Boot: buka Home secara default (hindari stay di account)
+    (function init() {
+      const saved = localStorage.getItem("active_route");
+      const startPage = saved && saved !== "account" ? saved : "home";
+      applyPageVisibility(startPage);
+    })();
   </script>
 </body>
 </html>
+```[cite: 12, 15]
+
+### Catatan aset lokal
+Pastikan `home-full.png` berada di folder yang sama dengan file HTML ini (dan `image.png` tetap ada untuk avatar *Account*)[cite: 12, 15].
