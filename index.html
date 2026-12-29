@@ -4,13 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Account, Agency & Subordinate Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
     }
 
     body {
@@ -479,7 +488,7 @@
       grid-template-columns: 1fr 1fr;
       row-gap: 18px;
       position: relative;
-      margin-bottom: 16px;
+      margin-bottom: 22px;
     }
 
     .subdata-summary::before {
@@ -497,11 +506,36 @@
     .summary-num { font-size: 17px; font-weight: 700; color: #f8f1e7; margin-bottom: 4px; }
     .summary-label { font-size: 12px; color: #c8bfb5; line-height: 1.25; }
 
+    /* Spinner kecil di bawah ringkasan saat masuk / ganti tanggal */
+    .subdata-inline-loader {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .subdata-inline-loader.show {
+      display: flex;
+    }
+
+    .mini-spinner {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.6px solid rgba(158, 149, 141, 0.22);
+      border-top-color: #9e958d;
+      animation: spin 0.65s linear infinite;
+    }
+
     .subdata-list-wrap {
       display: flex;
       flex-direction: column;
       gap: 12px;
       transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .subdata-list-wrap.hidden-list {
+      display: none;
     }
 
     .subdata-list-wrap.switching { opacity: 0.25; transform: translateY(6px); }
@@ -742,12 +776,7 @@
             <stop offset="100%" stop-color="#fff4c4"/>
           </linearGradient>
         </defs>
-        <path
-          d="M100 18 A82 82 0 1 1 36 151"
-          stroke="url(#clubRingGrad)"
-          stroke-width="5"
-          stroke-linecap="round"
-        />
+        <path d="M100 18 A82 82 0 1 1 36 151" stroke="url(#clubRingGrad)" stroke-width="5" stroke-linecap="round" />
         <circle cx="100" cy="18" r="6" fill="#ffad22"/>
       </svg>
       <div class="loader-brand">
@@ -773,27 +802,13 @@
             <div class="vip-badge">
               <svg width="78" height="26" viewBox="0 0 110 38" fill="none">
                 <defs>
-                  <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="38" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#f7f7f7"/>
-                    <stop offset="45%" stop-color="#dcdcdc"/>
-                    <stop offset="100%" stop-color="#a8a8a8"/>
-                  </linearGradient>
-                  <linearGradient id="rimGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="50%" stop-color="#c9c9c9"/>
-                    <stop offset="100%" stop-color="#7c7c7c"/>
-                  </linearGradient>
-                  <linearGradient id="starLight" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="100%" stop-color="#bdbdbd"/>
-                  </linearGradient>
-                  <linearGradient id="starDark" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#9a9a9a"/>
-                    <stop offset="100%" stop-color="#6b6b6b"/>
-                  </linearGradient>
+                  <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f7f7f7"/><stop offset="45%" stop-color="#dcdcdc"/><stop offset="100%" stop-color="#a8a8a8"/></linearGradient>
+                  <linearGradient id="rimGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#c9c9c9"/><stop offset="100%" stop-color="#7c7c7c"/></linearGradient>
+                  <linearGradient id="starLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#bdbdbd"/></linearGradient>
+                  <linearGradient id="starDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9a9a9a"/><stop offset="100%" stop-color="#6b6b6b"/></linearGradient>
                 </defs>
                 <path d="M31 11 H103 L96 31 H31 Z" fill="url(#ribbonGrad)" stroke="#b3b3b3" stroke-width="0.6"/>
-                <text x="41" y="26.5" font-family="Arial, sans-serif" font-size="16.5" font-weight="900" fill="#8b8b8b" letter-spacing="0.5">VIP0</text>
+                <text x="41" y="26.5" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="900" fill="#8b8b8b" letter-spacing="0.5">VIP0</text>
                 <path d="M6 12 L2 14 L7 28 L19 35 L31 28 L36 14 L32 12 Z" fill="url(#rimGrad)" stroke="#8e8e8e" stroke-width="0.5"/>
                 <circle cx="19" cy="19" r="14.5" fill="url(#rimGrad)" stroke="#7a7a7a" stroke-width="0.8"/>
                 <circle cx="19" cy="19" r="11.5" fill="#e8e8e8" stroke="#9e9e9e" stroke-width="0.6"/>
@@ -809,15 +824,8 @@
             </div>
           </div>
           <div class="uid-pill" onclick="copyUID()">
-            <span>UID</span>
-            <span class="uid-divider">|</span>
-            <span id="uidText">6661943</span>
-            <span class="copy-icon">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </span>
+            <span>UID</span><span class="uid-divider">|</span><span id="uidText">6661943</span>
+            <span class="copy-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span>
           </div>
           <div class="last-login">Last login: 2026-12-29 15:38:58</div>
         </div>
@@ -828,64 +836,30 @@
         <div class="balance-row">
           <span class="balance-amount">₹0.00</span>
           <button class="refresh-btn" id="refreshBtn" onclick="refreshBalance()" aria-label="Refresh balance">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 2l4 4-4 4"></path>
-              <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
-              <path d="M7 22l-4-4 4-4"></path>
-              <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>
           </button>
         </div>
         <div class="quick-actions">
-          <div class="quick-item" onclick="showToast('ARWallet')">
-            <div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="22" height="18" rx="4" fill="#c94b4b"/><path d="M7 8L19 4L23 8H7Z" fill="#e66b6b"/><rect x="18" y="14" width="10" height="6" rx="2" fill="#f7b2a6"/><circle cx="21" cy="17" r="1.2" fill="#a83232"/></svg></div>
-            <span>ARWallet</span>
-          </div>
-          <div class="quick-item" onclick="showToast('Deposit')">
-            <div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="10" width="24" height="16" rx="4" fill="#a85e24"/><path d="M8 10C10 6 22 6 24 10H8Z" fill="#e08d38"/><rect x="18" y="15" width="10" height="6" rx="2" fill="#f2b263"/></svg></div>
-            <span>Deposit</span>
-          </div>
-          <div class="quick-item" onclick="showToast('Withdraw')">
-            <div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="3" fill="#4f82c4"/><rect x="4" y="12" width="24" height="4" fill="#325b91"/><rect x="8" y="19" width="8" height="2" rx="1" fill="#a3c7f5"/></svg></div>
-            <span>Withdraw</span>
-          </div>
-          <div class="quick-item" onclick="showToast('VIP')">
-            <div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M7 9L16 5L25 9L23 22L16 28L9 22L7 9Z" fill="#1b8c6d"/><text x="16" y="21" text-anchor="middle" fill="#63f5ca" font-size="14" font-weight="800">V</text></svg></div>
-            <span>VIP</span>
-          </div>
+          <div class="quick-item" onclick="showToast('ARWallet')"><div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="22" height="18" rx="4" fill="#c94b4b"/><path d="M7 8L19 4L23 8H7Z" fill="#e66b6b"/><rect x="18" y="14" width="10" height="6" rx="2" fill="#f7b2a6"/><circle cx="21" cy="17" r="1.2" fill="#a83232"/></svg></div><span>ARWallet</span></div>
+          <div class="quick-item" onclick="showToast('Deposit')"><div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="10" width="24" height="16" rx="4" fill="#a85e24"/><path d="M8 10C10 6 22 6 24 10H8Z" fill="#e08d38"/><rect x="18" y="15" width="10" height="6" rx="2" fill="#f2b263"/></svg></div><span>Deposit</span></div>
+          <div class="quick-item" onclick="showToast('Withdraw')"><div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="3" fill="#4f82c4"/><rect x="4" y="12" width="24" height="4" fill="#325b91"/><rect x="8" y="19" width="8" height="2" rx="1" fill="#a3c7f5"/></svg></div><span>Withdraw</span></div>
+          <div class="quick-item" onclick="showToast('VIP')"><div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M7 9L16 5L25 9L23 22L16 28L9 22L7 9Z" fill="#1b8c6d"/><text x="16" y="21" text-anchor="middle" fill="#63f5ca" font-size="14" font-weight="800">V</text></svg></div><span>VIP</span></div>
         </div>
       </div>
 
       <div class="safe-card" onclick="showToast('Safe Vault')">
-        <div class="safe-icon-box">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#f5c644" stroke="#d99416" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="#d99416"/></svg>
-        </div>
+        <div class="safe-icon-box"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#f5c644" stroke="#d99416" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="#d99416"/></svg></div>
         <div class="safe-content">
-          <div class="safe-top">
-            <span class="safe-title">Safe</span>
-            <div class="safe-amount-wrap"><span class="safe-pill">₹0.00</span><span class="chevron">›</span></div>
-          </div>
+          <div class="safe-top"><span class="safe-title">Safe</span><div class="safe-amount-wrap"><span class="safe-pill">₹0.00</span><span class="chevron">›</span></div></div>
           <div class="safe-desc">The daily interest rate is 0.1%, and the income is calculated once every 1 minutes.</div>
         </div>
       </div>
 
       <div class="history-grid">
-        <div class="history-card" onclick="showToast('Game History')">
-          <div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="20" height="24" rx="4" fill="#468cff"/><rect x="9" y="10" width="10" height="2.2" rx="1" fill="#152b4f"/><rect x="9" y="15" width="7" height="2.2" rx="1" fill="#152b4f"/><circle cx="22" cy="22" r="6" fill="#2c6cd6"/><text x="22" y="25.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">$</text></svg></div>
-          <div class="history-text"><span class="history-title">Game History</span><span class="history-sub">My game history</span></div>
-        </div>
-        <div class="history-card" onclick="showToast('Transaction')">
-          <div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="20" height="24" rx="4" fill="#4ce3b2"/><rect x="9" y="10" width="10" height="2.2" rx="1" fill="#123d30"/><rect x="9" y="15" width="7" height="2.2" rx="1" fill="#123d30"/><circle cx="22" cy="22" r="6" fill="#24b384"/><path d="M19 21H25M25 21L23 19M25 23H19M19 23L21 25" stroke="#0b291f" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-          <div class="history-text"><span class="history-title">Transaction</span><span class="history-sub">My transaction history</span></div>
-        </div>
-        <div class="history-card" onclick="showToast('Deposit History')">
-          <div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="24" rx="4" fill="#c94b57"/><path d="M12 4H20V14L16 11L12 14V4Z" fill="#f0808c"/></svg></div>
-          <div class="history-text"><span class="history-title">Deposit</span><span class="history-sub">My deposit history</span></div>
-        </div>
-        <div class="history-card" onclick="showToast('Withdraw History')">
-          <div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="10" width="22" height="16" rx="4" fill="#b86b28"/><path d="M9 10C11 6 21 6 23 10H9Z" fill="#e69745"/><circle cx="10" cy="23" r="5" fill="#f5a638"/><path d="M8 23L9.5 24.5L12.5 21.5" stroke="#241608" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="history-text"><span class="history-title">Withdraw</span><span class="history-sub">My withdraw history</span></div>
-        </div>
+        <div class="history-card" onclick="showToast('Game History')"><div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="20" height="24" rx="4" fill="#468cff"/><rect x="9" y="10" width="10" height="2.2" rx="1" fill="#152b4f"/><rect x="9" y="15" width="7" height="2.2" rx="1" fill="#152b4f"/><circle cx="22" cy="22" r="6" fill="#2c6cd6"/><text x="22" y="25.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">$</text></svg></div><div class="history-text"><span class="history-title">Game History</span><span class="history-sub">My game history</span></div></div>
+        <div class="history-card" onclick="showToast('Transaction')"><div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="20" height="24" rx="4" fill="#4ce3b2"/><rect x="9" y="10" width="10" height="2.2" rx="1" fill="#123d30"/><rect x="9" y="15" width="7" height="2.2" rx="1" fill="#123d30"/><circle cx="22" cy="22" r="6" fill="#24b384"/><path d="M19 21H25M25 21L23 19M25 23H19M19 23L21 25" stroke="#0b291f" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="history-text"><span class="history-title">Transaction</span><span class="history-sub">My transaction history</span></div></div>
+        <div class="history-card" onclick="showToast('Deposit History')"><div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="24" rx="4" fill="#c94b57"/><path d="M12 4H20V14L16 11L12 14V4Z" fill="#f0808c"/></svg></div><div class="history-text"><span class="history-title">Deposit</span><span class="history-sub">My deposit history</span></div></div>
+        <div class="history-card" onclick="showToast('Withdraw History')"><div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="10" width="22" height="16" rx="4" fill="#b86b28"/><path d="M9 10C11 6 21 6 23 10H9Z" fill="#e69745"/><circle cx="10" cy="23" r="5" fill="#f5a638"/><path d="M8 23L9.5 24.5L12.5 21.5" stroke="#241608" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="history-text"><span class="history-title">Withdraw</span><span class="history-sub">My withdraw history</span></div></div>
       </div>
 
       <div class="menu-card">
@@ -922,10 +896,7 @@
         <div class="agency-topbar-spacer"></div>
         <div class="agency-title">Agency</div>
         <button class="agency-filter-btn" onclick="openSubordinateData()" aria-label="Subordinate filter">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M3 5h11l-4.5 5.5V19l-3-1.5v-7L3 5z" fill="#c79e43"/>
-            <path d="M15 9h6M15 13h6M15 17h4" stroke="#c79e43" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 5h11l-4.5 5.5V19l-3-1.5v-7L3 5z" fill="#c79e43"/><path d="M15 9h6M15 13h6M15 17h4" stroke="#c79e43" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
 
@@ -937,10 +908,7 @@
         </div>
 
         <div class="subordinates-box">
-          <div class="sub-headers">
-            <div>Direct subordinates</div>
-            <div>Team subordinates</div>
-          </div>
+          <div class="sub-headers"><div>Direct subordinates</div><div>Team subordinates</div></div>
           <div class="sub-grid">
             <div class="sub-col">
               <div><div class="sub-stat-num white">0</div><div class="sub-stat-label">Number of register</div></div>
@@ -960,63 +928,15 @@
 
       <div class="agency-body">
         <button class="invite-btn" onclick="copyInviteLink()">INVITATION LINK</button>
-
-        <div class="agency-card" onclick="copyInviteCode()">
-          <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="4" y="6" width="20" height="17" rx="4" fill="#c79e43"/><path d="M9 11h10l-1.5 3h-7L9 11z" fill="#1e1c21"/></svg>
-            <span class="agency-card-title">Copy invitation code</span>
-          </div>
-          <div class="invite-code-right">
-            <span id="inviteCodeText">547896661943</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c8beb2" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          </div>
-        </div>
-
-        <div class="agency-card" onclick="openSubordinateData()">
-          <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="5" y="6" width="18" height="17" rx="3" fill="#c79e43"/><path d="M9 4v4M19 4v4M9 13h10M9 17h6" stroke="#1e1c21" stroke-width="2" stroke-linecap="round"/></svg>
-            <span class="agency-card-title">Subordinate data</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
-
-        <div class="agency-card" onclick="showToast('Commission detail')">
-          <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="5" y="6" width="18" height="16" rx="4" fill="#c79e43"/><path d="M14 10v8M16.5 12.2c0-1-1-1.7-2.5-1.7s-2.5.7-2.5 1.7 1 1.5 2.5 1.8 2.5.8 2.5 1.9-1 1.9-2.5 1.9-2.5-.8-2.5-1.9" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span class="agency-card-title">Commission detail</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
-
-        <div class="agency-card" onclick="showToast('Invitation rules')">
-          <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="6" y="4" width="16" height="20" rx="3" fill="#c79e43"/><path d="M11 4h6v7l-3-2-3 2V4z" fill="#1e1c21"/><path d="M10 16h8M10 20h5" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span class="agency-card-title">Invitation rules</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
-
-        <div class="agency-card" onclick="showToast('Agent line customer service')">
-          <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="7" fill="#c79e43"/><path d="M5 14a9 9 0 0 1 18 0" stroke="#c79e43" stroke-width="2.4" stroke-linecap="round"/><circle cx="11.5" cy="13.5" r="1.2" fill="#1e1c21"/><circle cx="16.5" cy="13.5" r="1.2" fill="#1e1c21"/><path d="M11 17c1 1.2 5 1.2 6 0" stroke="#1e1c21" stroke-width="1.5" stroke-linecap="round"/></svg>
-            <span class="agency-card-title">Agent line customer service</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
-
-        <div class="agency-card" onclick="showToast('Rebate ratio')">
-          <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M11 6h6l2 3H9l2-3z" fill="#c79e43"/><path d="M9 10h10c2.5 3.5 3.5 7 2 11.5-.6 1.5-2 2.5-3.5 2.5h-7c-1.5 0-2.9-1-3.5-2.5-1.5-4.5-.5-8 2-11.5z" fill="#c79e43"/><path d="M14 13v7M16 15c0-.8-.9-1.3-2-1.3s-2 .5-2 1.3.9 1.2 2 1.5 2 .7 2 1.5-.9 1.5-2 1.5-2-.6-2-1.5" stroke="#1e1c21" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span class="agency-card-title">Rebate ratio</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
+        <div class="agency-card" onclick="copyInviteCode()"><div class="agency-card-left"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="4" y="6" width="20" height="17" rx="4" fill="#c79e43"/><path d="M9 11h10l-1.5 3h-7L9 11z" fill="#1e1c21"/></svg><span class="agency-card-title">Copy invitation code</span></div><div class="invite-code-right"><span id="inviteCodeText">547896661943</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c8beb2" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div></div>
+        <div class="agency-card" onclick="openSubordinateData()"><div class="agency-card-left"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="5" y="6" width="18" height="17" rx="3" fill="#c79e43"/><path d="M9 4v4M19 4v4M9 13h10M9 17h6" stroke="#1e1c21" stroke-width="2" stroke-linecap="round"/></svg><span class="agency-card-title">Subordinate data</span></div><span class="chevron">›</span></div>
+        <div class="agency-card" onclick="showToast('Commission detail')"><div class="agency-card-left"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="5" y="6" width="18" height="16" rx="4" fill="#c79e43"/><path d="M14 10v8M16.5 12.2c0-1-1-1.7-2.5-1.7s-2.5.7-2.5 1.7 1 1.5 2.5 1.8 2.5.8 2.5 1.9-1 1.9-2.5 1.9-2.5-.8-2.5-1.9" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/></svg><span class="agency-card-title">Commission detail</span></div><span class="chevron">›</span></div>
+        <div class="agency-card" onclick="showToast('Invitation rules')"><div class="agency-card-left"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="6" y="4" width="16" height="20" rx="3" fill="#c79e43"/><path d="M11 4h6v7l-3-2-3 2V4z" fill="#1e1c21"/><path d="M10 16h8M10 20h5" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/></svg><span class="agency-card-title">Invitation rules</span></div><span class="chevron">›</span></div>
+        <div class="agency-card" onclick="showToast('Agent line customer service')"><div class="agency-card-left"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="7" fill="#c79e43"/><path d="M5 14a9 9 0 0 1 18 0" stroke="#c79e43" stroke-width="2.4" stroke-linecap="round"/><circle cx="11.5" cy="13.5" r="1.2" fill="#1e1c21"/><circle cx="16.5" cy="13.5" r="1.2" fill="#1e1c21"/><path d="M11 17c1 1.2 5 1.2 6 0" stroke="#1e1c21" stroke-width="1.5" stroke-linecap="round"/></svg><span class="agency-card-title">Agent line customer service</span></div><span class="chevron">›</span></div>
+        <div class="agency-card" onclick="showToast('Rebate ratio')"><div class="agency-card-left"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M11 6h6l2 3H9l2-3z" fill="#c79e43"/><path d="M9 10h10c2.5 3.5 3.5 7 2 11.5-.6 1.5-2 2.5-3.5 2.5h-7c-1.5 0-2.9-1-3.5-2.5-1.5-4.5-.5-8 2-11.5z" fill="#c79e43"/><path d="M14 13v7M16 15c0-.8-.9-1.3-2-1.3s-2 .5-2 1.3.9 1.2 2 1.5 2 .7 2 1.5-.9 1.5-2 1.5-2-.6-2-1.5" stroke="#1e1c21" stroke-width="1.6" stroke-linecap="round"/></svg><span class="agency-card-title">Rebate ratio</span></div><span class="chevron">›</span></div>
 
         <div class="promo-data-card">
-          <div class="promo-data-header">
-            <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect x="4" y="7" width="16" height="11" rx="2" fill="#c79e43"/><rect x="8" y="10" width="16" height="11" rx="2" fill="#e5be63" stroke="#1e1c21" stroke-width="1.2"/><circle cx="16" cy="15.5" r="2.2" fill="#1e1c21"/></svg>
-            <span>Promotion data</span>
-          </div>
+          <div class="promo-data-header"><svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect x="4" y="7" width="16" height="11" rx="2" fill="#c79e43"/><rect x="8" y="10" width="16" height="11" rx="2" fill="#e5be63" stroke="#1e1c21" stroke-width="1.2"/><circle cx="16" cy="15.5" r="2.2" fill="#1e1c21"/></svg><span>Promotion data</span></div>
           <div class="promo-data-grid">
             <div class="promo-stat-item"><div class="promo-stat-num">0</div><div class="promo-stat-label">This Week</div></div>
             <div class="promo-stat-item"><div class="promo-stat-num">0</div><div class="promo-stat-label">Total commission</div></div>
@@ -1036,17 +956,15 @@
       </div>
 
       <div class="search-box">
-        <input type="text" id="subUidInput" placeholder="Search subordinate UID" oninput="renderSubordinateData()" />
-        <button class="search-btn" onclick="renderSubordinateData()" aria-label="Search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-          </svg>
+        <input type="text" id="subUidInput" placeholder="Search subordinate UID" oninput="renderSubordinateData(false, false)" />
+        <button class="search-btn" onclick="renderSubordinateData(false, true)" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         </button>
       </div>
 
       <div class="filter-row">
         <div class="select-wrap">
-          <select id="subFilterType" onchange="renderSubordinateData()">
+          <select id="subFilterType" onchange="renderSubordinateData(false, true)">
             <option value="all" selected>All</option>
             <option value="direct">Direct</option>
             <option value="team">Team</option>
@@ -1067,6 +985,10 @@
         <div class="summary-cell"><div class="summary-num" id="statTotalBet">0</div><div class="summary-label">Total bet</div></div>
         <div class="summary-cell"><div class="summary-num" id="statFtdCount">0</div><div class="summary-label">Number of people making first deposit</div></div>
         <div class="summary-cell"><div class="summary-num" id="statFtdAmount">0</div><div class="summary-label">First deposit amount</div></div>
+      </div>
+
+      <div class="subdata-inline-loader" id="subInlineLoader" aria-hidden="true">
+        <div class="mini-spinner"></div>
       </div>
 
       <div class="subdata-list-wrap" id="subDataList"></div>
@@ -1092,33 +1014,11 @@
 
   <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav" id="bottomNav">
-    <div class="nav-item" id="nav-promotion" onclick="switchPage('promotion', this)">
-      <div class="nav-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path d="M8.5 11.5L11 14l4.5-4.5" stroke="#181204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
-      <span>Promotion</span>
-    </div>
-    <div class="nav-item" onclick="setActiveNav(this); showToast('Activity')">
-      <div class="nav-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="5" y="13" width="14" height="8" rx="1.5"/><rect x="11" y="8" width="2" height="13" fill="#181204"/><path d="M12 8C10 8 8 6.5 8 5.2C8 4.2 8.8 3.5 9.8 3.5C11 3.5 12 5 12 8ZM12 8C14 8 16 6.5 16 5.2C16 4.2 15.2 3.5 14.2 3.5C13 3.5 12 5 12 8Z" fill="#6e4d23"/></svg></div>
-      <span>Activity</span>
-    </div>
-    <div class="nav-home" onclick="showToast('Home')">
-      <div class="home-arch">
-        <svg width="36" height="30" viewBox="0 0 40 32" fill="none">
-          <defs><linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff8d6"/><stop offset="45%" stop-color="#ffd257"/><stop offset="100%" stop-color="#ff8c1a"/></linearGradient></defs>
-          <path d="M9 6H31C35.5 6 38.5 10.2 38.5 16C38.5 22.5 36.2 27 32.5 27C30 27 28 24.5 26 22.5H14C12 24.5 10 27 7.5 27C3.8 27 1.5 22.5 1.5 16C1.5 10.2 4.5 6 9 6Z" fill="url(#padGrad)"/>
-          <rect x="10.5" y="11" width="3" height="9" rx="1" fill="#1e2438"/><rect x="7.5" y="14" width="9" height="3" rx="1" fill="#1e2438"/>
-          <circle cx="27" cy="12.5" r="1.8" fill="#1e2438"/><circle cx="30.5" cy="15.5" r="1.8" fill="#1e2438"/><circle cx="24" cy="16" r="1.8" fill="#1e2438"/>
-        </svg>
-        <span class="home-label">Home</span>
-      </div>
-    </div>
-    <div class="nav-item" onclick="setActiveNav(this); showToast('Wallet')">
-      <div class="nav-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23"><path d="M5 7C5 5.34 6.34 4 8 4H17C18.1 4 19 4.9 19 6V7H5Z"/><rect x="3" y="7" width="18" height="13" rx="3"/><rect x="15" y="11.5" width="7" height="4" rx="2" fill="#181204"/><circle cx="17.5" cy="13.5" r="1.1" fill="#6e4d23"/></svg></div>
-      <span>Wallet</span>
-    </div>
-    <div class="nav-item active" id="nav-account" onclick="switchPage('account', this)">
-      <div class="nav-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><defs><linearGradient id="smileGrad" x1="0" y1="0" x2="0" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffe785"/><stop offset="55%" stop-color="#ffb833"/><stop offset="100%" stop-color="#ff851b"/></linearGradient></defs><circle cx="14" cy="14" r="12" fill="url(#smileGrad)"/><circle cx="10.2" cy="11.5" r="1.8" fill="#2e1c06"/><circle cx="17.8" cy="11.5" r="1.8" fill="#2e1c06"/><path d="M10.5 16.5C11.5 18.8 16.5 18.8 17.5 16.5" stroke="#2e1c06" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <span>Account</span>
-    </div>
+    <div class="nav-item" id="nav-promotion" onclick="switchPage('promotion', this)"><div class="nav-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path d="M8.5 11.5L11 14l4.5-4.5" stroke="#181204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><span>Promotion</span></div>
+    <div class="nav-item" onclick="setActiveNav(this); showToast('Activity')"><div class="nav-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="5" y="13" width="14" height="8" rx="1.5"/><rect x="11" y="8" width="2" height="13" fill="#181204"/><path d="M12 8C10 8 8 6.5 8 5.2C8 4.2 8.8 3.5 9.8 3.5C11 3.5 12 5 12 8ZM12 8C14 8 16 6.5 16 5.2C16 4.2 15.2 3.5 14.2 3.5C13 3.5 12 5 12 8Z" fill="#6e4d23"/></svg></div><span>Activity</span></div>
+    <div class="nav-home" onclick="showToast('Home')"><div class="home-arch"><svg width="36" height="30" viewBox="0 0 40 32" fill="none"><defs><linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff8d6"/><stop offset="45%" stop-color="#ffd257"/><stop offset="100%" stop-color="#ff8c1a"/></linearGradient></defs><path d="M9 6H31C35.5 6 38.5 10.2 38.5 16C38.5 22.5 36.2 27 32.5 27C30 27 28 24.5 26 22.5H14C12 24.5 10 27 7.5 27C3.8 27 1.5 22.5 1.5 16C1.5 10.2 4.5 6 9 6Z" fill="url(#padGrad)"/><rect x="10.5" y="11" width="3" height="9" rx="1" fill="#1e2438"/><rect x="7.5" y="14" width="9" height="3" rx="1" fill="#1e2438"/><circle cx="27" cy="12.5" r="1.8" fill="#1e2438"/><circle cx="30.5" cy="15.5" r="1.8" fill="#1e2438"/><circle cx="24" cy="16" r="1.8" fill="#1e2438"/></svg><span class="home-label">Home</span></div></div>
+    <div class="nav-item" onclick="setActiveNav(this); showToast('Wallet')"><div class="nav-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23"><path d="M5 7C5 5.34 6.34 4 8 4H17C18.1 4 19 4.9 19 6V7H5Z"/><rect x="3" y="7" width="18" height="13" rx="3"/><rect x="15" y="11.5" width="7" height="4" rx="2" fill="#181204"/><circle cx="17.5" cy="13.5" r="1.1" fill="#6e4d23"/></svg></div><span>Wallet</span></div>
+    <div class="nav-item active" id="nav-account" onclick="switchPage('account', this)"><div class="nav-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><defs><linearGradient id="smileGrad" x1="0" y1="0" x2="0" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffe785"/><stop offset="55%" stop-color="#ffb833"/><stop offset="100%" stop-color="#ff851b"/></linearGradient></defs><circle cx="14" cy="14" r="12" fill="url(#smileGrad)"/><circle cx="10.2" cy="11.5" r="1.8" fill="#2e1c06"/><circle cx="17.8" cy="11.5" r="1.8" fill="#2e1c06"/><path d="M10.5 16.5C11.5 18.8 16.5 18.8 17.5 16.5" stroke="#2e1c06" stroke-width="2" stroke-linecap="round"/></svg></div><span>Account</span></div>
   </nav>
 
   <!-- Center Toast Notification -->
@@ -1130,6 +1030,7 @@
   <script>
     let toastTimer;
     let loaderTimer;
+    let subDataTimer;
     let selectedDateStr = "2026-12-28";
     let pickerState = { year: 2026, month: 12, day: 28 };
     const ITEM_HEIGHT = 38;
@@ -1177,14 +1078,10 @@
 
     function switchPage(pageName, el) {
       if (el) setActiveNav(el);
-
       if (pageName === "account") {
-        triggerAccountLoader(() => {
-          applyPageVisibility("account");
-        });
+        triggerAccountLoader(() => applyPageVisibility("account"));
         return;
       }
-
       applyPageVisibility(pageName);
     }
 
@@ -1200,10 +1097,11 @@
 
     function openSubordinateData() {
       applyPageVisibility("subordinate-data");
-      renderSubordinateData();
+      renderSubordinateData(false, true);
     }
 
     function backToPromotion() {
+      clearTimeout(subDataTimer);
       switchPage("promotion", document.getElementById("nav-promotion"));
     }
 
@@ -1271,7 +1169,7 @@
       selectedDateStr = `${y}-${m}-${d}`;
       document.getElementById("subDateDisplay").textContent = selectedDateStr;
       closeDatePicker();
-      renderSubordinateData(true);
+      renderSubordinateData(true, true);
     }
 
     /* ==================== AUTO-GENERATE DATA ==================== */
@@ -1322,11 +1220,32 @@
 
     function formatNum(n) { return Number(n).toLocaleString("id-ID"); }
 
-    function renderSubordinateData(animate = false) {
-      const listEl = document.getElementById("subDataList");
-      if (animate) listEl.classList.add("switching");
+    function setSummaryZeros() {
+      document.getElementById("statDepositNumber").textContent = "0";
+      document.getElementById("statDepositAmount").textContent = "0";
+      document.getElementById("statBettors").textContent = "0";
+      document.getElementById("statTotalBet").textContent = "0";
+      document.getElementById("statFtdCount").textContent = "0";
+      document.getElementById("statFtdAmount").textContent = "0";
+    }
 
-      setTimeout(() => {
+    function renderSubordinateData(animate = false, withLoader = false) {
+      const listEl = document.getElementById("subDataList");
+      const loaderEl = document.getElementById("subInlineLoader");
+
+      clearTimeout(subDataTimer);
+
+      if (withLoader) {
+        setSummaryZeros();
+        listEl.classList.add("hidden-list");
+        loaderEl.classList.add("show");
+      } else if (animate) {
+        listEl.classList.add("switching");
+      }
+
+      const delay = withLoader ? 420 : (animate ? 160 : 0);
+
+      subDataTimer = setTimeout(() => {
         const filterType = document.getElementById("subFilterType").value;
         const queryUid = document.getElementById("subUidInput").value.trim().toLowerCase();
         const data = generateDailySubordinateData(selectedDateStr, filterType);
@@ -1360,8 +1279,10 @@
           `).join("");
         }
 
+        loaderEl.classList.remove("show");
+        listEl.classList.remove("hidden-list");
         listEl.classList.remove("switching");
-      }, animate ? 160 : 0);
+      }, delay);
     }
   </script>
 </body>
