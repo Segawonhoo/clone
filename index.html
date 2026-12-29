@@ -36,6 +36,77 @@
     .page { display: none; }
     .page.active { display: block; }
 
+    /* ==================== ACCOUNT LOADER (6 CLUB) ==================== */
+    .account-loader {
+      position: fixed;
+      inset: 0;
+      max-width: 430px;
+      margin: 0 auto;
+      background-color: rgba(14, 13, 16, 0.72);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .account-loader.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .loader-box {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      animation: clubSpin 1.15s linear infinite;
+      transform-origin: center;
+    }
+
+    .loader-brand {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .loader-num {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffe39a 0%, #e7a638 65%, #b87314 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    .loader-text {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #f3b544;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      margin-top: 6px;
+    }
+
+    @keyframes clubSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
     /* ==================== ACCOUNT PAGE ==================== */
     .header {
       background: linear-gradient(180deg, #2b2421 0%, #1d1b20 100%);
@@ -218,7 +289,6 @@
     .agency-title { font-size: 18px; font-weight: 600; color: #f3e6d0; }
     .agency-filter-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 2px; }
 
-    /* Warna kuning hanya sampai batas bawah subordinates-box (sesuai tanda di gambar 3) */
     .agency-hero {
       background: linear-gradient(180deg, #ffe08a 0%, #ebb348 82%, #121114 82%, #121114 100%);
       padding: 18px 14px 10px 14px;
@@ -434,10 +504,7 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .subdata-list-wrap.switching {
-      opacity: 0.25;
-      transform: translateY(6px);
-    }
+    .subdata-list-wrap.switching { opacity: 0.25; transform: translateY(6px); }
 
     .sub-detail-card {
       background-color: #232026;
@@ -460,13 +527,7 @@
       cursor: pointer;
     }
 
-    .sub-detail-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13.5px;
-    }
-
+    .sub-detail-row { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; }
     .sub-detail-label { color: #b7ada5; }
     .sub-detail-val { color: #f3e7d5; font-weight: 500; }
     .sub-detail-val.gold { color: #e5a93c; font-weight: 600; }
@@ -485,10 +546,7 @@
       transition: opacity 0.22s ease;
     }
 
-    .picker-backdrop.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .picker-backdrop.show { opacity: 1; pointer-events: auto; }
 
     .picker-sheet {
       width: 100%;
@@ -501,9 +559,7 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .picker-backdrop.show .picker-sheet {
-      transform: translateY(0);
-    }
+    .picker-backdrop.show .picker-sheet { transform: translateY(0); }
 
     .picker-header {
       background-color: #2e2a32;
@@ -565,11 +621,7 @@
       transition: color 0.15s ease, transform 0.15s ease;
     }
 
-    .wheel-item.selected {
-      color: #f6ede0;
-      font-weight: 600;
-      transform: scale(1.06);
-    }
+    .wheel-item.selected { color: #f6ede0; font-weight: 600; transform: scale(1.06); }
 
     /* ==================== BOTTOM NAV ==================== */
     .bottom-nav {
@@ -678,6 +730,32 @@
   </style>
 </head>
 <body>
+
+  <!-- Overlay Loading 6 CLUB saat klik Account -->
+  <div class="account-loader" id="accountLoader" aria-hidden="true">
+    <div class="loader-box">
+      <svg class="loader-ring" viewBox="0 0 200 200" fill="none">
+        <defs>
+          <linearGradient id="clubRingGrad" x1="15" y1="15" x2="185" y2="185" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffaa1d"/>
+            <stop offset="55%" stop-color="#ffd56b"/>
+            <stop offset="100%" stop-color="#fff4c4"/>
+          </linearGradient>
+        </defs>
+        <path
+          d="M100 18 A82 82 0 1 1 36 151"
+          stroke="url(#clubRingGrad)"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+        <circle cx="100" cy="18" r="6" fill="#ffad22"/>
+      </svg>
+      <div class="loader-brand">
+        <span class="loader-num">6</span>
+        <span class="loader-text">CLUB</span>
+      </div>
+    </div>
+  </div>
 
   <div class="app-container" id="appContainer">
     <!-- ==================== PAGE 1: ACCOUNT ==================== -->
@@ -1051,6 +1129,7 @@
 
   <script>
     let toastTimer;
+    let loaderTimer;
     let selectedDateStr = "2026-12-28";
     let pickerState = { year: 2026, month: 12, day: 28 };
     const ITEM_HEIGHT = 38;
@@ -1086,19 +1165,41 @@
       el.classList.add("active");
     }
 
+    function triggerAccountLoader(callback) {
+      const loader = document.getElementById("accountLoader");
+      clearTimeout(loaderTimer);
+      loader.classList.add("show");
+      loaderTimer = setTimeout(() => {
+        if (typeof callback === "function") callback();
+        loader.classList.remove("show");
+      }, 650);
+    }
+
     function switchPage(pageName, el) {
+      if (el) setActiveNav(el);
+
+      if (pageName === "account") {
+        triggerAccountLoader(() => {
+          applyPageVisibility("account");
+        });
+        return;
+      }
+
+      applyPageVisibility(pageName);
+    }
+
+    function applyPageVisibility(pageName) {
       document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
       const target = document.getElementById(`page-${pageName}`);
       if (target) target.classList.add("active");
       const hideNav = pageName === "subordinate-data";
       document.getElementById("bottomNav").classList.toggle("hidden", hideNav);
       document.getElementById("appContainer").classList.toggle("no-nav", hideNav);
-      if (el) setActiveNav(el);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function openSubordinateData() {
-      switchPage("subordinate-data", null);
+      applyPageVisibility("subordinate-data");
       renderSubordinateData();
     }
 
@@ -1107,9 +1208,7 @@
     }
 
     /* ==================== WHEEL PICKER ==================== */
-    function daysInMonth(year, month) {
-      return new Date(year, month, 0).getDate();
-    }
+    function daysInMonth(year, month) { return new Date(year, month, 0).getDate(); }
 
     function buildWheelCol(el, values, selectedValue, onChange) {
       el.innerHTML = values.map(v => {
@@ -1139,9 +1238,7 @@
       const clampedDay = Math.min(targetDay, maxDay);
       pickerState.day = clampedDay;
       const days = Array.from({ length: maxDay }, (_, i) => i + 1);
-      buildWheelCol(document.getElementById("wheelDay"), days, clampedDay, val => {
-        pickerState.day = val;
-      });
+      buildWheelCol(document.getElementById("wheelDay"), days, clampedDay, val => { pickerState.day = val; });
     }
 
     function openDatePicker() {
@@ -1164,13 +1261,8 @@
       document.getElementById("datePickerModal").classList.add("show");
     }
 
-    function closeDatePicker() {
-      document.getElementById("datePickerModal").classList.remove("show");
-    }
-
-    function handleBackdropClick(e) {
-      if (e.target.id === "datePickerModal") closeDatePicker();
-    }
+    function closeDatePicker() { document.getElementById("datePickerModal").classList.remove("show"); }
+    function handleBackdropClick(e) { if (e.target.id === "datePickerModal") closeDatePicker(); }
 
     function confirmDatePicker() {
       const y = String(pickerState.year);
@@ -1197,9 +1289,7 @@
       };
     }
 
-    function randInt(rng, min, max) {
-      return Math.floor(rng() * (max - min + 1)) + min;
-    }
+    function randInt(rng, min, max) { return Math.floor(rng() * (max - min + 1)) + min; }
 
     function generateDailySubordinateData(dateStr, filterType) {
       const rng = createSeededRandom(`${dateStr}|${filterType}`);
