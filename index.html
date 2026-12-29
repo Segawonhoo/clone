@@ -31,17 +31,10 @@
       overflow-x: hidden;
     }
 
-    .app-container.no-nav {
-      padding-bottom: 24px;
-    }
+    .app-container.no-nav { padding-bottom: 24px; }
 
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
+    .page { display: none; }
+    .page.active { display: block; }
 
     /* ==================== ACCOUNT PAGE ==================== */
     .header {
@@ -65,37 +58,12 @@
       justify-content: center;
     }
 
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
-    .user-info {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .name-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .username {
-      font-size: 16px;
-      font-weight: 700;
-      color: #f7ead7;
-      letter-spacing: 0.3px;
-    }
-
-    .vip-badge {
-      display: inline-flex;
-      align-items: center;
-      height: 24px;
-    }
+    .user-info { display: flex; flex-direction: column; gap: 6px; }
+    .name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .username { font-size: 16px; font-weight: 700; color: #f7ead7; letter-spacing: 0.3px; }
+    .vip-badge { display: inline-flex; align-items: center; height: 24px; }
 
     .uid-pill {
       display: inline-flex;
@@ -112,19 +80,8 @@
     }
 
     .uid-divider { opacity: 0.7; }
-
-    .copy-icon {
-      width: 13px;
-      height: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .last-login {
-      font-size: 11.5px;
-      color: #a89f97;
-    }
+    .copy-icon { width: 13px; height: 13px; display: flex; align-items: center; justify-content: center; }
+    .last-login { font-size: 11.5px; color: #a89f97; }
 
     .balance-card {
       background-color: #262328;
@@ -134,24 +91,9 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
-    .balance-label {
-      font-size: 13px;
-      color: #b7ada5;
-      margin-bottom: 6px;
-    }
-
-    .balance-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .balance-amount {
-      font-size: 20px;
-      font-weight: 700;
-      color: #f7ead7;
-    }
+    .balance-label { font-size: 13px; color: #b7ada5; margin-bottom: 6px; }
+    .balance-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .balance-amount { font-size: 20px; font-weight: 700; color: #f7ead7; }
 
     .refresh-btn {
       background: none;
@@ -165,38 +107,12 @@
       transition: transform 0.6s ease;
     }
 
-    .refresh-btn.spinning svg {
-      animation: spin 0.7s linear infinite;
-    }
+    .refresh-btn.spinning svg { animation: spin 0.7s linear infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
-
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      text-align: center;
-    }
-
-    .quick-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-size: 12px;
-      color: #e6d7c3;
-    }
-
-    .quick-icon {
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+    .quick-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: #e6d7c3; }
+    .quick-icon { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
 
     .safe-card {
       background-color: #211f24;
@@ -221,26 +137,9 @@
     }
 
     .safe-content { flex: 1; }
-
-    .safe-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
-    .safe-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #f5e6cf;
-    }
-
-    .safe-amount-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .safe-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .safe-title { font-size: 15px; font-weight: 600; color: #f5e6cf; }
+    .safe-amount-wrap { display: flex; align-items: center; gap: 6px; }
     .safe-pill {
       background: linear-gradient(90deg, #d89b3c 0%, #b87b22 100%);
       color: #fff;
@@ -249,20 +148,9 @@
       padding: 2px 10px;
       border-radius: 999px;
     }
+    .safe-desc { font-size: 11px; color: #9f968f; line-height: 1.35; }
 
-    .safe-desc {
-      font-size: 11px;
-      color: #9f968f;
-      line-height: 1.35;
-    }
-
-    .history-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 0 14px 14px 14px;
-    }
-
+    .history-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 14px 14px 14px; }
     .history-card {
       background-color: #211f24;
       border-radius: 12px;
@@ -272,41 +160,12 @@
       gap: 10px;
       cursor: pointer;
     }
+    .history-icon { width: 36px; height: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .history-text { display: flex; flex-direction: column; gap: 2px; }
+    .history-title { font-size: 13.5px; font-weight: 600; color: #f5e6cf; }
+    .history-sub { font-size: 11px; color: #968d86; line-height: 1.25; }
 
-    .history-icon {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .history-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .history-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #f5e6cf;
-    }
-
-    .history-sub {
-      font-size: 11px;
-      color: #968d86;
-      line-height: 1.25;
-    }
-
-    .menu-card {
-      background-color: #211f24;
-      margin: 0 14px 14px 14px;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
+    .menu-card { background-color: #211f24; margin: 0 14px 14px 14px; border-radius: 12px; overflow: hidden; }
     .menu-item {
       display: flex;
       align-items: center;
@@ -315,67 +174,18 @@
       cursor: pointer;
       border-bottom: 1px solid #2c2930;
     }
-
     .menu-item:last-child { border-bottom: none; }
+    .menu-left { display: flex; align-items: center; gap: 12px; }
+    .menu-label { font-size: 14px; color: #f5e6cf; }
+    .menu-right { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #d6c8b6; }
+    .chevron { color: #7c746e; font-size: 16px; }
 
-    .menu-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .menu-label {
-      font-size: 14px;
-      color: #f5e6cf;
-    }
-
-    .menu-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #d6c8b6;
-    }
-
-    .chevron {
-      color: #7c746e;
-      font-size: 16px;
-    }
-
-    .service-card {
-      background-color: #211f24;
-      margin: 0 14px 18px 14px;
-      border-radius: 12px;
-      padding: 16px 14px;
-    }
-
-    .service-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #f5e6cf;
-      margin-bottom: 16px;
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      row-gap: 18px;
-      column-gap: 8px;
-      text-align: center;
-    }
-
-    .service-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 12px;
-      color: #c8bcb0;
-    }
+    .service-card { background-color: #211f24; margin: 0 14px 18px 14px; border-radius: 12px; padding: 16px 14px; }
+    .service-title { font-size: 14.5px; font-weight: 600; color: #f5e6cf; margin-bottom: 16px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 18px; column-gap: 8px; text-align: center; }
+    .service-item { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; color: #c8bcb0; }
 
     .logout-wrap { margin: 0 14px 20px 14px; }
-
     .logout-btn {
       width: 100%;
       background-color: transparent;
@@ -405,42 +215,18 @@
     }
 
     .agency-topbar-spacer { width: 26px; }
+    .agency-title { font-size: 18px; font-weight: 600; color: #f3e6d0; }
+    .agency-filter-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 2px; }
 
-    .agency-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: #f3e6d0;
-    }
-
-    .agency-filter-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px;
-    }
-
+    /* Warna kuning hanya sampai batas bawah subordinates-box (sesuai tanda di gambar 3) */
     .agency-hero {
-      background: radial-gradient(circle at 50% 0%, #ffe08a 0%, #f1be56 52%, #c98e2b 100%);
-      padding: 18px 14px 18px 14px;
+      background: linear-gradient(180deg, #ffe08a 0%, #ebb348 82%, #121114 82%, #121114 100%);
+      padding: 18px 14px 10px 14px;
       color: #1c1917;
     }
 
-    .commission-top {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .commission-value {
-      font-size: 28px;
-      font-weight: 700;
-      color: #1d1a16;
-      line-height: 1.15;
-      margin-bottom: 8px;
-    }
-
+    .commission-top { text-align: center; margin-bottom: 14px; }
+    .commission-value { font-size: 28px; font-weight: 700; color: #1d1a16; line-height: 1.15; margin-bottom: 8px; }
     .commission-pill {
       display: inline-block;
       background-color: #242126;
@@ -451,14 +237,8 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
+    .commission-sub { font-size: 12.5px; color: #2c2419; font-weight: 500; }
 
-    .commission-sub {
-      font-size: 12.5px;
-      color: #2c2419;
-      font-weight: 500;
-    }
-
-    /* Outline dihilangkan sesuai permintaan */
     .subordinates-box {
       background-color: #1c191e;
       border-radius: 12px;
@@ -477,16 +257,9 @@
       font-weight: 600;
       text-align: center;
     }
-
     .sub-headers div { padding: 10px 8px; }
 
-    .sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      position: relative;
-      padding: 12px 6px;
-    }
-
+    .sub-grid { display: grid; grid-template-columns: 1fr 1fr; position: relative; padding: 12px 6px; }
     .sub-grid::after {
       content: "";
       position: absolute;
@@ -498,34 +271,14 @@
       transform: translateX(-50%);
     }
 
-    .sub-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: center;
-      padding: 0 6px;
-    }
-
-    .sub-stat-num {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
+    .sub-col { display: flex; flex-direction: column; gap: 10px; text-align: center; padding: 0 6px; }
+    .sub-stat-num { font-size: 15px; font-weight: 700; line-height: 1.2; }
     .sub-stat-num.white { color: #f6efe4; }
     .sub-stat-num.green { color: #22c55e; }
     .sub-stat-num.orange { color: #ea6c1e; }
+    .sub-stat-label { font-size: 11.5px; color: #cfc6ba; line-height: 1.25; }
 
-    .sub-stat-label {
-      font-size: 11.5px;
-      color: #cfc6ba;
-      line-height: 1.25;
-    }
-
-    .agency-body {
-      padding: 14px 14px 18px 14px;
-      background-color: #121114;
-    }
+    .agency-body { padding: 14px 14px 18px 14px; background-color: #121114; }
 
     .invite-btn {
       width: 100%;
@@ -552,51 +305,13 @@
       cursor: pointer;
     }
 
-    .agency-card-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .agency-card-left { display: flex; align-items: center; gap: 12px; }
+    .agency-card-title { font-size: 14.5px; font-weight: 500; color: #f3e7d5; }
+    .invite-code-right { display: flex; align-items: center; gap: 8px; color: #b5aba0; font-size: 13px; }
 
-    .agency-card-title {
-      font-size: 14.5px;
-      font-weight: 500;
-      color: #f3e7d5;
-    }
-
-    .invite-code-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #b5aba0;
-      font-size: 13px;
-    }
-
-    .promo-data-card {
-      background-color: #1e1c21;
-      border-radius: 12px;
-      padding: 16px 14px;
-      margin-top: 2px;
-    }
-
-    .promo-data-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #f3e7d5;
-    }
-
-    .promo-data-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      row-gap: 16px;
-      position: relative;
-      text-align: center;
-    }
-
+    .promo-data-card { background-color: #1e1c21; border-radius: 12px; padding: 16px 14px; margin-top: 2px; }
+    .promo-data-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 15px; font-weight: 600; color: #f3e7d5; }
+    .promo-data-grid { display: grid; grid-template-columns: 1fr 1fr; row-gap: 16px; position: relative; text-align: center; }
     .promo-data-grid::before {
       content: "";
       position: absolute;
@@ -607,52 +322,15 @@
       background-color: #343038;
       transform: translateX(-50%);
     }
-
     .promo-stat-item { padding: 0 8px; }
-
-    .promo-stat-num {
-      font-size: 16px;
-      font-weight: 700;
-      color: #f5ece0;
-      margin-bottom: 4px;
-    }
-
-    .promo-stat-label {
-      font-size: 12px;
-      color: #b3a99e;
-      line-height: 1.3;
-    }
+    .promo-stat-num { font-size: 16px; font-weight: 700; color: #f5ece0; margin-bottom: 4px; }
+    .promo-stat-label { font-size: 12px; color: #b3a99e; line-height: 1.3; }
 
     /* ==================== SUBORDINATE DATA PAGE ==================== */
-    .subdata-page {
-      background-color: #111013;
-      min-height: 100vh;
-      padding: 12px 14px 28px 14px;
-    }
-
-    .subdata-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 2px 16px 2px;
-    }
-
-    .back-btn {
-      background: none;
-      border: none;
-      color: #f3e7d5;
-      font-size: 24px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 4px 8px 4px 0;
-    }
-
-    .subdata-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: #f5ece0;
-    }
-
+    .subdata-page { background-color: #111013; min-height: 100vh; padding: 12px 14px 28px 14px; }
+    .subdata-topbar { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 16px 2px; }
+    .back-btn { background: none; border: none; color: #f3e7d5; font-size: 24px; line-height: 1; cursor: pointer; padding: 4px 8px 4px 0; }
+    .subdata-title { font-size: 18px; font-weight: 600; color: #f5ece0; }
     .subdata-spacer { width: 28px; }
 
     .search-box {
@@ -673,7 +351,6 @@
       font-size: 14px;
       padding: 8px 6px;
     }
-
     .search-box input::placeholder { color: #7e7770; }
 
     .search-btn {
@@ -689,36 +366,29 @@
       cursor: pointer;
     }
 
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 
     .select-wrap {
       position: relative;
       background-color: #242126;
       border-radius: 8px;
       overflow: hidden;
+      cursor: pointer;
     }
 
     .select-wrap select,
-    .select-wrap input[type="date"] {
+    .date-trigger-btn {
       width: 100%;
       background: transparent;
       border: none;
       outline: none;
       color: #ece3d6;
       font-size: 14px;
-      padding: 11px 12px;
+      padding: 11px 32px 11px 12px;
+      text-align: left;
+      cursor: pointer;
       appearance: none;
       -webkit-appearance: none;
-    }
-
-    .select-wrap input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.8);
-      cursor: pointer;
     }
 
     .select-chevron {
@@ -739,7 +409,7 @@
       grid-template-columns: 1fr 1fr;
       row-gap: 18px;
       position: relative;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .subdata-summary::before {
@@ -753,73 +423,152 @@
       transform: translateX(-50%);
     }
 
-    .summary-cell {
-      text-align: center;
-      padding: 0 8px;
-    }
-
-    .summary-num {
-      font-size: 17px;
-      font-weight: 700;
-      color: #f8f1e7;
-      margin-bottom: 4px;
-    }
-
-    .summary-label {
-      font-size: 12px;
-      color: #c8bfb5;
-      line-height: 1.25;
-    }
+    .summary-cell { text-align: center; padding: 0 8px; }
+    .summary-num { font-size: 17px; font-weight: 700; color: #f8f1e7; margin-bottom: 4px; }
+    .summary-label { font-size: 12px; color: #c8bfb5; line-height: 1.25; }
 
     .subdata-list-wrap {
-      min-height: 240px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .empty-state {
-      margin: 28px auto;
-      text-align: center;
-      color: #9e958d;
-      font-size: 14px;
+    .subdata-list-wrap.switching {
+      opacity: 0.25;
+      transform: translateY(6px);
     }
 
-    .empty-state svg {
-      width: 150px;
-      height: auto;
-      margin-bottom: 8px;
-      opacity: 0.9;
-    }
-
-    .sub-record-card {
-      background-color: #1d1b20;
+    .sub-detail-card {
+      background-color: #232026;
       border-radius: 10px;
       padding: 12px 14px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-detail-head {
+      display: flex;
       align-items: center;
-      font-size: 13px;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f6ede0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #322e37;
+      cursor: pointer;
     }
 
-    .sub-record-uid {
-      font-weight: 700;
-      color: #f5e6cf;
-      margin-bottom: 2px;
+    .sub-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
     }
 
-    .sub-record-meta {
-      font-size: 11.5px;
-      color: #a89f97;
+    .sub-detail-label { color: #b7ada5; }
+    .sub-detail-val { color: #f3e7d5; font-weight: 500; }
+    .sub-detail-val.gold { color: #e5a93c; font-weight: 600; }
+
+    /* ==================== WHEEL DATE PICKER MODAL ==================== */
+    .picker-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.62);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
     }
 
-    .sub-record-right {
-      text-align: right;
+    .picker-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .sub-record-amt {
-      font-weight: 700;
-      color: #ffd257;
+    .picker-sheet {
+      width: 100%;
+      max-width: 430px;
+      background-color: #232026;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      overflow: hidden;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .picker-backdrop.show .picker-sheet {
+      transform: translateY(0);
+    }
+
+    .picker-header {
+      background-color: #2e2a32;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+    }
+
+    .picker-cancel { background: none; border: none; color: #bdb4aa; font-size: 15px; cursor: pointer; }
+    .picker-title { color: #f6ede0; font-weight: 600; }
+    .picker-confirm { background: none; border: none; color: #e6b84c; font-size: 15px; font-weight: 600; cursor: pointer; }
+
+    .picker-wheels {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      height: 190px;
+      background-color: #1f1c22;
+      padding: 0 12px;
+    }
+
+    .picker-highlight {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 50%;
+      height: 38px;
+      transform: translateY(-50%);
+      border-top: 1px solid #3c3742;
+      border-bottom: 1px solid #3c3742;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .wheel-col {
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 76px 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .wheel-col::-webkit-scrollbar { display: none; }
+
+    .wheel-item {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #8f8680;
+      scroll-snap-align: center;
+      cursor: pointer;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .wheel-item.selected {
+      color: #f6ede0;
+      font-weight: 600;
+      transform: scale(1.06);
     }
 
     /* ==================== BOTTOM NAV ==================== */
@@ -858,20 +607,8 @@
       font-weight: 500;
     }
 
-    .nav-item .nav-icon {
-      width: 26px;
-      height: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .nav-item.active {
-      color: #ffde7a;
-      font-weight: 600;
-    }
+    .nav-item .nav-icon { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+    .nav-item.active { color: #ffde7a; font-weight: 600; }
 
     .nav-item.active::before {
       content: "";
@@ -895,17 +632,7 @@
       z-index: 3;
     }
 
-    .nav-home {
-      flex: 1.1;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-      cursor: pointer;
-    }
-
+    .nav-home { flex: 1.1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: pointer; }
     .home-arch {
       position: absolute;
       bottom: 0;
@@ -922,14 +649,8 @@
       gap: 4px;
       border-top: 1px solid #63470c;
     }
+    .home-label { font-size: 11.5px; font-weight: 600; color: #ffde7a; }
 
-    .home-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #ffde7a;
-    }
-
-    /* Toast */
     .toast-overlay {
       position: fixed;
       top: 50%;
@@ -952,17 +673,8 @@
       z-index: 999;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
-
-    .toast-overlay.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .toast-text {
-      font-size: 13.5px;
-      font-weight: 500;
-      line-height: 1.3;
-    }
+    .toast-overlay.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .toast-text { font-size: 13.5px; font-weight: 500; line-height: 1.3; }
   </style>
 </head>
 <body>
@@ -1048,43 +760,19 @@
         </div>
         <div class="quick-actions">
           <div class="quick-item" onclick="showToast('ARWallet')">
-            <div class="quick-icon">
-              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-                <rect x="4" y="8" width="22" height="18" rx="4" fill="#c94b4b"/>
-                <path d="M7 8L19 4L23 8H7Z" fill="#e66b6b"/>
-                <rect x="18" y="14" width="10" height="6" rx="2" fill="#f7b2a6"/>
-                <circle cx="21" cy="17" r="1.2" fill="#a83232"/>
-              </svg>
-            </div>
+            <div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="22" height="18" rx="4" fill="#c94b4b"/><path d="M7 8L19 4L23 8H7Z" fill="#e66b6b"/><rect x="18" y="14" width="10" height="6" rx="2" fill="#f7b2a6"/><circle cx="21" cy="17" r="1.2" fill="#a83232"/></svg></div>
             <span>ARWallet</span>
           </div>
           <div class="quick-item" onclick="showToast('Deposit')">
-            <div class="quick-icon">
-              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-                <rect x="4" y="10" width="24" height="16" rx="4" fill="#a85e24"/>
-                <path d="M8 10C10 6 22 6 24 10H8Z" fill="#e08d38"/>
-                <rect x="18" y="15" width="10" height="6" rx="2" fill="#f2b263"/>
-              </svg>
-            </div>
+            <div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="10" width="24" height="16" rx="4" fill="#a85e24"/><path d="M8 10C10 6 22 6 24 10H8Z" fill="#e08d38"/><rect x="18" y="15" width="10" height="6" rx="2" fill="#f2b263"/></svg></div>
             <span>Deposit</span>
           </div>
           <div class="quick-item" onclick="showToast('Withdraw')">
-            <div class="quick-icon">
-              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-                <rect x="4" y="8" width="24" height="16" rx="3" fill="#4f82c4"/>
-                <rect x="4" y="12" width="24" height="4" fill="#325b91"/>
-                <rect x="8" y="19" width="8" height="2" rx="1" fill="#a3c7f5"/>
-              </svg>
-            </div>
+            <div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="3" fill="#4f82c4"/><rect x="4" y="12" width="24" height="4" fill="#325b91"/><rect x="8" y="19" width="8" height="2" rx="1" fill="#a3c7f5"/></svg></div>
             <span>Withdraw</span>
           </div>
           <div class="quick-item" onclick="showToast('VIP')">
-            <div class="quick-icon">
-              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-                <path d="M7 9L16 5L25 9L23 22L16 28L9 22L7 9Z" fill="#1b8c6d"/>
-                <text x="16" y="21" text-anchor="middle" fill="#63f5ca" font-size="14" font-weight="800">V</text>
-              </svg>
-            </div>
+            <div class="quick-icon"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M7 9L16 5L25 9L23 22L16 28L9 22L7 9Z" fill="#1b8c6d"/><text x="16" y="21" text-anchor="middle" fill="#63f5ca" font-size="14" font-weight="800">V</text></svg></div>
             <span>VIP</span>
           </div>
         </div>
@@ -1092,18 +780,12 @@
 
       <div class="safe-card" onclick="showToast('Safe Vault')">
         <div class="safe-icon-box">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="3" width="18" height="18" rx="4" fill="#f5c644" stroke="#d99416" stroke-width="1.5"/>
-            <circle cx="12" cy="12" r="4" fill="#d99416"/>
-          </svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#f5c644" stroke="#d99416" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="#d99416"/></svg>
         </div>
         <div class="safe-content">
           <div class="safe-top">
             <span class="safe-title">Safe</span>
-            <div class="safe-amount-wrap">
-              <span class="safe-pill">₹0.00</span>
-              <span class="chevron">›</span>
-            </div>
+            <div class="safe-amount-wrap"><span class="safe-pill">₹0.00</span><span class="chevron">›</span></div>
           </div>
           <div class="safe-desc">The daily interest rate is 0.1%, and the income is calculated once every 1 minutes.</div>
         </div>
@@ -1111,181 +793,46 @@
 
       <div class="history-grid">
         <div class="history-card" onclick="showToast('Game History')">
-          <div class="history-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <rect x="5" y="4" width="20" height="24" rx="4" fill="#468cff"/>
-              <rect x="9" y="10" width="10" height="2.2" rx="1" fill="#152b4f"/>
-              <rect x="9" y="15" width="7" height="2.2" rx="1" fill="#152b4f"/>
-              <circle cx="22" cy="22" r="6" fill="#2c6cd6"/>
-              <text x="22" y="25.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">$</text>
-            </svg>
-          </div>
-          <div class="history-text">
-            <span class="history-title">Game History</span>
-            <span class="history-sub">My game history</span>
-          </div>
+          <div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="20" height="24" rx="4" fill="#468cff"/><rect x="9" y="10" width="10" height="2.2" rx="1" fill="#152b4f"/><rect x="9" y="15" width="7" height="2.2" rx="1" fill="#152b4f"/><circle cx="22" cy="22" r="6" fill="#2c6cd6"/><text x="22" y="25.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">$</text></svg></div>
+          <div class="history-text"><span class="history-title">Game History</span><span class="history-sub">My game history</span></div>
         </div>
-
         <div class="history-card" onclick="showToast('Transaction')">
-          <div class="history-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <rect x="5" y="4" width="20" height="24" rx="4" fill="#4ce3b2"/>
-              <rect x="9" y="10" width="10" height="2.2" rx="1" fill="#123d30"/>
-              <rect x="9" y="15" width="7" height="2.2" rx="1" fill="#123d30"/>
-              <circle cx="22" cy="22" r="6" fill="#24b384"/>
-              <path d="M19 21H25M25 21L23 19M25 23H19M19 23L21 25" stroke="#0b291f" stroke-width="1.3" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="history-text">
-            <span class="history-title">Transaction</span>
-            <span class="history-sub">My transaction history</span>
-          </div>
+          <div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="20" height="24" rx="4" fill="#4ce3b2"/><rect x="9" y="10" width="10" height="2.2" rx="1" fill="#123d30"/><rect x="9" y="15" width="7" height="2.2" rx="1" fill="#123d30"/><circle cx="22" cy="22" r="6" fill="#24b384"/><path d="M19 21H25M25 21L23 19M25 23H19M19 23L21 25" stroke="#0b291f" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+          <div class="history-text"><span class="history-title">Transaction</span><span class="history-sub">My transaction history</span></div>
         </div>
-
         <div class="history-card" onclick="showToast('Deposit History')">
-          <div class="history-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <rect x="6" y="4" width="20" height="24" rx="4" fill="#c94b57"/>
-              <path d="M12 4H20V14L16 11L12 14V4Z" fill="#f0808c"/>
-            </svg>
-          </div>
-          <div class="history-text">
-            <span class="history-title">Deposit</span>
-            <span class="history-sub">My deposit history</span>
-          </div>
+          <div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="24" rx="4" fill="#c94b57"/><path d="M12 4H20V14L16 11L12 14V4Z" fill="#f0808c"/></svg></div>
+          <div class="history-text"><span class="history-title">Deposit</span><span class="history-sub">My deposit history</span></div>
         </div>
-
         <div class="history-card" onclick="showToast('Withdraw History')">
-          <div class="history-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <rect x="5" y="10" width="22" height="16" rx="4" fill="#b86b28"/>
-              <path d="M9 10C11 6 21 6 23 10H9Z" fill="#e69745"/>
-              <circle cx="10" cy="23" r="5" fill="#f5a638"/>
-              <path d="M8 23L9.5 24.5L12.5 21.5" stroke="#241608" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="history-text">
-            <span class="history-title">Withdraw</span>
-            <span class="history-sub">My withdraw history</span>
-          </div>
+          <div class="history-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="5" y="10" width="22" height="16" rx="4" fill="#b86b28"/><path d="M9 10C11 6 21 6 23 10H9Z" fill="#e69745"/><circle cx="10" cy="23" r="5" fill="#f5a638"/><path d="M8 23L9.5 24.5L12.5 21.5" stroke="#241608" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="history-text"><span class="history-title">Withdraw</span><span class="history-sub">My withdraw history</span></div>
         </div>
       </div>
 
       <div class="menu-card">
-        <div class="menu-item" onclick="showToast('Notification')">
-          <div class="menu-left">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#7a683a">
-              <rect x="2" y="4" width="20" height="16" rx="3"/>
-              <path d="M3 6l9 7 9-7" fill="none" stroke="#211f24" stroke-width="1.8"/>
-            </svg>
-            <span class="menu-label">Notification</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
-
-        <div class="menu-item" onclick="showToast('Gifts')">
-          <div class="menu-left">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#a88c3e">
-              <rect x="3" y="8" width="18" height="4" rx="1"/>
-              <rect x="5" y="12" width="14" height="9" rx="1.5"/>
-              <rect x="11" y="8" width="2" height="13" fill="#211f24"/>
-            </svg>
-            <span class="menu-label">Gifts</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
-
-        <div class="menu-item" onclick="showToast('My Top-Up Coupons')">
-          <div class="menu-left">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#d4b04e">
-              <path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/>
-            </svg>
-            <span class="menu-label">My Top-Up Coupons</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
-
-        <div class="menu-item" onclick="showToast('Game statistics')">
-          <div class="menu-left">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#d4b04e">
-              <rect x="3" y="12" width="4" height="9" rx="1"/>
-              <rect x="10" y="7" width="4" height="14" rx="1"/>
-              <rect x="17" y="4" width="4" height="17" rx="1"/>
-            </svg>
-            <span class="menu-label">Game statistics</span>
-          </div>
-          <span class="chevron">›</span>
-        </div>
-
-        <div class="menu-item" onclick="showToast('Language: English')">
-          <div class="menu-left">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4b04e" stroke-width="1.8">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
-            </svg>
-            <span class="menu-label">Language</span>
-          </div>
-          <div class="menu-right">
-            <span>English</span>
-            <span class="chevron">›</span>
-          </div>
-        </div>
+        <div class="menu-item" onclick="showToast('Notification')"><div class="menu-left"><svg width="24" height="24" viewBox="0 0 24 24" fill="#7a683a"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7" fill="none" stroke="#211f24" stroke-width="1.8"/></svg><span class="menu-label">Notification</span></div><span class="chevron">›</span></div>
+        <div class="menu-item" onclick="showToast('Gifts')"><div class="menu-left"><svg width="24" height="24" viewBox="0 0 24 24" fill="#a88c3e"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="5" y="12" width="14" height="9" rx="1.5"/><rect x="11" y="8" width="2" height="13" fill="#211f24"/></svg><span class="menu-label">Gifts</span></div><span class="chevron">›</span></div>
+        <div class="menu-item" onclick="showToast('My Top-Up Coupons')"><div class="menu-left"><svg width="24" height="24" viewBox="0 0 24 24" fill="#d4b04e"><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/></svg><span class="menu-label">My Top-Up Coupons</span></div><span class="chevron">›</span></div>
+        <div class="menu-item" onclick="showToast('Game statistics')"><div class="menu-left"><svg width="24" height="24" viewBox="0 0 24 24" fill="#d4b04e"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="4" width="4" height="17" rx="1"/></svg><span class="menu-label">Game statistics</span></div><span class="chevron">›</span></div>
+        <div class="menu-item" onclick="showToast('Language: English')"><div class="menu-left"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4b04e" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span class="menu-label">Language</span></div><div class="menu-right"><span>English</span><span class="chevron">›</span></div></div>
       </div>
 
       <div class="service-card">
         <div class="service-title">Service center</div>
         <div class="service-grid">
-          <div class="service-item" onclick="showToast('Settings')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#8f7841">
-              <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.9 3l-2-.4a6.9 6.9 0 0 0-.8-1.9l1.2-1.7-1.8-1.8-1.7 1.2c-.6-.3-1.2-.6-1.9-.8L13.5 3h-3l-.4 2c-.7.2-1.3.5-1.9.8L6.5 4.6 4.7 6.4l1.2 1.7c-.3.6-.6 1.2-.8 1.9l-2 .4v3l2 .4c.2.7.5 1.3.8 1.9l-1.2 1.7 1.8 1.8 1.7-1.2c.6.3 1.2.6 1.9.8l.4 2h3l.4-2c.7-.2 1.3-.5 1.9-.8l1.7 1.2 1.8-1.8-1.2-1.7c.3-.6.6-1.2.8-1.9l2-.4v-3z"/>
-            </svg>
-            <span>Settings</span>
-          </div>
-          <div class="service-item" onclick="showToast('Feedback')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#a8904a">
-              <rect x="5" y="4" width="14" height="17" rx="2"/>
-              <rect x="9" y="2" width="6" height="4" rx="1" fill="#d4b04e"/>
-              <rect x="8" y="10" width="8" height="1.5" fill="#211f24"/>
-              <rect x="8" y="14" width="5" height="1.5" fill="#211f24"/>
-            </svg>
-            <span>Feedback</span>
-          </div>
-          <div class="service-item" onclick="showToast('Announcement')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#e6c365">
-              <path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zm11-2a5 5 0 0 1 0 8" stroke="#e6c365" stroke-width="1.5" fill="#e6c365"/>
-            </svg>
-            <span>Announcement</span>
-          </div>
-          <div class="service-item" onclick="showToast('Customer Service')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#f0c85d">
-              <circle cx="12" cy="12" r="9"/>
-              <circle cx="9.5" cy="10.5" r="1.2" fill="#211f24"/>
-              <circle cx="14.5" cy="10.5" r="1.2" fill="#211f24"/>
-              <path d="M8.5 14.5c1 1.5 6 1.5 7 0" stroke="#211f24" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <span>Customer Service</span>
-          </div>
-          <div class="service-item" onclick="showToast('Beginners Guide')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#c9a84c">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22.5v-17zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2.5v-17z"/>
-            </svg>
-            <span>Beginner's Guide</span>
-          </div>
-          <div class="service-item" onclick="showToast('About us')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#a88c3e">
-              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
-            </svg>
-            <span>About us</span>
-          </div>
+          <div class="service-item" onclick="showToast('Settings')"><svg width="28" height="28" viewBox="0 0 24 24" fill="#8f7841"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.9 3l-2-.4a6.9 6.9 0 0 0-.8-1.9l1.2-1.7-1.8-1.8-1.7 1.2c-.6-.3-1.2-.6-1.9-.8L13.5 3h-3l-.4 2c-.7.2-1.3.5-1.9.8L6.5 4.6 4.7 6.4l1.2 1.7c-.3.6-.6 1.2-.8 1.9l-2 .4v3l2 .4c.2.7.5 1.3.8 1.9l-1.2 1.7 1.8 1.8 1.7-1.2c.6.3 1.2.6 1.9.8l.4 2h3l.4-2c.7-.2 1.3-.5 1.9-.8l1.7 1.2 1.8-1.8-1.2-1.7c.3-.6.6-1.2.8-1.9l2-.4v-3z"/></svg><span>Settings</span></div>
+          <div class="service-item" onclick="showToast('Feedback')"><svg width="28" height="28" viewBox="0 0 24 24" fill="#a8904a"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="#d4b04e"/><rect x="8" y="10" width="8" height="1.5" fill="#211f24"/><rect x="8" y="14" width="5" height="1.5" fill="#211f24"/></svg><span>Feedback</span></div>
+          <div class="service-item" onclick="showToast('Announcement')"><svg width="28" height="28" viewBox="0 0 24 24" fill="#e6c365"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zm11-2a5 5 0 0 1 0 8" stroke="#e6c365" stroke-width="1.5" fill="#e6c365"/></svg><span>Announcement</span></div>
+          <div class="service-item" onclick="showToast('Customer Service')"><svg width="28" height="28" viewBox="0 0 24 24" fill="#f0c85d"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="10.5" r="1.2" fill="#211f24"/><circle cx="14.5" cy="10.5" r="1.2" fill="#211f24"/><path d="M8.5 14.5c1 1.5 6 1.5 7 0" stroke="#211f24" stroke-width="1.5" stroke-linecap="round"/></svg><span>Customer Service</span></div>
+          <div class="service-item" onclick="showToast('Beginners Guide')"><svg width="28" height="28" viewBox="0 0 24 24" fill="#c9a84c"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22.5v-17zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2.5v-17z"/></svg><span>Beginner's Guide</span></div>
+          <div class="service-item" onclick="showToast('About us')"><svg width="28" height="28" viewBox="0 0 24 24" fill="#a88c3e"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/></svg><span>About us</span></div>
         </div>
       </div>
 
       <div class="logout-wrap">
         <button class="logout-btn" onclick="showToast('Logged out')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M12 2v10"/>
-            <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
           <span>Log out</span>
         </button>
       </div>
@@ -1318,41 +865,16 @@
           </div>
           <div class="sub-grid">
             <div class="sub-col">
-              <div>
-                <div class="sub-stat-num white">0</div>
-                <div class="sub-stat-label">Number of register</div>
-              </div>
-              <div>
-                <div class="sub-stat-num green">0</div>
-                <div class="sub-stat-label">Deposit number</div>
-              </div>
-              <div>
-                <div class="sub-stat-num orange">0</div>
-                <div class="sub-stat-label">Deposit amount</div>
-              </div>
-              <div>
-                <div class="sub-stat-num white">0</div>
-                <div class="sub-stat-label">Number of people making first deposit</div>
-              </div>
+              <div><div class="sub-stat-num white">0</div><div class="sub-stat-label">Number of register</div></div>
+              <div><div class="sub-stat-num green">0</div><div class="sub-stat-label">Deposit number</div></div>
+              <div><div class="sub-stat-num orange">0</div><div class="sub-stat-label">Deposit amount</div></div>
+              <div><div class="sub-stat-num white">0</div><div class="sub-stat-label">Number of people making first deposit</div></div>
             </div>
-
             <div class="sub-col">
-              <div>
-                <div class="sub-stat-num white">0</div>
-                <div class="sub-stat-label">Number of register</div>
-              </div>
-              <div>
-                <div class="sub-stat-num green">0</div>
-                <div class="sub-stat-label">Deposit number</div>
-              </div>
-              <div>
-                <div class="sub-stat-num orange">0</div>
-                <div class="sub-stat-label">Deposit amount</div>
-              </div>
-              <div>
-                <div class="sub-stat-num white">0</div>
-                <div class="sub-stat-label">Number of people making first deposit</div>
-              </div>
+              <div><div class="sub-stat-num white">0</div><div class="sub-stat-label">Number of register</div></div>
+              <div><div class="sub-stat-num green">0</div><div class="sub-stat-label">Deposit number</div></div>
+              <div><div class="sub-stat-num orange">0</div><div class="sub-stat-label">Deposit amount</div></div>
+              <div><div class="sub-stat-num white">0</div><div class="sub-stat-label">Number of people making first deposit</div></div>
             </div>
           </div>
         </div>
@@ -1363,27 +885,18 @@
 
         <div class="agency-card" onclick="copyInviteCode()">
           <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-              <rect x="4" y="6" width="20" height="17" rx="4" fill="#c79e43"/>
-              <path d="M9 11h10l-1.5 3h-7L9 11z" fill="#1e1c21"/>
-            </svg>
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="4" y="6" width="20" height="17" rx="4" fill="#c79e43"/><path d="M9 11h10l-1.5 3h-7L9 11z" fill="#1e1c21"/></svg>
             <span class="agency-card-title">Copy invitation code</span>
           </div>
           <div class="invite-code-right">
             <span id="inviteCodeText">547896661943</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c8beb2" stroke-width="1.8">
-              <rect x="9" y="9" width="12" height="12" rx="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c8beb2" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </div>
         </div>
 
         <div class="agency-card" onclick="openSubordinateData()">
           <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-              <rect x="5" y="6" width="18" height="17" rx="3" fill="#c79e43"/>
-              <path d="M9 4v4M19 4v4M9 13h10M9 17h6" stroke="#1e1c21" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="5" y="6" width="18" height="17" rx="3" fill="#c79e43"/><path d="M9 4v4M19 4v4M9 13h10M9 17h6" stroke="#1e1c21" stroke-width="2" stroke-linecap="round"/></svg>
             <span class="agency-card-title">Subordinate data</span>
           </div>
           <span class="chevron">›</span>
@@ -1391,10 +904,7 @@
 
         <div class="agency-card" onclick="showToast('Commission detail')">
           <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-              <rect x="5" y="6" width="18" height="16" rx="4" fill="#c79e43"/>
-              <path d="M14 10v8M16.5 12.2c0-1-1-1.7-2.5-1.7s-2.5.7-2.5 1.7 1 1.5 2.5 1.8 2.5.8 2.5 1.9-1 1.9-2.5 1.9-2.5-.8-2.5-1.9" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="5" y="6" width="18" height="16" rx="4" fill="#c79e43"/><path d="M14 10v8M16.5 12.2c0-1-1-1.7-2.5-1.7s-2.5.7-2.5 1.7 1 1.5 2.5 1.8 2.5.8 2.5 1.9-1 1.9-2.5 1.9-2.5-.8-2.5-1.9" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span class="agency-card-title">Commission detail</span>
           </div>
           <span class="chevron">›</span>
@@ -1402,11 +912,7 @@
 
         <div class="agency-card" onclick="showToast('Invitation rules')">
           <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-              <rect x="6" y="4" width="16" height="20" rx="3" fill="#c79e43"/>
-              <path d="M11 4h6v7l-3-2-3 2V4z" fill="#1e1c21"/>
-              <path d="M10 16h8M10 20h5" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="6" y="4" width="16" height="20" rx="3" fill="#c79e43"/><path d="M11 4h6v7l-3-2-3 2V4z" fill="#1e1c21"/><path d="M10 16h8M10 20h5" stroke="#1e1c21" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span class="agency-card-title">Invitation rules</span>
           </div>
           <span class="chevron">›</span>
@@ -1414,13 +920,7 @@
 
         <div class="agency-card" onclick="showToast('Agent line customer service')">
           <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-              <circle cx="14" cy="14" r="7" fill="#c79e43"/>
-              <path d="M5 14a9 9 0 0 1 18 0" stroke="#c79e43" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="11.5" cy="13.5" r="1.2" fill="#1e1c21"/>
-              <circle cx="16.5" cy="13.5" r="1.2" fill="#1e1c21"/>
-              <path d="M11 17c1 1.2 5 1.2 6 0" stroke="#1e1c21" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="7" fill="#c79e43"/><path d="M5 14a9 9 0 0 1 18 0" stroke="#c79e43" stroke-width="2.4" stroke-linecap="round"/><circle cx="11.5" cy="13.5" r="1.2" fill="#1e1c21"/><circle cx="16.5" cy="13.5" r="1.2" fill="#1e1c21"/><path d="M11 17c1 1.2 5 1.2 6 0" stroke="#1e1c21" stroke-width="1.5" stroke-linecap="round"/></svg>
             <span class="agency-card-title">Agent line customer service</span>
           </div>
           <span class="chevron">›</span>
@@ -1428,11 +928,7 @@
 
         <div class="agency-card" onclick="showToast('Rebate ratio')">
           <div class="agency-card-left">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-              <path d="M11 6h6l2 3H9l2-3z" fill="#c79e43"/>
-              <path d="M9 10h10c2.5 3.5 3.5 7 2 11.5-.6 1.5-2 2.5-3.5 2.5h-7c-1.5 0-2.9-1-3.5-2.5-1.5-4.5-.5-8 2-11.5z" fill="#c79e43"/>
-              <path d="M14 13v7M16 15c0-.8-.9-1.3-2-1.3s-2 .5-2 1.3.9 1.2 2 1.5 2 .7 2 1.5-.9 1.5-2 1.5-2-.6-2-1.5" stroke="#1e1c21" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M11 6h6l2 3H9l2-3z" fill="#c79e43"/><path d="M9 10h10c2.5 3.5 3.5 7 2 11.5-.6 1.5-2 2.5-3.5 2.5h-7c-1.5 0-2.9-1-3.5-2.5-1.5-4.5-.5-8 2-11.5z" fill="#c79e43"/><path d="M14 13v7M16 15c0-.8-.9-1.3-2-1.3s-2 .5-2 1.3.9 1.2 2 1.5 2 .7 2 1.5-.9 1.5-2 1.5-2-.6-2-1.5" stroke="#1e1c21" stroke-width="1.6" stroke-linecap="round"/></svg>
             <span class="agency-card-title">Rebate ratio</span>
           </div>
           <span class="chevron">›</span>
@@ -1440,30 +936,14 @@
 
         <div class="promo-data-card">
           <div class="promo-data-header">
-            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-              <rect x="4" y="7" width="16" height="11" rx="2" fill="#c79e43"/>
-              <rect x="8" y="10" width="16" height="11" rx="2" fill="#e5be63" stroke="#1e1c21" stroke-width="1.2"/>
-              <circle cx="16" cy="15.5" r="2.2" fill="#1e1c21"/>
-            </svg>
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect x="4" y="7" width="16" height="11" rx="2" fill="#c79e43"/><rect x="8" y="10" width="16" height="11" rx="2" fill="#e5be63" stroke="#1e1c21" stroke-width="1.2"/><circle cx="16" cy="15.5" r="2.2" fill="#1e1c21"/></svg>
             <span>Promotion data</span>
           </div>
           <div class="promo-data-grid">
-            <div class="promo-stat-item">
-              <div class="promo-stat-num">0</div>
-              <div class="promo-stat-label">This Week</div>
-            </div>
-            <div class="promo-stat-item">
-              <div class="promo-stat-num">0</div>
-              <div class="promo-stat-label">Total commission</div>
-            </div>
-            <div class="promo-stat-item">
-              <div class="promo-stat-num">0</div>
-              <div class="promo-stat-label">Direct Subordinate</div>
-            </div>
-            <div class="promo-stat-item">
-              <div class="promo-stat-num">0</div>
-              <div class="promo-stat-label">Total number of subordinates in the team</div>
-            </div>
+            <div class="promo-stat-item"><div class="promo-stat-num">0</div><div class="promo-stat-label">This Week</div></div>
+            <div class="promo-stat-item"><div class="promo-stat-num">0</div><div class="promo-stat-label">Total commission</div></div>
+            <div class="promo-stat-item"><div class="promo-stat-num">0</div><div class="promo-stat-label">Direct Subordinate</div></div>
+            <div class="promo-stat-item"><div class="promo-stat-num">0</div><div class="promo-stat-label">Total number of subordinates in the team</div></div>
           </div>
         </div>
       </div>
@@ -1478,16 +958,10 @@
       </div>
 
       <div class="search-box">
-        <input
-          type="text"
-          id="subUidInput"
-          placeholder="Search subordinate UID"
-          oninput="renderSubordinateData()"
-        />
+        <input type="text" id="subUidInput" placeholder="Search subordinate UID" oninput="renderSubordinateData()" />
         <button class="search-btn" onclick="renderSubordinateData()" aria-label="Search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="M20 20l-3.5-3.5"/>
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
           </svg>
         </button>
       </div>
@@ -1502,177 +976,109 @@
           <span class="select-chevron">⌄</span>
         </div>
 
-        <div class="select-wrap">
-          <input
-            type="date"
-            id="subDateInput"
-            value="2026-12-28"
-            onchange="renderSubordinateData()"
-          />
+        <div class="select-wrap" onclick="openDatePicker()">
+          <button type="button" class="date-trigger-btn" id="subDateDisplay">2026-12-28</button>
+          <span class="select-chevron">⌄</span>
         </div>
       </div>
 
       <div class="subdata-summary">
-        <div class="summary-cell">
-          <div class="summary-num" id="statDepositNumber">0</div>
-          <div class="summary-label">Deposit number</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-num" id="statDepositAmount">0</div>
-          <div class="summary-label">Deposit amount</div>
-        </div>
-
-        <div class="summary-cell">
-          <div class="summary-num" id="statBettors">0</div>
-          <div class="summary-label">Number of bettors</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-num" id="statTotalBet">0</div>
-          <div class="summary-label">Total bet</div>
-        </div>
-
-        <div class="summary-cell">
-          <div class="summary-num" id="statFtdCount">0</div>
-          <div class="summary-label">Number of people making first deposit</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-num" id="statFtdAmount">0</div>
-          <div class="summary-label">First deposit amount</div>
-        </div>
+        <div class="summary-cell"><div class="summary-num" id="statDepositNumber">0</div><div class="summary-label">Deposit number</div></div>
+        <div class="summary-cell"><div class="summary-num" id="statDepositAmount">0</div><div class="summary-label">Deposit amount</div></div>
+        <div class="summary-cell"><div class="summary-num" id="statBettors">0</div><div class="summary-label">Number of bettors</div></div>
+        <div class="summary-cell"><div class="summary-num" id="statTotalBet">0</div><div class="summary-label">Total bet</div></div>
+        <div class="summary-cell"><div class="summary-num" id="statFtdCount">0</div><div class="summary-label">Number of people making first deposit</div></div>
+        <div class="summary-cell"><div class="summary-num" id="statFtdAmount">0</div><div class="summary-label">First deposit amount</div></div>
       </div>
 
       <div class="subdata-list-wrap" id="subDataList"></div>
     </div>
   </div>
 
+  <!-- Wheel Date Picker Modal -->
+  <div class="picker-backdrop" id="datePickerModal" onclick="handleBackdropClick(event)">
+    <div class="picker-sheet">
+      <div class="picker-header">
+        <button type="button" class="picker-cancel" onclick="closeDatePicker()">Cancel</button>
+        <div class="picker-title">Choose a date</div>
+        <button type="button" class="picker-confirm" onclick="confirmDatePicker()">Confirm</button>
+      </div>
+      <div class="picker-wheels">
+        <div class="picker-highlight"></div>
+        <div class="wheel-col" id="wheelYear"></div>
+        <div class="wheel-col" id="wheelMonth"></div>
+        <div class="wheel-col" id="wheelDay"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav" id="bottomNav">
     <div class="nav-item" id="nav-promotion" onclick="switchPage('promotion', this)">
-      <div class="nav-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          <path d="M8.5 11.5L11 14l4.5-4.5" stroke="#181204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </svg>
-      </div>
+      <div class="nav-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path d="M8.5 11.5L11 14l4.5-4.5" stroke="#181204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
       <span>Promotion</span>
     </div>
-
     <div class="nav-item" onclick="setActiveNav(this); showToast('Activity')">
-      <div class="nav-icon">
-        <svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23">
-          <rect x="3" y="8" width="18" height="4" rx="1"/>
-          <rect x="5" y="13" width="14" height="8" rx="1.5"/>
-          <rect x="11" y="8" width="2" height="13" fill="#181204"/>
-          <path d="M12 8C10 8 8 6.5 8 5.2C8 4.2 8.8 3.5 9.8 3.5C11 3.5 12 5 12 8ZM12 8C14 8 16 6.5 16 5.2C16 4.2 15.2 3.5 14.2 3.5C13 3.5 12 5 12 8Z" fill="#6e4d23"/>
-        </svg>
-      </div>
+      <div class="nav-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="5" y="13" width="14" height="8" rx="1.5"/><rect x="11" y="8" width="2" height="13" fill="#181204"/><path d="M12 8C10 8 8 6.5 8 5.2C8 4.2 8.8 3.5 9.8 3.5C11 3.5 12 5 12 8ZM12 8C14 8 16 6.5 16 5.2C16 4.2 15.2 3.5 14.2 3.5C13 3.5 12 5 12 8Z" fill="#6e4d23"/></svg></div>
       <span>Activity</span>
     </div>
-
     <div class="nav-home" onclick="showToast('Home')">
       <div class="home-arch">
         <svg width="36" height="30" viewBox="0 0 40 32" fill="none">
-          <defs>
-            <linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fff8d6"/>
-              <stop offset="45%" stop-color="#ffd257"/>
-              <stop offset="100%" stop-color="#ff8c1a"/>
-            </linearGradient>
-          </defs>
+          <defs><linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff8d6"/><stop offset="45%" stop-color="#ffd257"/><stop offset="100%" stop-color="#ff8c1a"/></linearGradient></defs>
           <path d="M9 6H31C35.5 6 38.5 10.2 38.5 16C38.5 22.5 36.2 27 32.5 27C30 27 28 24.5 26 22.5H14C12 24.5 10 27 7.5 27C3.8 27 1.5 22.5 1.5 16C1.5 10.2 4.5 6 9 6Z" fill="url(#padGrad)"/>
-          <rect x="10.5" y="11" width="3" height="9" rx="1" fill="#1e2438"/>
-          <rect x="7.5" y="14" width="9" height="3" rx="1" fill="#1e2438"/>
-          <circle cx="27" cy="12.5" r="1.8" fill="#1e2438"/>
-          <circle cx="30.5" cy="15.5" r="1.8" fill="#1e2438"/>
-          <circle cx="24" cy="16" r="1.8" fill="#1e2438"/>
+          <rect x="10.5" y="11" width="3" height="9" rx="1" fill="#1e2438"/><rect x="7.5" y="14" width="9" height="3" rx="1" fill="#1e2438"/>
+          <circle cx="27" cy="12.5" r="1.8" fill="#1e2438"/><circle cx="30.5" cy="15.5" r="1.8" fill="#1e2438"/><circle cx="24" cy="16" r="1.8" fill="#1e2438"/>
         </svg>
         <span class="home-label">Home</span>
       </div>
     </div>
-
     <div class="nav-item" onclick="setActiveNav(this); showToast('Wallet')">
-      <div class="nav-icon">
-        <svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23">
-          <path d="M5 7C5 5.34 6.34 4 8 4H17C18.1 4 19 4.9 19 6V7H5Z"/>
-          <rect x="3" y="7" width="18" height="13" rx="3"/>
-          <rect x="15" y="11.5" width="7" height="4" rx="2" fill="#181204"/>
-          <circle cx="17.5" cy="13.5" r="1.1" fill="#6e4d23"/>
-        </svg>
-      </div>
+      <div class="nav-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="#6e4d23"><path d="M5 7C5 5.34 6.34 4 8 4H17C18.1 4 19 4.9 19 6V7H5Z"/><rect x="3" y="7" width="18" height="13" rx="3"/><rect x="15" y="11.5" width="7" height="4" rx="2" fill="#181204"/><circle cx="17.5" cy="13.5" r="1.1" fill="#6e4d23"/></svg></div>
       <span>Wallet</span>
     </div>
-
     <div class="nav-item active" id="nav-account" onclick="switchPage('account', this)">
-      <div class="nav-icon">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-          <defs>
-            <linearGradient id="smileGrad" x1="0" y1="0" x2="0" y2="28" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffe785"/>
-              <stop offset="55%" stop-color="#ffb833"/>
-              <stop offset="100%" stop-color="#ff851b"/>
-            </linearGradient>
-          </defs>
-          <circle cx="14" cy="14" r="12" fill="url(#smileGrad)"/>
-          <circle cx="10.2" cy="11.5" r="1.8" fill="#2e1c06"/>
-          <circle cx="17.8" cy="11.5" r="1.8" fill="#2e1c06"/>
-          <path d="M10.5 16.5C11.5 18.8 16.5 18.8 17.5 16.5" stroke="#2e1c06" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <div class="nav-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><defs><linearGradient id="smileGrad" x1="0" y1="0" x2="0" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffe785"/><stop offset="55%" stop-color="#ffb833"/><stop offset="100%" stop-color="#ff851b"/></linearGradient></defs><circle cx="14" cy="14" r="12" fill="url(#smileGrad)"/><circle cx="10.2" cy="11.5" r="1.8" fill="#2e1c06"/><circle cx="17.8" cy="11.5" r="1.8" fill="#2e1c06"/><path d="M10.5 16.5C11.5 18.8 16.5 18.8 17.5 16.5" stroke="#2e1c06" stroke-width="2" stroke-linecap="round"/></svg></div>
       <span>Account</span>
     </div>
   </nav>
 
   <!-- Center Toast Notification -->
   <div class="toast-overlay" id="toast">
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
     <div class="toast-text" id="toastText">Copy successful</div>
   </div>
 
   <script>
     let toastTimer;
+    let selectedDateStr = "2026-12-28";
+    let pickerState = { year: 2026, month: 12, day: 28 };
+    const ITEM_HEIGHT = 38;
 
     function showToast(message) {
       const toast = document.getElementById("toast");
-      const toastText = document.getElementById("toastText");
-      toastText.textContent = message;
+      document.getElementById("toastText").textContent = message;
       toast.classList.add("show");
-
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 1500);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1500);
     }
 
     function copyToClipboard(text, message = "Copy successful") {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
       showToast(message);
     }
 
-    function copyUID() {
-      copyToClipboard(document.getElementById("uidText").textContent, "Copy successful");
-    }
-
-    function copyInviteCode() {
-      copyToClipboard(document.getElementById("inviteCodeText").textContent, "Copy successful");
-    }
-
+    function copyUID() { copyToClipboard(document.getElementById("uidText").textContent, "Copy successful"); }
+    function copyInviteCode() { copyToClipboard(document.getElementById("inviteCodeText").textContent, "Copy successful"); }
     function copyInviteLink() {
       const code = document.getElementById("inviteCodeText").textContent;
-      const inviteUrl = `${window.location.origin}${window.location.pathname}?invite=${code}`;
-      copyToClipboard(inviteUrl, "Invite link copied");
+      copyToClipboard(`${window.location.origin}${window.location.pathname}?invite=${code}`, "Invite link copied");
     }
 
     function refreshBalance() {
       const btn = document.getElementById("refreshBtn");
       btn.classList.add("spinning");
-      setTimeout(() => {
-        btn.classList.remove("spinning");
-        showToast("Refresh successfully");
-      }, 700);
+      setTimeout(() => { btn.classList.remove("spinning"); showToast("Refresh successfully"); }, 700);
     }
 
     function setActiveNav(el) {
@@ -1684,13 +1090,9 @@
       document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
       const target = document.getElementById(`page-${pageName}`);
       if (target) target.classList.add("active");
-
-      const bottomNav = document.getElementById("bottomNav");
-      const appContainer = document.getElementById("appContainer");
       const hideNav = pageName === "subordinate-data";
-      bottomNav.classList.toggle("hidden", hideNav);
-      appContainer.classList.toggle("no-nav", hideNav);
-
+      document.getElementById("bottomNav").classList.toggle("hidden", hideNav);
+      document.getElementById("appContainer").classList.toggle("no-nav", hideNav);
       if (el) setActiveNav(el);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1704,7 +1106,83 @@
       switchPage("promotion", document.getElementById("nav-promotion"));
     }
 
-    // Seeded PRNG agar setiap tanggal selalu konsisten
+    /* ==================== WHEEL PICKER ==================== */
+    function daysInMonth(year, month) {
+      return new Date(year, month, 0).getDate();
+    }
+
+    function buildWheelCol(el, values, selectedValue, onChange) {
+      el.innerHTML = values.map(v => {
+        const label = String(v).padStart(2, "0");
+        const cls = v === selectedValue ? "wheel-item selected" : "wheel-item";
+        return `<div class="${cls}" data-val="${v}">${label}</div>`;
+      }).join("");
+
+      const idx = Math.max(0, values.indexOf(selectedValue));
+      el.scrollTop = idx * ITEM_HEIGHT;
+
+      let scrollTimer;
+      el.onscroll = () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const snappedIdx = Math.min(values.length - 1, Math.max(0, Math.round(el.scrollTop / ITEM_HEIGHT)));
+          el.scrollTo({ top: snappedIdx * ITEM_HEIGHT, behavior: "smooth" });
+          const val = values[snappedIdx];
+          el.querySelectorAll(".wheel-item").forEach((item, i) => item.classList.toggle("selected", i === snappedIdx));
+          onChange(val);
+        }, 70);
+      };
+    }
+
+    function rebuildDayWheel(year, month, targetDay) {
+      const maxDay = daysInMonth(year, month);
+      const clampedDay = Math.min(targetDay, maxDay);
+      pickerState.day = clampedDay;
+      const days = Array.from({ length: maxDay }, (_, i) => i + 1);
+      buildWheelCol(document.getElementById("wheelDay"), days, clampedDay, val => {
+        pickerState.day = val;
+      });
+    }
+
+    function openDatePicker() {
+      const [y, m, d] = selectedDateStr.split("-").map(Number);
+      pickerState = { year: y || 2026, month: m || 12, day: d || 28 };
+      const years = [2023, 2024, 2025, 2026, 2027];
+      const months = Array.from({ length: 12 }, (_, i) => i + 1);
+
+      buildWheelCol(document.getElementById("wheelYear"), years, pickerState.year, val => {
+        pickerState.year = val;
+        rebuildDayWheel(pickerState.year, pickerState.month, pickerState.day);
+      });
+
+      buildWheelCol(document.getElementById("wheelMonth"), months, pickerState.month, val => {
+        pickerState.month = val;
+        rebuildDayWheel(pickerState.year, pickerState.month, pickerState.day);
+      });
+
+      rebuildDayWheel(pickerState.year, pickerState.month, pickerState.day);
+      document.getElementById("datePickerModal").classList.add("show");
+    }
+
+    function closeDatePicker() {
+      document.getElementById("datePickerModal").classList.remove("show");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "datePickerModal") closeDatePicker();
+    }
+
+    function confirmDatePicker() {
+      const y = String(pickerState.year);
+      const m = String(pickerState.month).padStart(2, "0");
+      const d = String(pickerState.day).padStart(2, "0");
+      selectedDateStr = `${y}-${m}-${d}`;
+      document.getElementById("subDateDisplay").textContent = selectedDateStr;
+      closeDatePicker();
+      renderSubordinateData(true);
+    }
+
+    /* ==================== AUTO-GENERATE DATA ==================== */
     function createSeededRandom(seedStr) {
       let h = 2166136261 >>> 0;
       for (let i = 0; i < seedStr.length; i++) {
@@ -1724,17 +1202,14 @@
     }
 
     function generateDailySubordinateData(dateStr, filterType) {
-      const safeDate = dateStr || "2026-12-28";
-      const rng = createSeededRandom(`${safeDate}|${filterType}`);
+      const rng = createSeededRandom(`${dateStr}|${filterType}`);
 
       const depositNumber = randInt(rng, 40, 90);
       const depositAmount = randInt(rng, 400000, 900000);
-      // Number of bettors selalu di atas deposit number, selisih tipis (1..12)
       const bettors = depositNumber + randInt(rng, 1, 12);
       const totalBet = randInt(rng, 3000000, 6000000);
       const ftdCount = randInt(rng, 20, 30);
 
-      // Rata-rata FTD menghasilkan 2rb - 3rb per orang
       const avgFtd = randInt(rng, 2000, 3000);
       let ftdAmount = ftdCount * avgFtd;
       if (ftdAmount >= depositAmount) {
@@ -1742,76 +1217,61 @@
       }
 
       const records = [];
-      const count = filterType === "all" ? 5 : 3;
+      const count = filterType === "all" ? 4 : 3;
       for (let i = 0; i < count; i++) {
-        const uid = String(randInt(rng, 1000000, 9999999));
-        const tier = filterType === "all" ? (i % 2 === 0 ? "Direct" : "Team") : (filterType === "direct" ? "Direct" : "Team");
-        const recDeposit = randInt(rng, 5000, 25000);
-        const recBet = recDeposit * randInt(rng, 5, 12);
-        records.push({ uid, tier, deposit: recDeposit, bet: recBet });
+        const uid = String(randInt(rng, 100100, 999899));
+        const level = filterType === "team" ? randInt(rng, 2, 5) : randInt(rng, 1, 2);
+        const recDeposit = randInt(rng, 500, 9500);
+        const recBet = recDeposit * randInt(rng, 5, 11);
+        const commission = (recBet * (randInt(rng, 20, 65) / 10000)).toFixed(2);
+        records.push({ uid, level, deposit: recDeposit, bet: recBet, commission, time: dateStr });
       }
 
-      return {
-        depositNumber,
-        depositAmount,
-        bettors,
-        totalBet,
-        ftdCount,
-        ftdAmount,
-        records
-      };
+      return { depositNumber, depositAmount, bettors, totalBet, ftdCount, ftdAmount, records };
     }
 
-    function formatNum(n) {
-      return Number(n).toLocaleString("id-ID");
-    }
+    function formatNum(n) { return Number(n).toLocaleString("id-ID"); }
 
-    function renderSubordinateData() {
-      const dateStr = document.getElementById("subDateInput").value || "2026-12-28";
-      const filterType = document.getElementById("subFilterType").value;
-      const queryUid = document.getElementById("subUidInput").value.trim().toLowerCase();
-
-      const data = generateDailySubordinateData(dateStr, filterType);
-
-      document.getElementById("statDepositNumber").textContent = formatNum(data.depositNumber);
-      document.getElementById("statDepositAmount").textContent = formatNum(data.depositAmount);
-      document.getElementById("statBettors").textContent = formatNum(data.bettors);
-      document.getElementById("statTotalBet").textContent = formatNum(data.totalBet);
-      document.getElementById("statFtdCount").textContent = formatNum(data.ftdCount);
-      document.getElementById("statFtdAmount").textContent = formatNum(data.ftdAmount);
-
-      const filteredRecords = queryUid
-        ? data.records.filter(r => r.uid.toLowerCase().includes(queryUid))
-        : data.records;
-
+    function renderSubordinateData(animate = false) {
       const listEl = document.getElementById("subDataList");
-      if (!filteredRecords.length) {
-        listEl.innerHTML = `
-          <div class="empty-state">
-            <svg viewBox="0 0 180 120" fill="none">
-              <path d="M35 88c0-18 18-32 55-32s55 14 55 32H35z" fill="#201e24"/>
-              <rect x="64" y="24" width="52" height="62" rx="8" fill="#3b3842"/>
-              <path d="M76 42h28M76 54h20M76 66h24" stroke="#625d6d" stroke-width="3" stroke-linecap="round"/>
-              <path d="M114 28l18-8-10 18-4-6-4-4z" fill="#6f6a7a"/>
-            </svg>
-            <div>No data</div>
-          </div>
-        `;
-        return;
-      }
+      if (animate) listEl.classList.add("switching");
 
-      listEl.innerHTML = filteredRecords.map(r => `
-        <div class="sub-record-card">
-          <div>
-            <div class="sub-record-uid">UID ${r.uid}</div>
-            <div class="sub-record-meta">${r.tier} • Bet ${formatNum(r.bet)}</div>
-          </div>
-          <div class="sub-record-right">
-            <div class="sub-record-amt">${formatNum(r.deposit)}</div>
-            <div class="sub-record-meta">${dateStr}</div>
-          </div>
-        </div>
-      `).join("");
+      setTimeout(() => {
+        const filterType = document.getElementById("subFilterType").value;
+        const queryUid = document.getElementById("subUidInput").value.trim().toLowerCase();
+        const data = generateDailySubordinateData(selectedDateStr, filterType);
+
+        document.getElementById("statDepositNumber").textContent = formatNum(data.depositNumber);
+        document.getElementById("statDepositAmount").textContent = formatNum(data.depositAmount);
+        document.getElementById("statBettors").textContent = formatNum(data.bettors);
+        document.getElementById("statTotalBet").textContent = formatNum(data.totalBet);
+        document.getElementById("statFtdCount").textContent = formatNum(data.ftdCount);
+        document.getElementById("statFtdAmount").textContent = formatNum(data.ftdAmount);
+
+        const filtered = queryUid
+          ? data.records.filter(r => r.uid.toLowerCase().includes(queryUid))
+          : data.records;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="sub-detail-card"><div class="sub-detail-row"><span class="sub-detail-label">No data</span></div></div>`;
+        } else {
+          listEl.innerHTML = filtered.map(r => `
+            <div class="sub-detail-card">
+              <div class="sub-detail-head" onclick="copyToClipboard('${r.uid}', 'UID copied')">
+                <span>UID:${r.uid}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8beb2" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </div>
+              <div class="sub-detail-row"><span class="sub-detail-label">Level</span><span class="sub-detail-val">${r.level}</span></div>
+              <div class="sub-detail-row"><span class="sub-detail-label">Deposit amount</span><span class="sub-detail-val gold">${r.deposit}</span></div>
+              <div class="sub-detail-row"><span class="sub-detail-label">Bet amount</span><span class="sub-detail-val gold">${r.bet}</span></div>
+              <div class="sub-detail-row"><span class="sub-detail-label">Commission</span><span class="sub-detail-val gold">${r.commission}</span></div>
+              <div class="sub-detail-row"><span class="sub-detail-label">Time</span><span class="sub-detail-val">${r.time}</span></div>
+            </div>
+          `).join("");
+        }
+
+        listEl.classList.remove("switching");
+      }, animate ? 160 : 0);
     }
   </script>
 </body>
